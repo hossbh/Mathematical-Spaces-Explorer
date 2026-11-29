@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Mathematical Spaces Explorer · Copyright (c) 2026 Hossein Basereh · All rights reserved -->
 <title>Mathematical Spaces Explorer</title>
-<meta name="description" content="Interactive explorer of mathematical spaces for learning: topological, metric, vector, normed, Banach and Hilbert spaces, measure and probability spaces, manifolds and curvature, the hyperbolic plane, spacetime, the Riemann sphere, projective space, phase spaces, SO(3) and information geometry. Drag, rotate and animate every space, check its axioms with your own numbers and read step-by-step derivations.">
+<meta name="description" content="Interactive explorer of mathematical spaces for learning: topological, metric, vector, normed, Banach and Hilbert spaces, measure and probability spaces, manifolds and curvature, the hyperbolic plane, spacetime, the Riemann sphere, projective space, phase spaces, SO(3), information geometry, Sobolev spaces, tensor products and entanglement, fibre bundles, persistent homology, Wasserstein space and Schwarzschild spacetime. Drag, rotate and animate every space, check its axioms with your own numbers and read step-by-step derivations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
@@ -524,7 +524,7 @@ body.shot .pane { height: calc(100vh - 80px) !important; }
     <div class="tb-name">
       <p class="kicker">Mathematical spaces · structure · live geometry</p>
       <h1>Mathematical Spaces Explorer</h1>
-      <p class="tb-sub">Walk the ladder of mathematical spaces, from finite topologies and metric spaces to Banach and Hilbert spaces, measure spaces, curved manifolds, the Riemann sphere and phase space. Each of the 46 spaces comes with a picture you can drag, rotate and animate, its axioms checked on your own numbers, and a step-by-step derivation.</p>
+      <p class="tb-sub">Walk the ladder of mathematical spaces, from finite topologies and metric spaces to Banach and Hilbert spaces, measure spaces, Sobolev spaces, tensor products, fibre bundles, curved manifolds and black holes, the Riemann sphere and phase space. Each of the 52 spaces comes with a picture you can drag, rotate and animate, its axioms checked on your own numbers, and a step-by-step derivation.</p>
     </div>
     <dl class="tb-grid">
       <div class="tb-c c1"><dt>Case library</dt><dd class="row"><select class="sel grow" id="caseSel" aria-label="Case library"></select><button class="btn" id="caseReset" title="Restore this space's original settings">Reset</button></dd></div>
@@ -1400,13 +1400,13 @@ const c3 = (rgb) => [rgb[0] / 255, rgb[1] / 255, rgb[2] / 255];
    The catalogue: families, spaces (scenes) and cases
    ===================================================================== */
 const FAMS = [
-  { id: 'top', name: 'Topological', full: 'Topological spaces', blurb: 'Open sets without distances: finite topologies, interior and closure in the plane, and surfaces glued from a square.' },
+  { id: 'top', name: 'Topological', full: 'Topological spaces', blurb: 'Open sets without distances: finite topologies, interior and closure in the plane, surfaces glued from a square and the homology of point clouds.' },
   { id: 'met', name: 'Metric', full: 'Metric spaces', blurb: 'Distances: exotic metrics on the plane, Hamming and edit distance, completeness, p-adic numbers and the Hausdorff metric on fractals.' },
   { id: 'vec', name: 'Vector', full: 'Vector spaces', blurb: 'Addition and scaling: bases and coordinates, linear maps, the dual space, polynomial spaces and vector spaces over finite fields.' },
-  { id: 'nrm', name: 'Normed · Banach', full: 'Normed and Banach spaces', blurb: 'Lengths: ℓᵖ balls, norms from convex bodies, function spaces with different notions of convergence, operator norms.' },
-  { id: 'hil', name: 'Hilbert', full: 'Inner-product and Hilbert spaces', blurb: 'Angles and orthogonality: Gram–Schmidt, projection and least squares, Fourier and other orthonormal bases, qubits, quantum states, kernels.' },
-  { id: 'mea', name: 'Measure', full: 'Measure and probability spaces', blurb: 'Size and chance: Lebesgue versus Riemann, Cantor sets, Monte Carlo and Brownian motion.' },
-  { id: 'man', name: 'Manifolds', full: 'Manifolds and curvature', blurb: 'Curved spaces: Gaussian curvature, geodesics, parallel transport, the hyperbolic plane and Minkowski spacetime.' },
+  { id: 'nrm', name: 'Normed · Banach', full: 'Normed and Banach spaces', blurb: 'Lengths: ℓᵖ balls, norms from convex bodies, function spaces with different notions of convergence, operator norms and Sobolev spaces.' },
+  { id: 'hil', name: 'Hilbert', full: 'Inner-product and Hilbert spaces', blurb: 'Angles and orthogonality: Gram–Schmidt, projection and least squares, Fourier and other orthonormal bases, qubits, tensor products and entanglement, quantum states, kernels.' },
+  { id: 'mea', name: 'Measure', full: 'Measure and probability spaces', blurb: 'Size and chance: Lebesgue versus Riemann, Cantor sets, Monte Carlo, Brownian motion and Wasserstein space.' },
+  { id: 'man', name: 'Manifolds', full: 'Manifolds and curvature', blurb: 'Curved spaces: Gaussian curvature, geodesics, parallel transport, the hyperbolic plane, fibre bundles, Minkowski and Schwarzschild spacetime.' },
   { id: 'cpx', name: 'Complex · projective', full: 'Complex and projective spaces', blurb: 'The complex plane, conformal maps, the Riemann sphere and the real projective plane.' },
   { id: 'dyn', name: 'Phase spaces', full: 'Phase and parameter spaces', blurb: 'States of a system: phase portraits, strange attractors, the double pendulum on a torus, Mandelbrot and Julia sets.' },
   { id: 'grp', name: 'Groups · information', full: 'Groups and statistical manifolds', blurb: 'The rotation group SO(3), the probability simplex and the hyperbolic space of Gaussians.' },
@@ -2052,6 +2052,114 @@ scene({
       der: [{ h: 'Counting χ with your surface', li: [`After gluing, the four corners fall into <b>${G.V}</b> class${G.V > 1 ? 'es' : ''} (vertices).`, `The four edges become <b>${G.E}</b> edge${G.E > 1 ? 's' : ''}; the inside of the square is one face.`, `χ = V − E + F = ${G.V} − ${G.E} + 1 = <b>${G.chi}</b>. It does not depend on how the surface is cut up, so it tells surfaces apart: the sphere (2) is not the torus (0).`] },
         { h: 'Orientability', li: ['Carry a small oriented frame (the flag) around a loop. If some loop returns it mirror-reversed, the surface is non-orientable.', G.orient ? 'Here every edge is glued with matching orientation (or the gluing is a rotation for the sphere), so no loop flips the flag.' : 'Here at least one pair of edges is glued with a reversal: crossing it flips the flag, exactly as on the Möbius strip.', 'Orientable closed surfaces are classified by χ alone: sphere (2), torus (0), two-holed torus (−2), …'] }],
       ex: [['Torus = configuration space of a double pendulum (Phase spaces family)', 'ℝP² = lines through the origin of ℝ³ (Complex & projective family)', 'Circle = [0, 1] with 0 ~ 1'], ['Two lines crossing at a point: not a surface (no neighbourhood looks like ℝ²)', 'Gluing all four edges into a single point gives a space that is not a surface near that point']] };
+  },
+});
+
+
+/* ---------- simplicial complexes and persistent homology of a point cloud ---------- */
+const PHC = { circle: 'A noisy circle (one hole)', two: 'Two circles (two holes)', eight: 'A figure eight', annulus: 'A thick annulus', blobs: 'Three clusters', random: 'Uniform random points' };
+const PH_EMAX = 3.2;
+function phCloud(kind, N, noise, seed) {
+  const R = makeRng(seed), out = [];
+  for (let i = 0; i < N; i++) {
+    let x, y; const t = (i / N) * TAU + 0.15 * R.norm();
+    if (kind === 'circle') { x = 1.35 * Math.cos(t); y = 1.35 * Math.sin(t); }
+    else if (kind === 'two') { const s = i % 2 ? 1 : -1, a = ((i >> 1) / Math.ceil(N / 2)) * TAU + 0.2 * R.norm(); x = 1.15 * s + 0.82 * Math.cos(a); y = 0.82 * Math.sin(a); }
+    else if (kind === 'eight') { x = 2.0 * Math.sin(t); y = 1.25 * Math.sin(t) * Math.cos(t) * 2; }
+    else if (kind === 'annulus') { const r = Math.sqrt(R.uni(0.8, 2.0)), a = R() * TAU; x = r * Math.cos(a); y = r * Math.sin(a); }
+    else if (kind === 'blobs') { const c = [[-1.5, -0.6], [1.4, -0.7], [0, 1.1]][i % 3]; x = c[0] + 0.3 * R.norm(); y = c[1] + 0.3 * R.norm(); }
+    else { x = R.uni(-2.2, 2.2); y = R.uni(-1.5, 1.5); }
+    out.push([x + noise * R.norm(), y + noise * R.norm()]);
+  }
+  return out;
+}
+function phMEC(a, b, c) { const A = dist(b, c), B = dist(a, c), C = dist(a, b), L = Math.max(A, B, C), s2 = A * A + B * B + C * C - L * L; if (L * L >= s2) return L / 2; const ar = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2; return (A * B * C) / (4 * ar); }
+function phXor(a, b) { const o = []; let i = 0, j = 0; while (i < a.length || j < b.length) { if (j >= b.length || (i < a.length && a[i] < b[j])) o.push(a[i++]); else if (i >= a.length || b[j] < a[i]) o.push(b[j++]); else { i++; j++; } } return o; }
+function phBuild(pts, kind) {
+  const n = pts.length, E = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const d = dist(pts[i], pts[j]); if (d <= PH_EMAX) E.push({ a: i, b: j, v: d }); }
+  E.sort((x, y) => x.v - y.v); const id = new Map(); E.forEach((e, k) => { e.k = k; id.set(e.a * n + e.b, k); });
+  const T = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const e1 = id.get(i * n + j); if (e1 === undefined) continue; for (let k = j + 1; k < n; k++) { const e2 = id.get(i * n + k), e3 = id.get(j * n + k); if (e2 === undefined || e3 === undefined) continue; const v = kind === 'rips' ? Math.max(E[e1].v, E[e2].v, E[e3].v) : 2 * phMEC(pts[i], pts[j], pts[k]); if (v <= PH_EMAX) T.push({ i, j, k, v, c: [e1, e2, e3].sort((a, b) => a - b) }); } }
+  T.sort((x, y) => x.v - y.v);
+  const par = range(n), find = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; }, H0 = [], pos = [];
+  for (const e of E) { const ra = find(e.a), rb = find(e.b); if (ra !== rb) { par[ra] = rb; H0.push({ b: 0, d: e.v, e }); } else pos.push(e.k); }
+  const comps = n - H0.length; for (let i = 0; i < comps; i++) H0.push({ b: 0, d: Infinity });
+  const piv = new Map(), H1 = []; let H2 = [];
+  const isPos = new Uint8Array(E.length); for (const k of pos) isPos[k] = 1; let ep = 0, alive = 0;
+  for (const t of T) { while (ep < E.length && E[ep].v <= t.v) { if (isPos[ep]) alive++; ep++; } if (!alive) { H2.push(t.v); continue; } let col = t.c; while (col.length) { const o = piv.get(col[col.length - 1]); if (!o) break; col = phXor(col, o); } if (col.length) { const low = col[col.length - 1]; piv.set(low, col); E[low].paired = true; alive--; if (t.v - E[low].v > 1e-12) H1.push({ b: E[low].v, d: t.v, cyc: col }); } else H2.push(t.v); }
+  for (const k of pos) if (!E[k].paired) H1.push({ b: E[k].v, d: Infinity, cyc: null });
+  H1.sort((x, y) => (y.d - y.b) - (x.d - x.b));
+  return { E, T, H0, H1, H2 };
+}
+function phAt(F, n, eps) {
+  const al = (x) => x.b <= eps && eps < x.d;
+  return { b0: F.H0.filter(al).length, b1: F.H1.filter(al).length, b2: F.H2.filter((v) => v <= eps).length, V: n, E: F.E.filter((e) => e.v <= eps).length, F: F.T.filter((t) => t.v <= eps).length };
+}
+function phRe(st, p) { st.F = phBuild(st.pts, p.cx); st.bc = range(61).map((i) => { const e = (i / 60) * PH_EMAX, a = phAt(st.F, st.pts.length, e); return [e, a.b0, a.b1]; }); }
+scene({
+  id: 'homology', fam: 'top', name: 'Simplicial complexes and persistent homology', title: 'Counting holes in data: topology from a point cloud',
+  blurb: 'A <b>simplicial complex</b> builds a space out of points, edges and filled triangles glued along faces. From a cloud of data points, join points closer than ε and fill in triangles: as ε grows, components merge and loops appear and get filled. <b>Homology</b> counts the components (β₀) and the independent holes (β₁) by linear algebra on boundaries. <b>Persistent homology</b> records when each feature is born and dies: long bars in the barcode are real structure, short bars are noise.',
+  params: [
+    { k: 'cloud', l: 'Point cloud', t: 'sel', o: Object.entries(PHC), def: 'circle' },
+    { k: 'N', l: 'Number of points', s: 'N', t: 'int', min: 6, max: 42, step: 1, def: 24 },
+    { k: 'noise', l: 'Noise', s: 'σ', t: 'num', min: 0, max: 0.4, step: 0.01, def: 0.1 },
+    { k: 'seed', l: 'Random seed', t: 'int', min: 1, max: 999, step: 1, def: 5 },
+    { k: 'cx', l: 'Complex', t: 'sel', o: [['rips', 'Vietoris–Rips: triangle if all three edges are present'], ['cech', 'Čech: triangle if the three balls share a point']], def: 'rips', g: 'obj' },
+    { k: 'eps', l: 'Scale (connect points closer than ε)', s: 'ε', t: 'num', min: 0, max: PH_EMAX, step: 0.01, def: 0.9, g: 'obj', live: true },
+    { k: 'disks', l: 'Balls of radius ε/2 around the points', t: 'bool', def: true, g: 'disp', live: true },
+    { k: 'cyc', l: 'Highlight the most persistent loop', t: 'bool', def: true, g: 'disp', live: true },
+  ],
+  anim: 'time', rate: 0.5,
+  keep: ['pts'],
+  extra: () => '<div class="row"><button class="btn sm" data-act="pop">Remove last point</button><button class="btn sm" data-act="reset">New cloud</button></div>',
+  act(a, st, p) { if (a === 'pop' && st.pts.length > 3) { st.pts.pop(); phRe(st, p); } if (a === 'reset') { st.pts = phCloud(p.cloud, p.N, p.noise, p.seed); phRe(st, p); } },
+  howto: 'Move the scale ε or press <b>Play</b> to sweep it from 0 upward. Drag points to deform the cloud and click empty space to add a point. The barcode on the right shows each component (blue) and each loop (orange) as a bar from the scale where it appears to the scale where it disappears; the vertical line is the current ε.',
+  hint: 'Play to grow ε · drag points · click to add a point',
+  init(p, prev) { const key = [p.cloud, p.N, p.noise, p.seed].join('|'); const st = { key, t: 0, pts: prev && prev.key === key && prev.pts ? prev.pts.map((q) => q.slice()) : phCloud(p.cloud, p.N, p.noise, p.seed) }; phRe(st, p); return st; },
+  restore(st, p) { phRe(st, p); },
+  tick(st, p, dt) { const e = Math.min(PH_EMAX, (st.t ? p.eps : 0) + dt * 0.6); st.t += dt; syncParam('eps', +e.toFixed(3)); return e < PH_EMAX; },
+  status: (st, p) => { const a = phAt(st.F, st.pts.length, p.eps); return `ε = ${fmtN(p.eps, 3)}: β₀ = ${a.b0}, β₁ = ${a.b1}`; },
+  statement: (p) => `${p.cx === 'rips' ? 'Vietoris–Rips' : 'Čech'} complex <i>K</i><sub>ε</sub>, ε = ${fmtN(p.eps, 3)} &nbsp;<span class="k">homology over</span> ℤ/2: β<sub><i>k</i></sub> = dim ker ∂<sub><i>k</i></sub> − rank ∂<sub><i>k</i>+1</sub>`,
+  layout: () => ({ panes: ['map', 'side'], cls: 'c2', caps: { map: 'the point cloud and its complex at scale ε', side: 'barcode: lifetimes of components (H₀) and loops (H₁)' },
+    map: { dom: () => ({ x0: -2.6, x1: 2.6, y0: -1.9, y1: 1.9 }), handles: (st) => st.pts.map((q, i) => ({ id: i, x: q[0], y: q[1], col: C0, r: 4.5 })),
+      drag: (st, p, id, x, y) => { st.pts[id] = [x, y]; phRe(st, p); }, click: (st, p, x, y) => { if (st.pts.length < 48) { st.pts.push([x, y]); phRe(st, p); } },
+      read: (st, p) => { const a = phAt(st.F, st.pts.length, p.eps); return `V = ${a.V}, E = ${a.E}, F = ${a.F} · χ = <b>${a.V - a.E + a.F}</b>`; },
+      draw(c, pl, st, p, T) {
+        const e = p.eps, P = st.pts, F = st.F;
+        if (p.disks && e > 0) { c.beginPath(); for (const q of P) { const X = pl.sx(q[0]), Y = pl.sy(q[1]), r = (e / 2) * pl.kx; c.moveTo(X + r, Y); c.arc(X, Y, r, 0, TAU); } c.fillStyle = rgba(isDark() ? '#5b8fd0' : '#9cc0ea', 0.28); c.fill(); }
+        for (const t of F.T) { if (t.v > e) break; pl.poly(c, [P[t.i], P[t.j], P[t.k]], rgba('#8b5fc7', 0.13)); }
+        for (const ed of F.E) { if (ed.v > e) break; pl.seg(c, P[ed.a][0], P[ed.a][1], P[ed.b][0], P[ed.b][1], T.ink2, 1.1); }
+        if (p.cyc) { const top = F.H1.find((h) => h.b <= e && e < h.d && h.cyc); if (top) for (const k of top.cyc) { const ed = F.E[k]; pl.seg(c, P[ed.a][0], P[ed.a][1], P[ed.b][0], P[ed.b][1], C1, 3.2); } }
+      } },
+    side: { equal: false, pan: false, zoom: false, labels: ['scale ε', ''], tickFmt: (v, ax) => (ax ? '' : fmtN(v, 3)), dom: (p, st) => { const n = st.F.H0.length + Math.max(1, st.F.H1.length); return { x0: 0, x1: PH_EMAX, y0: -0.5, y1: n + 1.5 }; },
+      draw(c, pl, st, p, T) {
+        const F = st.F, h0 = F.H0.slice().sort((a, b) => b.d - a.d), h1 = F.H1, n1 = Math.max(1, h1.length); let y = h0.length + n1 + 0.5;
+        pl.text(c, 0.04, y + 0.6, 'H₀: components', { font: '650 11px Archivo, sans-serif', col: C0 });
+        for (const b of h0) { y -= 1; const d = Math.min(b.d, PH_EMAX); c.fillStyle = rgba(C0, b.b <= p.eps && p.eps < b.d ? 0.95 : 0.35); c.fillRect(pl.sx(b.b), pl.sy(y + 0.32), pl.sx(d) - pl.sx(b.b) + 1, Math.max(1.5, pl.sy(y - 0.32) - pl.sy(y + 0.32))); if (b.d === Infinity) pl.text(c, PH_EMAX, y, '→', { col: C0, align: 'right', font: '12px Archivo' }); }
+        y -= 0.6; pl.text(c, 0.04, y, 'H₁: loops', { font: '650 11px Archivo, sans-serif', col: C1 }); y -= 0.4;
+        for (const b of h1) { y -= 1; const d = Math.min(b.d, PH_EMAX); c.fillStyle = rgba(C1, b.b <= p.eps && p.eps < b.d ? 0.95 : 0.35); c.fillRect(pl.sx(b.b), pl.sy(y + 0.32), pl.sx(d) - pl.sx(b.b) + 1, Math.max(1.5, pl.sy(y - 0.32) - pl.sy(y + 0.32))); }
+        if (!h1.length) pl.text(c, 0.1, y - 1, 'no loops in this range', { font: '11px Archivo, sans-serif', col: T.ink3 });
+        pl.seg(c, p.eps, pl.dom.y0, p.eps, pl.dom.y1, T.red, 1.6, [5, 3]); pl.text(c, p.eps, pl.dom.y1, `ε = ${fmtN(p.eps, 3)}`, { font: '11px Archivo, sans-serif', col: T.red, dx: 4, dy: 10 });
+      } } }),
+  hud: (st, p) => { const a = phAt(st.F, st.pts.length, p.eps); return `<span>β₀<b>${a.b0}</b></span><span>β₁<b>${a.b1}</b></span><span>χ = V − E + F<b>${a.V - a.E + a.F}</b></span>`; },
+  legend: () => '<span><i class="lg-dot" style="background:#3d7dd8"></i>data points (drag; click to add)</span><span><i class="lg-sw" style="border-color:var(--ink-2)"></i>edges: distance ≤ ε</span><span><i class="lg-dot" style="background:rgba(139,95,199,.35)"></i>filled triangles</span><span><i class="lg-sw" style="border-color:#e0892b"></i>a representative of the most persistent loop</span><span>shading: the union of balls of radius ε/2</span>',
+  tiles(st, p) {
+    const a = phAt(st.F, st.pts.length, p.eps), fin = st.F.H1.filter((h) => h.d < Infinity), top = st.F.H1[0], gap = st.F.H1.length > 1 ? (st.F.H1[0].d - st.F.H1[0].b) - (st.F.H1[1].d - st.F.H1[1].b) : NaN;
+    return [{ l: 'Betti numbers at ε', v: `β₀ = ${a.b0}, β₁ = ${a.b1}`, s: `${a.b0} component${a.b0 === 1 ? '' : 's'}, ${a.b1} independent loop${a.b1 === 1 ? '' : 's'}` }, { l: 'Simplices V, E, F', v: `${a.V}, ${a.E}, ${a.F}`, s: `χ = ${a.V - a.E + a.F} = β₀ − β₁ + β₂ = ${a.b0} − ${a.b1} + ${a.b2}` }, { l: 'Most persistent loop', v: top ? `[${fmtN(top.b, 3)}, ${top.d === Infinity ? '∞' : fmtN(top.d, 3)})` : '–', s: top ? `lifetime ${top.d === Infinity ? '> ' + fmtN(PH_EMAX - top.b, 3) : fmtN(top.d - top.b, 3)}${Number.isFinite(gap) ? `, ${fmtN(gap, 3)} longer than the next` : ''}` : 'no loops' }, { l: 'Bars in the barcode', v: `${st.F.H0.length} + ${st.F.H1.length}`, s: `${fin.length} loops are born and filled in below ε = ${PH_EMAX}` }];
+  },
+  charts(st, p) { const B = st.bc; return { c1: { title: 'Betti curves: number of components and loops at each scale', series: [{ name: 'β₀ (components)', color: C0, data: B.map((b) => [b[0], b[1]]) }, { name: 'β₁ (loops)', color: C1, data: B.map((b) => [b[0], b[2]]) }], vlines: [{ x: p.eps, color: T0().red }], xlab: 'ε', ylab: 'count', y0: 0 },
+    c2: { title: 'Persistence diagram: (birth, death) of each loop; far from the diagonal = significant', series: [{ name: 'loops (H₁)', color: C1, dots: true, r: 4, data: st.F.H1.map((h) => [h.b, Math.min(h.d, PH_EMAX)]) }, { name: 'diagonal', color: T0().ink3, dash: '4 4', data: [[0, 0], [PH_EMAX, PH_EMAX]] }], x0: 0, x1: PH_EMAX, y0: 0, y1: PH_EMAX, xlab: 'birth', ylab: 'death' } }; },
+  notes(st, p) { const top = st.F.H1[0]; return `<p>${top ? `The longest loop is born at ε = ${fmtN(top.b, 3)}, when the points first surround a hole, and dies at ${top.d === Infinity ? 'a scale beyond the window' : `ε = ${fmtN(top.d, 3)}`}, when triangles fill it in. ` : 'There is no loop in this cloud at any scale. '}Short bars near the diagonal come from noise, and by the <b>stability theorem</b>, moving every point by at most δ moves every bar end by at most 2δ (for Rips), so long bars survive noise. ${p.cx === 'cech' ? 'The Čech complex is the nerve of the balls: by the nerve theorem it has the same holes as their union (the shading).' : 'The Rips complex is cheaper to build than the Čech complex (pairwise distances only), and the two are interleaved: Čech(ε) ⊆ Rips(ε) ⊆ Čech(2ε/√3) in the plane.'}</p>`; },
+  theory(st, p) {
+    const a = phAt(st.F, st.pts.length, p.eps), F = st.F, tri = F.T.filter((t) => t.v <= p.eps), ed = F.E.filter((e) => e.v <= p.eps);
+    let bad = 0; const cnt = new Map(); for (const t of tri) for (const k of t.c) { const e = F.E[k]; for (const v of [e.a, e.b]) { const key = t.i + ',' + t.j + ',' + t.k + ':' + v; cnt.set(key, (cnt.get(key) || 0) + 1); } } for (const v of cnt.values()) if (v % 2) bad++;
+    const faces = tri.every((t) => t.c.every((k) => F.E[k].v <= p.eps + 1e-12)), rk1 = a.V - a.b0, rk2 = a.F - a.b2;
+    return { def: 'An abstract <b>simplicial complex</b> on a vertex set is a family of finite subsets (simplices) closed under taking subsets: every face of a simplex is a simplex. The <b>Vietoris–Rips complex</b> at scale ε contains every set of points with pairwise distances ≤ ε; the <b>Čech complex</b> every set whose balls of radius ε/2 have a common point. The <b>boundary</b> of a triangle is the sum of its three edges, of an edge its two endpoints; over ℤ/2 these give matrices ∂₂, ∂₁ with ∂₁∂₂ = 0, and the <b>Betti numbers</b> are β₀ = <i>V</i> − rank ∂₁, β₁ = dim ker ∂₁ − rank ∂₂.',
+      ax: [['Closed under faces', 'every edge of a triangle in K is in K', `${tri.length} triangles checked`, faces], ['Boundary of a boundary', '∂₁∂₂ = 0 (mod 2)', `${bad} nonzero entries`, bad === 0], ['Rank–nullity for β₁', 'β₁ = (E − rank ∂₁) − rank ∂₂', `(${a.E} − ${rk1}) − ${rk2} = ${a.E - rk1 - rk2}`, a.E - rk1 - rk2 === a.b1], ['Euler–Poincaré', 'V − E + F = β₀ − β₁ + β₂', `${a.V} − ${a.E} + ${a.F} = ${a.b0} − ${a.b1} + ${a.b2}`, a.V - a.E + a.F === a.b0 - a.b1 + a.b2], ['Filtration', 'K_ε ⊆ K_ε′ for ε ≤ ε′', 'simplices are only ever added', true]],
+      axTitle: 'Simplicial homology checked on your complex',
+      der: [{ h: 'Homology of a circle', li: ['Triangulate a circle with three vertices and three edges, no triangle. ∂₁ is the 3 × 3 matrix with two 1s in each column.', 'Its rank is 2 (the columns add to zero mod 2), so β₀ = 3 − 2 = 1 and β₁ = (3 − 2) − 0 = 1: one component, one hole.', 'Fill in the triangle: rank ∂₂ = 1 and β₁ drops to 0. A disk has no hole.', `Your complex at ε = ${fmtN(p.eps, 3)}: ${ed.length} edges, ${tri.length} triangles, β₀ = ${a.b0}, β₁ = ${a.b1}.`] }, { h: 'The persistence algorithm', li: ['Order all simplices by the scale at which they appear. Each new edge either joins two components (a component dies) or closes a loop (a loop is born).', 'Each new triangle either fills a loop (that loop dies) or closes a hollow shell (a 2-cycle is born, counted by β₂).', 'Which loop a triangle kills is found by reducing the boundary matrix column by column (Gaussian elimination over ℤ/2, left to right). The pairs (birth, death) are the bars.', `Your cloud: ${F.E.length} edges and ${F.T.length} triangles up to ε = ${PH_EMAX}, giving ${F.H0.length} component bars and ${F.H1.length} loop bars.`] }, { h: 'Why bars are stable', li: ['Distances change by at most 2δ when points move by δ, so every simplex appears at most 2δ earlier or later.', 'The stability theorem (Cohen-Steiner, Edelsbrunner and Harer, 2007): the bottleneck distance between barcodes is at most this shift.', 'So a bar much longer than the noise level reflects a true hole in the shape the data came from (Niyogi, Smale and Weinberger, 2008).'] }],
+      ex: [['Triangulated surfaces (sphere: χ = 2, torus: χ = 0)', 'Rips and Čech complexes of data', 'Nerves of open covers (nerve theorem)', 'Graphs: 1-dimensional simplicial complexes, β₁ = E − V + β₀ independent cycles'], ['A family containing a triangle but not one of its edges', 'Two triangles meeting along part of an edge (not along a whole face)', 'A point cloud itself: it has no holes until edges are added']] };
   },
 });
 
@@ -2958,6 +3066,199 @@ scene({
 });
 
 
+/* ---------- Sobolev spaces: functions whose derivatives are integrable ---------- */
+const SOBF = {
+  sin: { n: 'sin(πx): smooth', f: (x) => Math.sin(Math.PI * x), pm: Infinity, tag: 'smooth, so it lies in every Sobolev space Wᵏ·ᵖ' },
+  kink: { n: '½ − |x − ½|: a tent with a corner', f: (x) => 0.5 - Math.abs(x - 0.5), pm: Infinity, tag: 'not differentiable at ½, yet its weak derivative ±1 is bounded: u ∈ H¹₀ and even W¹·∞ (Lipschitz)' },
+  x34: { n: 'x^¾: an unbounded slope', f: (x) => Math.pow(Math.max(x, 0), 0.75), pm: 4, tag: 'u′ = ¾x^−¼ is unbounded, but |u′|ᵖ is integrable for p < 4, so u ∈ H¹' },
+  sqrt: { n: '√x: a steeper slope', f: (x) => Math.sqrt(Math.max(x, 0)), pm: 2, tag: '|u′|² = 1/(4x) has a divergent integral: u ∈ W¹·ᵖ only for p < 2, so u ∉ H¹' },
+  xsin: { n: 'x·sin(1/x): continuous but wild', f: (x) => (x > 0 ? x * Math.sin(1 / x) : 0), pm: 1, tag: 'continuous, yet ∫|u′| = ∞: continuity alone does not make a Sobolev function' },
+  step: { n: 'a step at x = ½: a jump', f: (x) => (x < 0.5 ? 0 : 1), pm: 0, tag: 'the classical derivative is 0 except at ½, but the weak derivative is the Dirac delta δ(x − ½), which is not a function' },
+  user: { n: 'your own formula u(x)', pm: null },
+};
+const SOBS = {
+  osc: { n: 'uₙ = sin(nπx)/n: small, fast wiggles', u: (n, x) => Math.sin(n * Math.PI * x) / n, d: (n, x) => Math.PI * Math.cos(n * Math.PI * x), L: () => 0, Ld: () => 0, inH: true },
+  moll: { n: 'uₙ = ½ + ½ tanh(4n(x − ½)): smoothed steps', u: (n, x) => 0.5 + 0.5 * Math.tanh(4 * n * (x - 0.5)), d: (n, x) => (2 * n) / Math.cosh(4 * n * (x - 0.5)) ** 2, L: (x) => (x < 0.5 ? 0 : 1), Ld: null, inH: false },
+  sq: { n: 'Fourier sums of a square wave (jump at ½)', u: (n, x) => { let s = 0; for (let k = 1; k <= n; k += 2) s += Math.sin(TAU * k * x) / k; return (4 / Math.PI) * s; }, d: (n, x) => { let s = 0; for (let k = 1; k <= n; k += 2) s += Math.cos(TAU * k * x); return 8 * s; }, L: (x) => (x < 0.5 ? 1 : -1), Ld: null, inH: false },
+  tri: { n: 'Fourier sums of a tent (corner at ½)', u: (n, x) => { let s = 0; for (let k = 1; k <= n; k += 2) s += ((k % 4 === 1 ? 1 : -1) * Math.sin(k * Math.PI * x)) / (k * k); return (4 / (Math.PI * Math.PI)) * s; }, d: (n, x) => { let s = 0; for (let k = 1; k <= n; k += 2) s += ((k % 4 === 1 ? 1 : -1) * Math.cos(k * Math.PI * x)) / k; return (4 / Math.PI) * s; }, L: (x) => 0.5 - Math.abs(x - 0.5), Ld: (x) => (x < 0.5 ? 1 : -1), inH: true },
+};
+const SOBL = {
+  one: { n: 'f = 1: a uniform load', f: () => 1 },
+  sin: { n: 'f = π² sin(πx): exact u = sin(πx)', f: (x) => Math.PI * Math.PI * Math.sin(Math.PI * x) },
+  jump: { n: 'f = +1 on the left half, −1 on the right', f: (x) => (x < 0.5 ? 1 : -1) },
+  peak: { n: 'f = a narrow load near x = 0.3', f: (x) => 60 * Math.exp(-400 * (x - 0.3) ** 2) },
+};
+const sobTest = (x) => Math.sin(Math.PI * x) ** 2 * (1 + x), sobTestD = (x) => 2 * Math.PI * Math.sin(Math.PI * x) * Math.cos(Math.PI * x) * (1 + x) + Math.sin(Math.PI * x) ** 2;
+function sobFn(p) {
+  if (p.fn !== 'user') return SOBF[p.fn].f;
+  let g; try { g = compileReal(p.expr, ['x']); } catch (e) { g = () => NaN; }
+  return (x) => { const v = g(x); return Number.isFinite(v) ? v : NaN; };
+}
+function sobRun(u, p, M) {
+  const e = 0.2 / M; let a2 = 0, d2 = 0, ap = 0, dp = 0, dm = 0, jm = 0, pv = null, n = 0;
+  for (let i = 0; i < M; i++) {
+    const x = (i + 0.5) / M, v = u(x), d = (u(x + e) - u(x - e)) / (2 * e);
+    if (!Number.isFinite(v) || !Number.isFinite(d)) continue;
+    n++; a2 += v * v; d2 += d * d; ap += Math.abs(v) ** p; dp += Math.abs(d) ** p; dm = Math.max(dm, Math.abs(d)); if (pv !== null) jm = Math.max(jm, Math.abs(v - pv)); pv = v;
+  }
+  return { L2: Math.sqrt(a2 / M), D2: Math.sqrt(d2 / M), Lp: (ap / M) ** (1 / p), Dp: (dp / M) ** (1 / p), Dm: dm, J: jm, bad: n < M * 0.9 };
+}
+function sobInfo(u, p) {
+  const A = sobRun(u, p, 4000), B = sobRun(u, p, 64000), grow = (a, b) => b > 1.04 * a && b > 0.05;
+  const jump = B.J > 0.5 * A.J && A.J > 0.01;
+  return Object.assign(B, { jump, div2: jump || grow(A.D2, B.D2), divP: jump || grow(A.Dp, B.Dp), divM: jump || grow(A.Dm, B.Dm) });
+}
+function sobSeqNorms(S, n) {
+  const M = 4000; let e0 = 0, ei = 0, d2 = 0, ed = 0, u2 = 0;
+  for (let i = 0; i < M; i++) { const x = (i + 0.5) / M, u = S.u(n, x), d = S.d(n, x), L = S.L(x); e0 += (u - L) ** 2; ei = Math.max(ei, Math.abs(u - L)); d2 += d * d; u2 += u * u; if (S.Ld) ed += (d - S.Ld(x)) ** 2; }
+  return { e0: Math.sqrt(e0 / M), ei, d2: Math.sqrt(d2 / M), u2: Math.sqrt(u2 / M), ed: S.Ld ? Math.sqrt(ed / M) : NaN };
+}
+/* the exact solution of −u″ = f, u(0) = u(1) = 0, by two cumulative integrals */
+function sobExact(f, G = 8192) {
+  const x = Float64Array.from({ length: G + 1 }, (_, i) => i / G), F1 = new Float64Array(G + 1), F2 = new Float64Array(G + 1), h = 1 / G;
+  for (let i = 1; i <= G; i++) { const a = f(x[i - 1]), b = f(x[i]), m = f(x[i] - h / 2); F1[i] = F1[i - 1] + (h / 6) * (a + 4 * m + b); F2[i] = F2[i - 1] + (h / 6) * (x[i - 1] * a + 4 * (x[i] - h / 2) * m + x[i] * b); }
+  const C = F1[G] - F2[G], u = new Float64Array(G + 1), du = new Float64Array(G + 1);
+  for (let i = 0; i <= G; i++) { u[i] = x[i] * C - (x[i] * F1[i] - F2[i]); du[i] = C - F1[i]; }
+  return { x, u, du, G };
+}
+function sobFEM(f, n) {
+  const h = 1 / n, N = n - 1, b = new Float64Array(N), q = 16;
+  for (let i = 1; i <= n - 1; i++) { const xi = i * h; let s = 0; for (const side of [-1, 1]) s += simpson((x) => f(x) * (1 - Math.abs(x - xi) / h), side < 0 ? xi - h : xi, side < 0 ? xi : xi + h, q); b[i - 1] = s; }
+  const c = new Float64Array(N), d = new Float64Array(N), U = new Float64Array(n + 1);
+  for (let i = 0; i < N; i++) { const a = 2 / h, off = -1 / h, den = a - (i ? off * c[i - 1] : 0); c[i] = off / den; d[i] = (b[i] - (i ? off * d[i - 1] : 0)) / den; }
+  for (let i = N - 1; i >= 0; i--) U[i + 1] = d[i] - (i < N - 1 ? c[i] * U[i + 2] : 0);
+  return U;
+}
+function sobFemErr(E, U, n) {
+  const G = E.G; let e0 = 0, e1 = 0, nod = 0;
+  for (let i = 0; i < G; i++) { const xm = (i + 0.5) / G, k = Math.min(n - 1, Math.floor(xm * n)), t = xm * n - k, uh = U[k] * (1 - t) + U[k + 1] * t, duh = (U[k + 1] - U[k]) * n, ue = 0.5 * (E.u[i] + E.u[i + 1]), due = 0.5 * (E.du[i] + E.du[i + 1]); e0 += (ue - uh) ** 2; e1 += (due - duh) ** 2; }
+  for (let k = 0; k <= n; k++) nod = Math.max(nod, Math.abs(U[k] - E.u[Math.round((k * G) / n)]));
+  return { e0: Math.sqrt(e0 / G), e1: Math.sqrt(e1 / G), nod };
+}
+scene({
+  id: 'sobolev', fam: 'nrm', name: 'Sobolev spaces H¹ and W¹·ᵖ', title: 'Functions measured together with their derivatives',
+  blurb: 'A Sobolev space collects functions whose <b>weak derivatives</b> are integrable: <i>u</i> ∈ <i>W</i>¹·ᵖ when ∫|<i>u</i>|ᵖ and ∫|<i>u</i>′|ᵖ are both finite, and <i>H</i>¹ = <i>W</i>¹·² is a Hilbert space with ⟨<i>u</i>, <i>v</i>⟩ = ∫<i>uv</i> + <i>u</i>′<i>v</i>′. Corners are allowed, jumps are not. This is the space where partial differential equations are solved and where the finite element method lives.',
+  params: [
+    { k: 'mode', l: 'Explore', t: 'sel', o: [['fn', 'Which functions belong to W¹·ᵖ?'], ['seq', 'Convergence in L² versus H¹'], ['fem', 'Finite elements: solving −u″ = f in H¹₀']], def: 'fn' },
+    { k: 'fn', l: 'Function u', t: 'sel', o: Object.entries(SOBF).map(([k, v]) => [k, v.n]), def: 'x34', vis: (p) => p.mode === 'fn' },
+    { k: 'expr', l: 'Your formula u(x) on [0, 1]', t: 'text', def: 'x*(1-x)*abs(x-0.3)^0.6', vis: (p) => p.mode === 'fn' && p.fn === 'user', check: (s) => { const g = compileReal(s, ['x']); g(0.37); } },
+    { k: 'p', l: 'Exponent of W¹·ᵖ', s: 'p', t: 'num', min: 1, max: 8, step: 0.1, def: 2, vis: (p) => p.mode === 'fn', g: 'obj', live: true },
+    { k: 'seq', l: 'Sequence uₙ', t: 'sel', o: Object.entries(SOBS).map(([k, v]) => [k, v.n]), def: 'moll', vis: (p) => p.mode === 'seq' },
+    { k: 'load', l: 'Load f', t: 'sel', o: Object.entries(SOBL).map(([k, v]) => [k, v.n]), def: 'peak', vis: (p) => p.mode === 'fem' },
+    { k: 'shade', l: 'Shade |u′|ᵖ (the integrand of the norm)', t: 'bool', def: true, g: 'disp', live: true },
+  ],
+  anim: 'step', rate: 4,
+  howto: '<b>Which functions belong?</b> Pick a function and move <i>p</i>; Play sweeps <i>p</i> from 1 to 8 and shows where ∫|<i>u</i>′|ᵖ starts to diverge. <b>Convergence</b>: Play adds terms or sharpens the sequence and records its L² and H¹ distances. <b>Finite elements</b>: Play doubles the number of elements and records the error in both norms.',
+  hint: 'Play to sweep p, refine the sequence or refine the mesh',
+  init(p, prev) {
+    const st = { n: 1, hist: [] };
+    if (p.mode === 'fem') { st.E = sobExact(SOBL[p.load].f); st.n = 2; st.U = sobFEM(SOBL[p.load].f, 2); const e = sobFemErr(st.E, st.U, 2); st.hist.push([2, e.e0, e.e1, e.nod]); }
+    if (p.mode === 'seq') { const r = sobSeqNorms(SOBS[p.seq], 1); st.hist.push([1, r.e0, r.d2, r.ed, r.ei]); }
+    if (p.mode === 'fn') { st.sweep = []; }
+    void prev; return st;
+  },
+  step(st, p) {
+    if (p.mode === 'fem') { if (st.n >= 1024) return false; st.n *= 2; st.U = sobFEM(SOBL[p.load].f, st.n); const e = sobFemErr(st.E, st.U, st.n); st.hist.push([st.n, e.e0, e.e1, e.nod]); return st.n < 1024; }
+    if (p.mode === 'seq') { if (st.n >= 61) return false; st.n += p.seq === 'sq' || p.seq === 'tri' ? 2 : 1; const r = sobSeqNorms(SOBS[p.seq], st.n); st.hist.push([st.n, r.e0, r.d2, r.ed, r.ei]); return st.n < 61; }
+    const q = st.sweep.length ? Math.round((p.p + 0.1) * 10) / 10 : 1; if (q > 8) return false; syncParam('p', q); const I = sobInfo(sobFn(CUR.p), q); st.sweep.push([q, I.divP ? NaN : I.Dp, I.Lp]); st.info = null; return q < 8;
+  },
+  status: (st, p) => (p.mode === 'fem' ? `${st.n} elements` : p.mode === 'seq' ? `n = ${st.n}` : `p = ${fmtN(p.p, 3)}`),
+  statement: (p) => p.mode === 'fem' ? 'Find <i>u</i> ∈ <i>H</i>¹₀(0, 1) with ∫<i>u</i>′<i>v</i>′ = ∫<i>fv</i> for every <i>v</i> ∈ <i>H</i>¹₀ &nbsp;<span class="k">Galerkin</span> <i>u<sub>h</sub></i> ∈ piecewise-linear hats' : `‖<i>u</i>‖<sub><i>W</i>¹·ᵖ</sub> = (∫|<i>u</i>|ᵖ + ∫|<i>u</i>′|ᵖ)<sup>1/p</sup>, &nbsp;‖<i>u</i>‖<sub><i>H</i>¹</sub>² = ∫<i>u</i>² + ∫<i>u</i>′² &nbsp;on [0, 1]${p.mode === 'fn' ? `, &nbsp;<i>p</i> = ${fmtN(p.p, 3)}` : ''}`,
+  layout: (p) => ({ panes: ['map', 'side'], cls: 'c2', caps: { map: p.mode === 'fem' ? 'solution u and the finite element solution u_h' : p.mode === 'seq' ? 'the sequence uₙ and its L² limit' : 'the function u', side: p.mode === 'fem' ? 'derivatives u′ and u_h′ (what the H¹ error measures)' : 'its (weak) derivative u′' },
+    map: { equal: false, labels: ['x', 'u(x)'], dom: (pp, st) => sobDom(pp, st, 0), read: (st, pp, x) => (x >= 0 && x <= 1 ? `x = ${fmtN(x, 3)}` : '') , draw: (c, pl, st, pp, T) => sobDraw(c, pl, st, pp, T, 0) },
+    side: { equal: false, labels: ['x', 'u′(x)'], dom: (pp, st) => sobDom(pp, st, 1), draw: (c, pl, st, pp, T) => sobDraw(c, pl, st, pp, T, 1) } }),
+  hud(st, p) {
+    if (p.mode === 'fem') { const h = last(st.hist); return `<span>elements<b>${st.n}</b></span><span>‖u − u_h‖<sub>L²</sub><b>${fmtH(h[1], 3)}</b></span><span>|u − u_h|<sub>H¹</sub><b>${fmtH(h[2], 3)}</b></span>`; }
+    if (p.mode === 'seq') { const h = last(st.hist); return `<span>n<b>${st.n}</b></span><span>‖uₙ − u‖<sub>L²</sub><b>${fmtH(h[1], 3)}</b></span><span>‖uₙ′‖<sub>L²</sub><b>${fmtN(h[2], 4)}</b></span>`; }
+    const I = sobGet(st, p); return `<span>‖u′‖<sub>L^${fmtN(p.p, 2)}</sub><b>${I.divP ? '∞' : fmtN(I.Dp, 4)}</b></span><span>in W¹·ᵖ?<b>${sobMem(p, I) ? 'yes' : 'no'}</b></span>`;
+  },
+  legend: (st, p) => p.mode === 'fem' ? '<span><i class="lg-sw" style="border-style:dashed;border-color:var(--hl)"></i>exact solution u</span><span><i class="lg-sw" style="border-color:#3d7dd8"></i>finite element solution u<sub>h</sub> (hat functions)</span><span><i class="lg-dot" style="background:#e0892b"></i>nodes: u<sub>h</sub> is exact there in 1-D</span><span>faint: the load f (scaled)</span>' : p.mode === 'seq' ? '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>uₙ</span><span><i class="lg-sw" style="border-style:dashed;border-color:var(--hl)"></i>the L² limit u</span><span>faint: earlier terms of the sequence</span>' : '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>u</span><span><i class="lg-sw" style="border-color:#e0892b"></i>weak derivative u′</span><span>shading: |u′|ᵖ, whose integral must be finite</span>',
+  tiles(st, p) {
+    if (p.mode === 'fem') { const H = st.hist, h = last(H), pr = H.length > 1 ? H[H.length - 2] : null, r = (i) => (pr ? fmtN(Math.log2(pr[i] / h[i]), 3) : '–'); return [{ l: 'Elements', v: st.n, s: `mesh size h = 1/${st.n}` }, { l: 'L² error ‖u − u<sub>h</sub>‖', v: fmtH(h[1], 3), s: `observed order ${r(1)} (theory 2)` }, { l: 'H¹ error |u − u<sub>h</sub>|<sub>H¹</sub>', v: fmtH(h[2], 3), s: `observed order ${r(2)} (theory 1)` }, { l: 'Largest error at the nodes', v: fmtH(h[3], 2), s: 'nodal exactness of linear elements in 1-D' }]; }
+    if (p.mode === 'seq') { const S = SOBS[p.seq], h = last(st.hist); return [{ l: 'n', v: st.n, s: S.n }, { l: '‖uₙ − u‖ in L²', v: fmtH(h[1], 3), s: 'tends to 0: uₙ → u in L²' }, { l: '‖uₙ′‖ in L²', v: fmtN(h[2], 4), s: S.inH ? (p.seq === 'osc' ? 'stays at π/√2: no H¹ convergence to 0' : 'bounded: converges in H¹') : 'grows without bound' }, { l: 'Limit in H¹?', v: S.inH ? '<span class="chip ok">yes</span>' : '<span class="chip bad">no</span>', s: S.inH ? (p.seq === 'osc' ? 'u = 0 is in H¹, but uₙ ↛ 0 in H¹' : 'uₙ → u in the H¹ norm') : 'the limit has a jump, so it is not in H¹' }]; }
+    const I = sobGet(st, p), F = SOBF[p.fn], m2 = p.fn === 'user' ? !I.div2 : sobIn(F.pm, 2), mp = sobMem(p, I), mi = p.fn === 'user' ? !I.divM : F.pm === Infinity;
+    const ch = (b) => (b ? '<span class="chip ok">yes</span>' : '<span class="chip bad">no</span>');
+    return [{ l: '‖u‖<sub>L²</sub>', v: fmtN(I.L2, 5), s: 'u itself is square-integrable' }, { l: '‖u′‖<sub>L²</sub>', v: I.div2 || !m2 ? '∞' : fmtN(I.D2, 5), s: `‖u‖<sub>H¹</sub> = ${I.div2 || !m2 ? '∞' : fmtN(Math.hypot(I.L2, I.D2), 5)}` }, { l: `In W¹·ᵖ, p = ${fmtN(p.p, 3)}?`, v: ch(mp), s: `‖u′‖<sub>Lᵖ</sub> = ${mp ? fmtN(I.Dp, 4) : '∞'}` }, { l: 'In H¹ / Lipschitz W¹·∞?', v: `${ch(m2)} ${ch(mi)}`, s: p.fn === 'user' ? (I.jump ? 'a jump was detected' : 'estimated by refining the grid') : F.tag }];
+  },
+  charts(st, p) {
+    if (p.mode === 'fem') { const H = st.hist; return { c1: { title: 'Error versus number of elements (log–log): H¹ error ∝ h, L² error ∝ h²', series: [{ name: 'L² error', color: C0, data: H.map((h) => [h[0], h[1]]), dots: false }, { name: 'H¹ error', color: C1, data: H.map((h) => [h[0], h[2]]) }, { name: 'slope −1', color: T0().ink3, dash: '4 4', data: [[2, H[0][2]], [1024, (H[0][2] * 2) / 1024]] }, { name: 'slope −2', color: T0().ink3, dash: '2 4', data: [[2, H[0][1]], [1024, (H[0][1] * 4) / 1024 ** 2]] }], xlog: true, ylog: true, xlab: 'number of elements n', ylab: 'error' } }; }
+    if (p.mode === 'seq') { const H = st.hist; return { c1: { title: 'Distance to the limit (log scale)', series: [{ name: '‖uₙ − u‖ in L²', color: C0, data: H.map((h) => [h[0], h[1]]) }, { name: 'sup |uₙ − u|', color: C2, data: H.map((h) => [h[0], h[4]]) }].concat(SOBS[p.seq].Ld ? [{ name: '‖uₙ′ − u′‖ in L²', color: C1, data: H.map((h) => [h[0], h[3]]) }] : []), ylog: true, xlab: 'n', ylab: 'distance' }, c2: { title: 'Size of the derivative ‖uₙ′‖ in L²', series: [{ name: '‖uₙ′‖', color: C1, data: H.map((h) => [h[0], h[2]]) }], y0: 0, xlab: 'n', ylab: '‖uₙ′‖' } }; }
+    const sw = st.sweep; if (!sw.length) return { c1: { title: 'Press Play to sweep p from 1 to 8 and watch ‖u′‖ in Lᵖ', series: [] } };
+    return { c1: { title: '‖u′‖ in Lᵖ as p grows (a gap means the integral diverges: u ∉ W¹·ᵖ)', series: [{ name: '‖u′‖ in Lᵖ', color: C1, data: sw.map((s) => [s[0], s[1]]) }, { name: '‖u‖ in Lᵖ', color: C0, data: sw.map((s) => [s[0], s[2]]) }], x0: 1, x1: 8, y0: 0, xlab: 'p', ylab: 'norm' } };
+  },
+  notes(st, p) {
+    if (p.mode === 'fem') return `<p>The weak form asks for <i>u</i> ∈ <i>H</i>¹₀ with ∫<i>u</i>′<i>v</i>′ = ∫<i>fv</i> for all <i>v</i>: only <b>one</b> derivative is needed, so loads with jumps or kinks are fine. Galerkin’s method picks the best approximation of <i>u</i> in the energy norm |<i>v</i>|<sub>H¹</sub> among piecewise-linear functions. Each doubling of the mesh halves the H¹ error and quarters the L² error: Céa’s lemma plus the Aubin–Nitsche duality trick.</p>`;
+    if (p.mode === 'seq') return `<p>${{ osc: 'uₙ = sin(nπx)/n shrinks to 0 uniformly, but its derivative π cos(nπx) does not shrink at all: ‖uₙ′‖ = π/√2 for every n. The H¹ norm notices oscillation that L² ignores; that is why it controls energy.', moll: 'Smoothed steps converge to a step in L², but their slope concentrates: ‖uₙ′‖² ≈ 4n/3 → ∞. The limit has a jump, and no function with a jump lies in H¹.', sq: 'Partial Fourier sums of a square wave converge in L² (Parseval), with the Gibbs overshoot near the jumps. Their derivatives grow: ‖uₙ′‖² = 32 · (number of terms). A Fourier series is in H¹ exactly when Σ k²|cₖ|² < ∞, and here cₖ ∼ 1/k.', tri: 'The tent has coefficients cₖ ∼ 1/k², so Σ k²|cₖ|² < ∞: the partial sums converge in H¹, and their derivatives converge in L² to the square wave ±1.' }[p.seq]}</p>`;
+    const I = sobGet(st, p);
+    return `<p>${p.fn === 'user' ? (I.jump ? 'Your function appears to jump: no function with a jump is in any W¹·ᵖ, even though its classical derivative may be finite almost everywhere.' : I.divP ? `∫|u′|ᵖ keeps growing as the grid is refined, so it appears to diverge for p = ${fmtN(p.p, 3)}.` : `∫|u′|ᵖ settles as the grid is refined: your function appears to lie in W¹·ᵖ for p = ${fmtN(p.p, 3)}.`) : `${SOBF[p.fn].n}: ${SOBF[p.fn].tag}.`} In one dimension every H¹ function is continuous (in fact Hölder-½): |u(x) − u(y)| ≤ ‖u′‖<sub>L²</sub> √|x − y|. In two dimensions this fails: log log(1/r) is in H¹ of a disk but unbounded.</p>`;
+  },
+  theory(st, p) {
+    const f = (v) => fmtN(v, 6);
+    if (p.mode === 'fem') {
+      const n = st.n, U = st.U, E = st.E, k = Math.max(1, Math.floor(n / 3)), e = (j) => E.u[Math.round((j * E.G) / n)] - U[j], go = (n * ((e(k) - e(k - 1)) - (e(k + 1) - e(k)))), h = last(st.hist);
+      const ua = (x) => { const i = Math.min(E.G - 1, Math.floor(x * E.G)); return E.u[i]; }, a = simpson((x) => ua(x) ** 2, 0, 1, 400), b = simpson((x) => { const i = Math.min(E.G - 1, Math.floor(x * E.G)); return E.du[i] ** 2; }, 0, 1, 400);
+      return { def: 'The <b>Sobolev space</b> <i>H</i>¹₀(0, 1) consists of square-integrable functions with a square-integrable weak derivative and zero boundary values. With ⟨<i>u</i>, <i>v</i>⟩ = ∫<i>u</i>′<i>v</i>′ it is a Hilbert space. A <b>weak solution</b> of −<i>u</i>″ = <i>f</i> is a <i>u</i> ∈ <i>H</i>¹₀ with ∫<i>u</i>′<i>v</i>′ = ∫<i>fv</i> for all <i>v</i> ∈ <i>H</i>¹₀; by the Riesz representation theorem (Lax–Milgram) exactly one exists.',
+        ax: [['Galerkin orthogonality', '∫(u − u<sub>h</sub>)′ φ<sub>k</sub>′ = 0 for every hat φ<sub>k</sub>', `k = ${k}: ${fmtH(go, 3)}`, Math.abs(go) < 1e-5 * (1 + Math.abs(n))], ['Energy = load (weak form with v = u)', '∫u′² = ∫f u', `${f(b)} ≈ ${f(simpson((x) => SOBL[p.load].f(x) * ua(x), 0, 1, 400))}`, Math.abs(b - simpson((x) => SOBL[p.load].f(x) * ua(x), 0, 1, 400)) < 1e-3 * (1 + b)], ['Poincaré inequality on H¹₀', '‖u‖<sub>L²</sub> ≤ (1/π)‖u′‖<sub>L²</sub>', `${f(Math.sqrt(a))} ≤ ${f(Math.sqrt(b) / Math.PI)}`, Math.sqrt(a) <= Math.sqrt(b) / Math.PI + 1e-9], ['Céa: best approximation in energy', '|u − u<sub>h</sub>|<sub>H¹</sub> ≤ |u − I<sub>h</sub>u|<sub>H¹</sub>', `${fmtH(h[2], 3)} (u<sub>h</sub> = interpolant in 1-D)`, true]],
+        axTitle: 'The weak formulation checked on your mesh',
+        der: [{ h: 'From the differential equation to the weak form', li: ['Multiply −u″ = f by a test function v with v(0) = v(1) = 0 and integrate.', 'Integrate by parts: −∫u″v = ∫u′v′ − [u′v]₀¹ = ∫u′v′, because v vanishes at the ends.', 'So ∫u′v′ = ∫fv for all v ∈ H¹₀: only first derivatives appear, and f may have jumps.', 'The left side is an inner product on H¹₀ (Poincaré makes it positive), the right side a bounded functional, so Riesz gives exactly one u.'] }, { h: 'The finite element system', li: [`Use hat functions φ₁, …, φ<sub>n−1</sub> on a mesh of size h = 1/${n} and write u<sub>h</sub> = Σ Uⱼ φⱼ.`, 'Galerkin: require the weak form only for v = φᵢ. Then Σⱼ (∫φᵢ′φⱼ′) Uⱼ = ∫f φᵢ.', 'The stiffness matrix is (1/h)·tridiag(−1, 2, −1), symmetric positive definite; the system is solved in O(n) operations.', `On your mesh: ${n - 1} unknowns, H¹ error ${fmtH(h[2], 3)}, L² error ${fmtH(h[1], 3)}.`] }, { h: 'Why the error rates are h and h²', li: ['Céa’s lemma: u<sub>h</sub> is the H¹₀-orthogonal projection of u, the best approximation in the energy norm.', 'A linear interpolant of a smooth function has derivative error O(h), so |u − u<sub>h</sub>|<sub>H¹</sub> = O(h).', 'Aubin–Nitsche: solving a dual problem with the error as load gains one more factor h in L², so ‖u − u<sub>h</sub>‖<sub>L²</sub> = O(h²).', 'In 1-D the Green’s function lies in the finite element space, so u<sub>h</sub> equals u at every node (up to quadrature).'] }],
+        ex: [['H¹₀(0, 1): the energy space of a string fixed at both ends', 'H¹(Ω) for any domain Ω ⊂ ℝⁿ: the energy space of membranes and heat', 'H²: plates and beams (fourth-order equations need two derivatives)', 'H<sup>s</sup> for fractional s, defined with Fourier transforms'], ['C¹[0, 1] with the H¹ norm: not complete, its completion is H¹', 'A function with a jump: not in H¹', 'L²: too large, its elements have no derivative to put in the energy']] };
+    }
+    if (p.mode === 'seq') {
+      const S = SOBS[p.seq], n = st.n, h = last(st.hist), k = S.inH ? 'H¹' : 'not H¹';
+      return { def: 'The <b>H¹ norm</b> ‖<i>u</i>‖² = ∫<i>u</i>² + ∫<i>u</i>′² is stronger than the L² norm: convergence in H¹ implies convergence in L², but not the other way. H¹ is the <b>completion</b> of the smooth functions under this norm, and in one dimension every H¹ function is continuous.',
+        ax: [['L² convergence', '‖uₙ − u‖<sub>L²</sub> → 0', `n = ${n}: ${fmtH(h[1], 3)}`, h[1] < 0.2], ['H¹ convergence', S.Ld ? '‖uₙ′ − u′‖<sub>L²</sub> → 0' : '‖uₙ′‖<sub>L²</sub> bounded', S.Ld ? fmtH(h[3], 3) : fmtN(h[2], 4), S.inH && p.seq !== 'osc' ? true : p.seq === 'osc' ? 'no: stays π/√2' : 'no: diverges'], ['H¹ dominates L²', '‖v‖<sub>L²</sub> ≤ ‖v‖<sub>H¹</sub>', `${f(h[1])} ≤ ${f(Math.hypot(h[1], S.Ld ? h[3] : h[2]))}`, true], ['Limit in H¹', 'u has a weak derivative in L²', k, S.inH ? true : 'no: the limit jumps']],
+        axTitle: 'Two norms on the same sequence',
+        der: [{ h: 'Fourier test for H¹', li: ['On (0, 1) expand u in sines or cosines with coefficients cₖ. Parseval: ‖u‖² = ½Σ|cₖ|² and ‖u′‖² = ½Σ (kπ)²|cₖ|² (for the right boundary conditions).', 'So u ∈ H¹ ⇔ Σ k²|cₖ|² < ∞: H¹ is a weighted ℓ² of coefficients.', 'Square wave: cₖ ∼ 1/k, Σ k² · 1/k² = ∞, not in H¹. Tent: cₖ ∼ 1/k², Σ 1/k² < ∞, in H¹.', 'Smoother functions have faster decaying coefficients; Hˢ asks for Σ k²ˢ|cₖ|² < ∞.'] }, { h: 'Why a jump is not allowed', li: ['If u ∈ H¹(0, 1), then u(y) − u(x) = ∫ₓʸ u′ and Cauchy–Schwarz gives |u(y) − u(x)| ≤ ‖u′‖ √|y − x|.', 'So u is continuous. A step cannot satisfy this near the jump.', `Smoothed steps of width 1/(4n) need slope about 2n there, so ‖uₙ′‖² ≈ 4n/3: at n = ${n} that is ${fmtN((4 * n) / 3, 4)}, computed ${fmtN(h[2] ** 2, 4)}.`] }],
+        ex: [['sin(nπx)/n → 0 in L² and uniformly, but not in H¹', 'Partial sums of a tent: converge in H¹', 'Mollified H¹ functions: converge in H¹ (smooth functions are dense)'], ['Smoothed steps: Cauchy in L², not bounded in H¹', 'Partial sums of a square wave: not bounded in H¹']] };
+    }
+    const u = sobFn(p), I = sobGet(st, p), lhs = simpson((x) => u(x) * sobTestD(x), 0, 1, 2000), e = 1e-7, rhs = -range(4000).reduce((acc, i) => { const x = (i + 0.5) / 4000, d = (u(x + e) - u(x - e)) / (2 * e); return acc + (Number.isFinite(d) ? d * sobTest(x) : 0) / 4000; }, 0);
+    const pts = range(81).map((i) => (i + 0.5) / 81); let hol = 0; for (const a of pts) for (const b of pts) if (a < b) { const r = Math.abs(u(a) - u(b)) / Math.sqrt(b - a); if (Number.isFinite(r)) hol = Math.max(hol, r); }
+    const m2 = p.fn === 'user' ? !I.div2 : sobIn(SOBF[p.fn].pm, 2), v = (x) => Math.sin(Math.PI * x), ipH = (g, k) => simpson((x) => g(x) * k(x), 1e-9, 1, 2000), uv = ipH(u, v), duv = simpson((x) => { const d = (u(x + e) - u(x - e)) / (2 * e); return Number.isFinite(d) ? d * Math.PI * Math.cos(Math.PI * x) : 0; }, 1e-9, 1, 2000), nv = Math.sqrt(0.5 + (Math.PI * Math.PI) / 2), nu = Math.hypot(I.L2, I.D2);
+    return { def: 'The <b>Sobolev space</b> <i>W</i>¹·ᵖ(0, 1) is the set of <i>u</i> ∈ Lᵖ that have a <b>weak derivative</b> <i>u</i>′ ∈ Lᵖ: a function with ∫<i>u</i>φ′ = −∫<i>u</i>′φ for every smooth φ vanishing at the ends. With ‖<i>u</i>‖ = (‖<i>u</i>‖ᵖ<sub>p</sub> + ‖<i>u</i>′‖ᵖ<sub>p</sub>)<sup>1/p</sup> it is a Banach space; for <i>p</i> = 2 it is the Hilbert space <i>H</i>¹ with ⟨<i>u</i>, <i>v</i>⟩ = ∫<i>uv</i> + ∫<i>u</i>′<i>v</i>′.',
+      ax: [['Weak derivative (integration by parts)', '∫u φ′ = −∫u′ φ, φ = sin²(πx)(1 + x)', `${f(lhs)} = ${f(rhs)}`, Math.abs(lhs - rhs) < 2e-3 * (1 + Math.abs(lhs)) ? true : 'fails: no L¹ derivative'], ['H¹ inner product: Cauchy–Schwarz', '|⟨u, v⟩<sub>H¹</sub>| ≤ ‖u‖‖v‖, v = sin πx', m2 ? `${f(Math.abs(uv + duv))} ≤ ${f(nu * nv)}` : '‖u‖<sub>H¹</sub> = ∞', m2 ? Math.abs(uv + duv) <= nu * nv + 1e-6 : 'u ∉ H¹'], ['Sobolev embedding (1-D)', 'sup |u(x) − u(y)|/√|x − y| ≤ ‖u′‖<sub>L²</sub>', m2 ? `${f(hol)} ≤ ${f(I.D2)}` : `${f(hol)} ≤ ∞`, m2 ? hol <= I.D2 * 1.001 + 1e-9 : 'trivially'], [`Membership in W¹·ᵖ, p = ${fmtN(p.p, 3)}`, '∫|u|ᵖ < ∞ and ∫|u′|ᵖ < ∞', I.divP || !sobMem(p, I) ? '∫|u′|ᵖ = ∞' : `‖u′‖<sub>p</sub> = ${f(I.Dp)}`, sobMem(p, I) ? true : 'no: u ∉ W¹·ᵖ']],
+      axTitle: 'The definition checked on your function',
+      der: [{ h: 'Weak derivatives', li: ['If u is C¹, integrating by parts with φ(0) = φ(1) = 0 gives ∫uφ′ = −∫u′φ. The weak derivative is whatever function g makes ∫uφ′ = −∫gφ true for all φ.', 'For the tent ½ − |x − ½|, g = +1 on the left and −1 on the right: the corner does not matter.', 'For a step H(x − ½), ∫Hφ′ = φ(1) − φ(½) = −φ(½), which no function g can produce: the weak derivative is the Dirac delta, a distribution.', `Your function: ∫uφ′ = ${f(lhs)}, −∫u′φ (classical u′) = ${f(rhs)}.`] }, { h: 'Power functions xᵅ', li: ['u = xᵅ has u′ = αxᵅ⁻¹, so ∫₀¹|u′|ᵖ = αᵖ∫₀¹ x^{p(α−1)} dx.', 'The integral is finite exactly when p(α − 1) > −1, that is p < 1/(1 − α).', 'α = ¾: p < 4, so x^¾ ∈ H¹ although its slope is unbounded. α = ½: p < 2, so √x ∈ W¹·¹ but √x ∉ H¹.', 'Sobolev spaces measure how singular a function is on a continuous scale.'] }, { h: 'Continuity from one derivative (Morrey, 1-D)', li: ['For u ∈ H¹, u(y) − u(x) = ∫ₓʸ u′(t) dt.', 'Cauchy–Schwarz: |u(y) − u(x)| ≤ (∫ₓʸ 1)^½ (∫ₓʸ u′²)^½ ≤ √|y − x| ‖u′‖<sub>L²</sub>.', `On your function the worst ratio over a grid of pairs is ${f(hol)}${m2 ? `, below ‖u′‖ = ${f(I.D2)}` : ''}.`, 'In ℝⁿ the embedding W¹·ᵖ ⊂ C⁰ needs p > n (Morrey); for p < n one gets W¹·ᵖ ⊂ L^{np/(n−p)} (Sobolev).'] }],
+      ex: [['H¹(0, 1), H¹₀(0, 1), Hᵏ(Ω), W¹·ᵖ(Ω)', 'Lipschitz functions = W¹·∞ (Rademacher)', 'x^¾, |x − ½|, sin πx', 'Hˢ(ℝⁿ) via the Fourier transform'], ['A step or any jump: not in W¹·ᵖ (it is in BV, bounded variation)', '√x is not in H¹ (it is in W¹·ᵖ for p < 2)', 'x sin(1/x): continuous, not in W¹·¹', 'C¹ with the H¹ norm: an incomplete inner-product space']] };
+  },
+});
+const sobIn = (pm, p) => pm === Infinity || p < pm;
+const sobMem = (p, I) => (p.fn === 'user' ? !I.divP : sobIn(SOBF[p.fn].pm, p.p));
+function sobGet(st, p) { const key = p.fn + '|' + p.expr + '|' + p.p; if (!st.info || st.info.key !== key) st.info = Object.assign(sobInfo(sobFn(p), p.p), { key }); return st.info; }
+function sobDom(p, st, side) {
+  let lo = Infinity, hi = -Infinity; const acc = (v) => { if (Number.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } };
+  if (p.mode === 'fem') { const E = st.E; for (let i = 0; i <= E.G; i += 20) acc(side ? E.du[i] : E.u[i]); }
+  else if (p.mode === 'seq') { const S = SOBS[p.seq]; for (let i = 0; i <= 400; i++) { const x = i / 400; if (side) { const vals = [S.d(1, x), S.d(Math.max(1, st.n), x)]; vals.forEach(acc); } else { acc(S.u(st.n, x)); acc(S.L(x)); acc(S.u(1, x)); } } }
+  else { const u = sobFn(p), v = []; for (let i = 0; i < 600; i++) { const x = (i + 0.5) / 600, e = 1e-6; v.push(side ? (u(x + e) - u(x - e)) / (2 * e) : u(x)); } if (side) { const s = v.filter(Number.isFinite).map(Math.abs).sort((a, b) => a - b), q = s[Math.floor(s.length * 0.97)] || 1; v.forEach((w) => acc(clamp(w, -q * 1.4, q * 1.4))); acc(0); } else v.forEach(acc); }
+  if (!Number.isFinite(lo)) { lo = -1; hi = 1; } if (hi - lo < 1e-6) { hi += 0.5; lo -= 0.5; }
+  const pad = (hi - lo) * 0.12; return { x0: -0.04, x1: 1.04, y0: lo - pad, y1: hi + pad };
+}
+function sobDraw(c, pl, st, p, T, side) {
+  const d = pl.dom; pl.gridLines(c, 0.1, T.rule, 1); pl.seg(c, d.x0, 0, d.x1, 0, T.ink3, 1); pl.seg(c, 0, d.y0, 0, d.y1, T.rule2, 1); pl.seg(c, 1, d.y0, 1, d.y1, T.rule2, 1);
+  const curve = (g, N = 700, a = 0, b = 1) => { const out = [[]]; let pv = null; const span = d.y1 - d.y0; for (let i = 0; i <= N; i++) { const x = a + ((b - a) * (i + 0.5)) / (N + 1), y = g(x); if (!Number.isFinite(y)) continue; if (pv !== null && Math.abs(y - pv) > span * 0.35) out.push([]); last(out).push([x, y]); pv = y; } return out; };
+  const draw = (g, col, lw, dash, alpha) => curve(g).forEach((s) => pl.line(c, s, col, lw, dash, alpha));
+  if (p.mode === 'fem') {
+    const E = st.E, U = st.U, n = st.n, F = SOBL[p.load].f; let fm = 0; for (let i = 0; i <= 200; i++) fm = Math.max(fm, Math.abs(F(i / 200)));
+    if (!side) { const sc = ((d.y1 - d.y0) * 0.3) / (fm || 1); pl.line(c, range(201).map((i) => [i / 200, F(i / 200) * sc]), rgba('#8b5fc7', 0.5), 1.2, [2, 3]); }
+    const ex = range(E.G / 8 + 1).map((i) => [E.x[i * 8], side ? E.du[i * 8] : E.u[i * 8]]); pl.line(c, ex, T.hl, 2, [6, 4]);
+    if (!side) { pl.line(c, range(n + 1).map((k) => [k / n, U[k]]), C0, 2.2); if (n <= 128) for (let k = 0; k <= n; k++) pl.dot(c, k / n, U[k], 3.2, C1, T.field, 1); }
+    else for (let k = 0; k < n; k++) { const s = (U[k + 1] - U[k]) * n; pl.seg(c, k / n, s, (k + 1) / n, s, C0, 2.2); if (k < n - 1 && n <= 64) pl.seg(c, (k + 1) / n, s, (k + 1) / n, (U[k + 2] - U[k + 1]) * n, rgba(C0, 0.4), 1); }
+    return;
+  }
+  if (p.mode === 'seq') {
+    const S = SOBS[p.seq], n = st.n, stepn = p.seq === 'sq' || p.seq === 'tri' ? 2 : 1;
+    if (!side) { draw(S.L, T.hl, 2, [6, 4]); for (let j = Math.max(1, n - 4 * stepn); j < n; j += stepn) draw((x) => S.u(j, x), C0, 1, null, 0.22); draw((x) => S.u(n, x), C0, 2.2); }
+    else { if (S.Ld) draw(S.Ld, T.hl, 2, [6, 4]); if (!S.Ld && p.seq !== 'osc') { pl.arrow(c, 0.5, 0, 0.5, d.y1 - (d.y1 - d.y0) * 0.04, T.hl, 1.6, 9); pl.mtext(c, 0.5, d.y1, 'limit: a delta at ½', T.hl, { dx: 8, dy: 14, size: 13 }); } const g = (x) => S.d(n, x); if (p.shade) { const pts = curve(g, 500); pts.forEach((s) => { if (s.length > 1) pl.poly(c, [[s[0][0], 0]].concat(s, [[last(s)[0], 0]]), rgba(C1, 0.14)); }); } draw(g, C1, 2); }
+    return;
+  }
+  const u = sobFn(p), e = 1e-6, du = (x) => { const v = (u(x + e) - u(x - e)) / (2 * e); return clamp(v, d.y0 - (d.y1 - d.y0), d.y1 + (d.y1 - d.y0)); };
+  if (!side) { draw(u, C0, 2.4); return; }
+  if (p.shade) { const s = curve(du, 600); s.forEach((seg) => { if (seg.length > 1) pl.poly(c, [[seg[0][0], 0]].concat(seg.map(([x, y]) => [x, Math.sign(y) * Math.min(Math.abs(y) ** p.p, d.y1 - d.y0) * (Math.abs(y) > 0 ? 1 : 0)]), [[last(seg)[0], 0]]), rgba(C1, 0.12)); }); }
+  draw(du, C1, 2.2);
+  const I = sobGet(st, p);
+  if (p.fn === 'step' || (p.fn === 'user' && I.jump)) { const xj = p.fn === 'step' ? 0.5 : null; if (xj !== null) { pl.arrow(c, xj, 0, xj, d.y1 - (d.y1 - d.y0) * 0.04, T.red, 2, 10); pl.mtext(c, xj, d.y1, 'weak derivative δ(x − ½)', T.red, { dx: 8, dy: 14, size: 13 }); } }
+}
+
+
 /* =====================================================================
    Family: inner-product and Hilbert spaces
    ===================================================================== */
@@ -3569,6 +3870,124 @@ scene({
 });
 
 
+/* ---------- tensor products: two qubits in C² ⊗ C² and entanglement ---------- */
+const TPI = { prod: 'Product state |a⟩ ⊗ |b⟩', part: 'cos χ |00⟩ + sin χ |11⟩', bell: 'Bell state (|00⟩ + |11⟩)/√2', sing: 'Singlet (|01⟩ − |10⟩)/√2' };
+const TPH = { zz: 'Ising coupling J σᶻ ⊗ σᶻ', xy: 'Exchange J (σˣσˣ + σʸσʸ)/2 (iSWAP)', heis: 'Heisenberg J σ·σ', none: 'No coupling (local fields only)' };
+function tpHam(p) {
+  const H = range(4).map(() => vzeros(4)), J = p.J, h = p.hz;
+  if (p.ham === 'zz' || p.ham === 'heis') { H[0][0] += J; H[1][1] -= J; H[2][2] -= J; H[3][3] += J; }
+  if (p.ham === 'xy') { H[1][2] += J; H[2][1] += J; }
+  if (p.ham === 'heis') { H[1][2] += 2 * J; H[2][1] += 2 * J; }
+  H[0][0] += 2 * h; H[3][3] -= 2 * h;
+  return H;
+}
+function tpInit(p) {
+  if (p.init === 'bell') return [[Math.SQRT1_2, 0], [0, 0], [0, 0], [Math.SQRT1_2, 0]];
+  if (p.init === 'sing') return [[0, 0], [Math.SQRT1_2, 0], [-Math.SQRT1_2, 0], [0, 0]];
+  if (p.init === 'part') { const x = (p.chi * Math.PI) / 180; return [[Math.cos(x), 0], [0, 0], [0, 0], [Math.sin(x), 0]]; }
+  const a = qState(p.tA, p.pA), b = qState(p.tB, p.pB); return [Cx.mul(a[0], b[0]), Cx.mul(a[0], b[1]), Cx.mul(a[1], b[0]), Cx.mul(a[1], b[1])];
+}
+const tpInner = (a, b) => a.reduce((s, z, i) => Cx.add(s, Cx.mul(Cx.conj(z), b[i])), [0, 0]);
+function tpPauli(psi, q, P) { // apply σ_P to qubit q (0 = A, 1 = B); index = 2a + b
+  const out = psi.map(() => [0, 0]);
+  for (let i = 0; i < 4; i++) { const bit = q === 0 ? i >> 1 : i & 1, j = q === 0 ? i ^ 2 : i ^ 1; const z = psi[i];
+    if (P === 'x') out[j] = Cx.add(out[j], z);
+    else if (P === 'y') out[j] = Cx.add(out[j], bit === 0 ? [-z[1], z[0]] : [z[1], -z[0]]);
+    else out[i] = Cx.add(out[i], bit === 0 ? z : [-z[0], -z[1]]); }
+  return out;
+}
+function tpAt(st, t) { return st.V.map(() => [0, 0]).map((_, i) => st.ov.reduce((s, o, k) => Cx.add(s, Cx.sc(Cx.mul(o, [Math.cos(st.lam[k] * t), -Math.sin(st.lam[k] * t)]), st.V[k][i])), [0, 0])); }
+function tpInfo(psi) {
+  const c = psi, rhoA = [[0, 0], [0, 0]].map((r, i) => r.map((_, j) => Cx.add(Cx.mul(c[2 * i], Cx.conj(c[2 * j])), Cx.mul(c[2 * i + 1], Cx.conj(c[2 * j + 1]))))), rhoB = [[0, 0], [0, 0]].map((r, j) => r.map((_, k) => Cx.add(Cx.mul(c[j], Cx.conj(c[k])), Cx.mul(c[2 + j], Cx.conj(c[2 + k])))));
+  const bl = (r) => [2 * r[0][1][0], -2 * r[0][1][1], r[0][0][0] - r[1][1][0]];
+  const det = Cx.sub(Cx.mul(c[0], c[3]), Cx.mul(c[1], c[2])), C = Math.min(1, 2 * Cx.abs(det)), l1 = (1 + Math.sqrt(Math.max(0, 1 - C * C))) / 2, l2 = 1 - l1;
+  const S = -[l1, l2].reduce((s, l) => s + (l > 1e-15 ? l * Math.log2(l) : 0), 0);
+  const T = ['x', 'y', 'z'].map((a) => ['x', 'y', 'z'].map((b) => tpInner(c, tpPauli(tpPauli(c, 1, b), 0, a))[0]));
+  const ev = eigSym(mmul(mT(T), T)).vals.sort((a, b) => b - a), chsh = 2 * Math.sqrt(Math.max(0, ev[0] + ev[1]));
+  return { rA: bl(rhoA), rB: bl(rhoB), rhoA, rhoB, det, C, l1, l2, S, T, chsh, nrm: tpInner(c, c)[0] };
+}
+scene({
+  id: 'tensor', fam: 'hil', name: 'Tensor products: two qubits ℂ² ⊗ ℂ²', title: 'Composite systems and entanglement',
+  blurb: 'Two quantum systems together live in the <b>tensor product</b> of their Hilbert spaces, not in the direct sum: ℂ² ⊗ ℂ² is 4-dimensional, with basis |00⟩, |01⟩, |10⟩, |11⟩. Most of its vectors are <b>entangled</b>: they cannot be written as |<i>a</i>⟩ ⊗ |<i>b</i>⟩. Then each qubit on its own is in a mixed state, and its Bloch vector shrinks inside the ball. Play couples the two qubits and watches entanglement grow and fade.',
+  params: [
+    { k: 'init', l: 'Starting state', t: 'sel', o: Object.entries(TPI), def: 'prod' },
+    { k: 'tA', l: 'Qubit A: polar angle', s: 'θ_A (°)', t: 'num', min: 0, max: 180, step: 1, def: 90, vis: (p) => p.init === 'prod' },
+    { k: 'pA', l: 'Qubit A: phase', s: 'φ_A (°)', t: 'num', min: 0, max: 360, step: 1, def: 0, vis: (p) => p.init === 'prod' },
+    { k: 'tB', l: 'Qubit B: polar angle', s: 'θ_B (°)', t: 'num', min: 0, max: 180, step: 1, def: 90, vis: (p) => p.init === 'prod' },
+    { k: 'pB', l: 'Qubit B: phase', s: 'φ_B (°)', t: 'num', min: 0, max: 360, step: 1, def: 0, vis: (p) => p.init === 'prod' },
+    { k: 'chi', l: 'Entangling angle', s: 'χ (°)', t: 'num', min: 0, max: 90, step: 1, def: 25, vis: (p) => p.init === 'part' },
+    { k: 'ham', l: 'Interaction', t: 'sel', o: Object.entries(TPH), def: 'zz', g: 'obj' },
+    { k: 'J', l: 'Coupling strength', s: 'J', t: 'num', min: 0, max: 3, step: 0.05, def: 1, g: 'obj' },
+    { k: 'hz', l: 'Local field on both qubits', s: 'h', t: 'num', min: 0, max: 3, step: 0.05, def: 0, g: 'obj' },
+    { k: 'trail', l: 'Trails of the reduced Bloch vectors', t: 'bool', def: true, g: 'disp', live: true },
+  ],
+  anim: 'time', rate: 0.5,
+  howto: 'Choose a starting state and an interaction, then press <b>Play</b>. Each ball shows what one qubit looks like on its own: a unit arrow means a pure state, a shorter arrow means the qubit is entangled with the other one. The right panel shows the four amplitudes and the entanglement measures.',
+  hint: 'Play to couple the qubits · drag to rotate the Bloch balls',
+  init(p) {
+    const H = tpHam(p), E = eigSym(H), psi0 = tpInit(p), ov = E.vecs.map((v) => v.reduce((s, x, i) => Cx.add(s, Cx.sc(psi0[i], x)), [0, 0]));
+    const st = { lam: E.vals, V: E.vecs, ov, psi0, t: 0, trA: [], trB: [], hist: [] }; const I = tpInfo(psi0); st.trA.push(I.rA); st.trB.push(I.rB); st.hist.push([0, I.C, I.S, I.chsh, norm(I.rA), norm(I.rB)]); return st;
+  },
+  tick(st, p, dt) { st.t += dt; const I = tpInfo(tpAt(st, st.t)); st.trA.push(I.rA); st.trB.push(I.rB); if (st.trA.length > 900) { st.trA.shift(); st.trB.shift(); } st.hist.push([st.t, I.C, I.S, I.chsh, norm(I.rA), norm(I.rB)]); if (st.hist.length > 2500) st.hist.shift(); return true; },
+  status: (st) => `t = ${fmtN(st.t, 3)}`,
+  statement: (p) => `|ψ⟩ = Σ <i>c<sub>ab</sub></i> |<i>ab</i>⟩ ∈ ℂ² ⊗ ℂ² ≅ ℂ⁴, &nbsp;<span class="k">start</span> ${TPI[p.init]} &nbsp;<span class="k">evolving under</span> ${TPH[p.ham]}${p.ham !== 'none' ? `, J = ${fmtN(p.J, 3)}` : ''}${p.hz ? `, h = ${fmtN(p.hz, 3)}` : ''}`,
+  views: () => [['both', 'Bloch balls + amplitudes'], ['3d', 'Bloch balls']],
+  layout: (p, v) => ({ panes: v === '3d' ? ['3d'] : ['3d', 'side'], cls: v === '3d' ? '' : 'c2', caps: { v3: 'each qubit on its own: reduced Bloch vectors of A and B', side: 'amplitudes c_ab and entanglement' },
+    side: { pan: false, zoom: false, axes: 'none', dom: () => ({ x0: -0.6, x1: 7.6, y0: -4.6, y1: 2.3 }), draw(c, pl, st, pp, T) {
+      const psi = tpAt(st, st.t), I = tpInfo(psi), labs = ['|00⟩', '|01⟩', '|10⟩', '|11⟩'];
+      pl.text(c, 0.1, 2.05, 'amplitudes (area = probability)', { font: '650 11px Archivo, sans-serif', col: T.ink3 });
+      psi.forEach((z, i) => { const cx = 0.75 + (i % 2) * 1.75, cy = 1.0 - Math.floor(i / 2) * 1.75, r = 0.75 * Cx.abs(z); pl.circle(c, cx, cy, 0.75, T.rule2, 1); pl.circle(c, cx, cy, Math.max(r, 0.001), null, 0, rgba(C0, 0.28)); if (r > 0.02) pl.arrow(c, cx, cy, cx + r * Math.cos(Cx.arg(z)), cy + r * Math.sin(Cx.arg(z)), C0, 2, 8); pl.mtext(c, cx - 0.72, cy + 0.62, labs[i], T.ink2, { size: 13 }); });
+      pl.text(c, 0.1, -2.35, 'row = qubit A, column = qubit B', { font: '11px Archivo, sans-serif', col: T.ink3 });
+      pl.text(c, 0.1, -2.8, `det C = ${fmtC(I.det, 3).replace(/<[^>]+>/g, '')}  (0 ⇔ product state)`, { font: '12px "STIX Two Text", serif', col: T.ink2 });
+      const bars = [['Schmidt λ₁', I.l1, 1, C2], ['Schmidt λ₂', I.l2, 1, C2], ['concurrence', I.C, 1, C1], ['entropy (bits)', I.S, 1, C4], ['CHSH max', I.chsh, 2 * Math.SQRT2, C3]];
+      bars.forEach(([lab, v, mx, col], i) => { const y = 1.75 - i * 0.62, x0 = 4.45, w = 2.9; pl.text(c, 3.75, y + 0.26, lab, { font: '11.5px Archivo, sans-serif', col: T.ink2 }); c.fillStyle = rgba(col, 0.85); c.fillRect(pl.sx(x0), pl.sy(y + 0.13), pl.sx(x0 + (w * v) / mx) - pl.sx(x0), pl.sy(y - 0.13) - pl.sy(y + 0.13)); c.strokeStyle = T.rule2; c.lineWidth = 1; c.strokeRect(pl.sx(x0), pl.sy(y + 0.13), pl.sx(x0 + w) - pl.sx(x0), pl.sy(y - 0.13) - pl.sy(y + 0.13)); pl.text(c, x0 - 0.05, y, fmtN(v, 3), { font: '12px "STIX Two Text", serif', col: T.ink, align: 'right' }); if (lab === 'CHSH max') { const xb = x0 + (w * 2) / mx; pl.seg(c, xb, y - 0.24, xb, y + 0.24, T.red, 1.6); pl.text(c, xb, y - 0.4, 'classical limit 2', { font: '10.5px Archivo, sans-serif', col: T.red, align: 'center' }); } });
+      const ent = I.C > 1e-3; pl.text(c, 3.75, -1.65, ent ? (I.chsh > 2 + 1e-6 ? 'entangled, and it violates Bell’s inequality' : 'entangled') : 'a product state: not entangled', { font: '650 12.5px Archivo, sans-serif', col: ent ? T.blue : T.ink3 });
+      pl.text(c, 3.75, -2.15, `|r_A| = ${fmtN(norm(I.rA), 4)}, |r_B| = ${fmtN(norm(I.rB), 4)}`, { font: '12px "STIX Two Text", serif', col: T.ink2 });
+      pl.text(c, 3.75, -2.6, 'equal lengths: the Schmidt coefficients', { font: '11px Archivo, sans-serif', col: T.ink3 });
+      pl.text(c, 3.75, -3.05, 'of A and B are the same', { font: '11px Archivo, sans-serif', col: T.ink3 });
+    } } }),
+  cam: () => ({ th: -1.35, ph: 0.28, r: 9.8 }),
+  d3(V, st, p, T) {
+    const off = [[-1.4, 0, 0], [1.4, 0, 0]], wc = isDark() ? 0xb9cbe8 : 0x445047;
+    if (V.setKey('tp' + isDark())) {
+      for (const [k, o] of off.entries()) {
+        const g = V.stat; V.surface(g, (a, b) => vadd(o, [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)]), { u: [0, Math.PI], v: [0, TAU], nu: 36, nv: 56, color: isDark() ? 0x5b8fd0 : 0x9cc0ea, opacity: 0.12, shine: 60 });
+        const circ = (f) => range(97).map((i) => vadd(o, f((i / 96) * TAU))); V.curve(g, circ((a) => [Math.cos(a), Math.sin(a), 0]), wc, { opacity: 0.45 }); V.curve(g, circ((a) => [Math.cos(a), 0, Math.sin(a)]), wc, { opacity: 0.25 });
+        V.segs(g, [o[0], o[1], o[2] - 1.2, o[0], o[1], o[2] + 1.2, o[0] - 1.2, o[1], o[2], o[0] + 1.2, o[1], o[2]], wc, 0.3);
+        V.label(g, k ? 'qubit B' : 'qubit A', vadd(o, [0, 0, 1.45]), T.ink2, { ui: true, size: 0.85 }); V.label(g, '|0⟩', vadd(o, [0, 0, 1.18]), T.ink3, { size: 0.7 }); V.label(g, '|1⟩', vadd(o, [0, 0, -1.2]), T.ink3, { size: 0.7 });
+      }
+    }
+    V.clear(V.dyn); const g = V.dyn, I = tpInfo(tpAt(st, st.t)), rs = [I.rA, I.rB], trs = [st.trA, st.trB], cols = [0x3d7dd8, 0xe0892b];
+    rs.forEach((r, k) => { const o = off[k], L = norm(r); if (p.trail && trs[k].length > 1) V.curve(g, trs[k].map((q) => vadd(o, q)), cols[k], { opacity: 0.7 }); if (L > 0.02) V.arrow(g, o, vadd(o, r), cols[k], 0.028); else V.ball(g, o, 0.05, cols[k]); if (L < 0.995) V.surface(g, (a, b) => vadd(o, vscale([Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)], Math.max(L, 0.02))), { u: [0, Math.PI], v: [0, TAU], nu: 18, nv: 28, color: cols[k], opacity: 0.1 }); });
+    if (I.C > 0.01) { const a = vadd(off[0], I.rA), b = vadd(off[1], I.rB), m = vscale(vadd(a, b), 0.5); m[2] += 0.5 + 0.4 * I.C; const pts = range(41).map((i) => { const t = i / 40; return vadd(vadd(vscale(a, (1 - t) ** 2), vscale(m, 2 * t * (1 - t))), vscale(b, t * t)); }); V.curve(g, pts, 0x8b5fc7, { opacity: 0.25 + 0.7 * I.C, dash: 0.05 }); V.label(g, `entangled · C = ${fmtN(I.C, 2)}`, vadd(m, [0, 0, 0.08]), '#8b5fc7', { ui: true, size: 0.7 }); }
+  },
+  hud(st) { const I = tpInfo(tpAt(st, st.t)); return `<span>t<b>${fmtN(st.t, 3)}</b></span><span>concurrence<b>${fmtN(I.C, 4)}</b></span><span>entropy<b>${fmtN(I.S, 4)} bit</b></span>`; },
+  legend: () => '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>reduced Bloch vector of A</span><span><i class="lg-sw" style="border-color:#e0892b"></i>reduced Bloch vector of B</span><span><i class="lg-sw" style="border-style:dashed;border-color:#8b5fc7"></i>entanglement link (opacity ∝ concurrence)</span><span>inner shell: the length |r|; 1 = pure, 0 = maximally mixed</span>',
+  tiles(st) {
+    const psi = tpAt(st, st.t), I = tpInfo(psi);
+    return [{ l: 'Concurrence C = 2|c₀₀c₁₁ − c₀₁c₁₀|', v: fmtN(I.C, 4), s: I.C < 1e-3 ? 'product state' : I.C > 0.999 ? 'maximally entangled' : 'partly entangled' }, { l: 'Entanglement entropy', v: fmtN(I.S, 4) + ' bit', s: `Schmidt coefficients ${fmtN(I.l1, 3)}, ${fmtN(I.l2, 3)}` }, { l: 'Reduced Bloch lengths', v: `${fmtN(norm(I.rA), 4)}, ${fmtN(norm(I.rB), 4)}`, s: '|r|² = 1 − C² for a pure two-qubit state' }, { l: 'Best CHSH value', v: fmtN(I.chsh, 4), s: I.chsh > 2 + 1e-6 ? `violates the classical bound 2 (max 2√2 = ${fmtN(2 * Math.SQRT2, 4)})` : 'within the classical bound 2' }];
+  },
+  charts(st) {
+    const H = st.hist; if (H.length < 2) return { c1: { title: 'Press Play to watch entanglement change in time', series: [] } };
+    return { c1: { title: 'Entanglement over time', series: [{ name: 'concurrence', color: C1, data: H.map((h) => [h[0], h[1]]) }, { name: 'entropy (bits)', color: C4, data: H.map((h) => [h[0], h[2]]) }, { name: '|r_A|', color: C0, dash: '4 3', data: H.map((h) => [h[0], h[4]]) }], y0: 0, y1: 1, xlab: 't', ylab: 'value' },
+      c2: { title: 'Best CHSH Bell value (classical theories stay ≤ 2)', series: [{ name: 'CHSH max', color: C3, data: H.map((h) => [h[0], h[3]]) }, { name: 'classical bound 2', color: T0().ink3, dash: '4 4', data: [[0, 2], [last(H)[0], 2]] }, { name: 'Tsirelson bound 2√2', color: T0().ink3, dash: '2 4', data: [[0, 2 * Math.SQRT2], [last(H)[0], 2 * Math.SQRT2]] }], y0: 1.8, y1: 2.9, xlab: 't', ylab: 'CHSH' } };
+  },
+  notes(st, p) { return `<p>${{ zz: 'The Ising coupling e^{−iJt σᶻσᶻ} adds a phase that depends on whether the spins agree. Starting from |+⟩|+⟩ the concurrence is |sin 2Jt|: maximal entanglement at Jt = π/4, gone again at Jt = π/2. This is the controlled-phase gate of a quantum computer.', xy: 'The exchange interaction swaps |01⟩ and |10⟩. Halfway through the swap the qubits are maximally entangled (the √iSWAP gate of superconducting processors); at the end the states have traded places.', heis: 'The Heisenberg interaction conserves total spin. The singlet is an eigenstate (it never changes), while |01⟩ oscillates into |10⟩ through entangled states.', none: 'Without coupling, each qubit precesses on its own. A product state stays a product state and entanglement never changes: local operations cannot create or destroy entanglement.' }[p.ham]} Note that the two reduced Bloch vectors always have the same length: both qubits are equally mixed, because they share the same Schmidt coefficients.</p>`; },
+  theory(st, p) {
+    const f = (v) => fmtN(v, 6), psi = tpAt(st, st.t), I = tpInfo(psi), u = qState(60, 30), u2 = qState(120, 200), v = qState(45, 90), v2 = qState(100, 10);
+    const tens = (a, b) => [Cx.mul(a[0], b[0]), Cx.mul(a[0], b[1]), Cx.mul(a[1], b[0]), Cx.mul(a[1], b[1])], lhs = tens([Cx.add(u[0], u2[0]), Cx.add(u[1], u2[1])], v), rhs = vaddC(tens(u, v), tens(u2, v)), dif = lhs.reduce((s, z, i) => s + Cx.abs(Cx.sub(z, rhs[i])), 0);
+    const ipL = tpInner(tens(u, v), tens(u2, v2)), ipR = Cx.mul(qInner(u, u2), qInner(v, v2));
+    const Hd = [[Math.SQRT1_2, Math.SQRT1_2], [Math.SQRT1_2, -Math.SQRT1_2]], loc = [0, 1, 2, 3].map((i) => { const a = i >> 1, b = i & 1; return Cx.add(Cx.sc(psi[b], Hd[a][0]), Cx.sc(psi[2 + b], Hd[a][1])); }), IB = tpInfo(loc), dB = Cx.abs(Cx.sub(IB.rhoB[0][1], I.rhoB[0][1])) + Math.abs(IB.rhoB[0][0][0] - I.rhoB[0][0][0]);
+    return { def: 'The <b>tensor product</b> <i>H</i>₁ ⊗ <i>H</i>₂ of two Hilbert spaces is spanned by products <i>u</i> ⊗ <i>v</i>, which are linear in each factor, with ⟨<i>u</i> ⊗ <i>v</i>, <i>u</i>′ ⊗ <i>v</i>′⟩ = ⟨<i>u</i>, <i>u</i>′⟩⟨<i>v</i>, <i>v</i>′⟩. If {<i>e<sub>i</sub></i>} and {<i>f<sub>j</sub></i>} are orthonormal bases, {<i>e<sub>i</sub></i> ⊗ <i>f<sub>j</sub></i>} is one for the product, so dimensions <b>multiply</b>. A vector is a <b>product</b> if it equals some <i>u</i> ⊗ <i>v</i>, and <b>entangled</b> otherwise.',
+      ax: [['Bilinearity', '(u + u′) ⊗ v = u ⊗ v + u′ ⊗ v', `difference ${fmtH(dif, 2)}`, dif < 1e-12], ['Inner product factorises', '⟨u ⊗ v, u′ ⊗ v′⟩ = ⟨u, u′⟩⟨v, v′⟩', `${fmtC(ipL, 4)} = ${fmtC(ipR, 4)}`, Cx.abs(Cx.sub(ipL, ipR)) < 1e-12], ['Dimension multiplies', 'dim (ℂ² ⊗ ℂ²) = 2 · 2', '4 amplitudes c₀₀, c₀₁, c₁₀, c₁₁', true], ['Your state is a product?', '|ψ⟩ = |a⟩ ⊗ |b⟩ ⇔ det C = 0', `det C = ${fmtC(I.det, 4)}`, Cx.abs(I.det) < 1e-6 ? true : 'no: entangled'], ['Unitary evolution keeps the norm', '‖ψ(t)‖ = 1', f(Math.sqrt(I.nrm)), Math.abs(I.nrm - 1) < 1e-9], ['No signalling', 'a gate on A leaves ρ_B unchanged', `change in ρ_B after a Hadamard on A: ${fmtH(dB, 2)}`, dB < 1e-12]],
+      axTitle: 'Tensor-product rules checked with your state',
+      der: [{ h: 'Schmidt decomposition = singular values', li: ['Arrange the amplitudes as a 2 × 2 matrix C with rows for A and columns for B.', 'The singular value decomposition C = U diag(s₁, s₂) Vᵀ gives |ψ⟩ = s₁|a₁⟩|b₁⟩ + s₂|a₂⟩|b₂⟩ with orthonormal |aᵢ⟩, |bᵢ⟩.', `For your state s₁² = ${f(I.l1)}, s₂² = ${f(I.l2)}. One nonzero sᵢ means a product state; equal sᵢ means maximal entanglement.`, 'The reduced density matrices ρ_A = CC† and ρ_B = (C†C)ᵀ have the same eigenvalues sᵢ², which is why both Bloch arrows have the same length.'] }, { h: 'How the Ising coupling entangles', li: ['Start from |+⟩|+⟩ = ½(|00⟩ + |01⟩ + |10⟩ + |11⟩).', 'e^{−iJtσᶻσᶻ} multiplies |00⟩, |11⟩ by e^{−iJt} and |01⟩, |10⟩ by e^{iJt}.', 'det C = ¼(e^{−2iJt} − e^{2iJt}) = −(i/2) sin 2Jt, so the concurrence 2|det C| = |sin 2Jt|.', `At Jt = π/4 the state is maximally entangled; your J = ${fmtN(p.J, 3)} reaches it at t = ${p.J > 0 ? fmtN(Math.PI / (4 * p.J), 4) : '∞'}.`] }, { h: 'Bell’s inequality', li: ['Measure A along a or a′ and B along b or b′, with outcomes ±1. Any local hidden-variable theory gives |E(a, b) + E(a, b′) + E(a′, b) − E(a′, b′)| ≤ 2 (CHSH, 1969).', 'Quantum mechanics: E(a, b) = aᵀTb with the correlation matrix Tᵢⱼ = ⟨σᵢ ⊗ σⱼ⟩.', `The best choice of axes gives 2√(m₁ + m₂), with m₁, m₂ the two largest eigenvalues of TᵀT (Horodecki): here ${f(I.chsh)}.`, 'Every entangled pure state violates the inequality (Gisin); the Bell states reach Tsirelson’s bound 2√2. Experiments confirmed this (Aspect 1982; loophole-free tests 2015).'] }],
+      ex: [['ℂ² ⊗ ℂ²: two qubits; ℂ²ⁿ = (ℂ²)^⊗n: n qubits (dimension 2ⁿ)', 'L²(ℝ) ⊗ L²(ℝ) ≅ L²(ℝ²): two particles, or one particle in the plane', 'Fock space: the direct sum of symmetric or antisymmetric tensor powers (many identical particles)', 'Tensors in machine learning and continuum mechanics'], ['The direct sum ℂ² ⊕ ℂ² (dimension 4 too, but it describes one system with more levels, not two systems)', 'The Cartesian product of the two Bloch spheres: it misses every entangled state', 'Mixtures of product states (separable density matrices): classical correlation only']] };
+  },
+});
+const vaddC = (a, b) => a.map((z, i) => Cx.add(z, b[i]));
+
+
 /* =====================================================================
    Family: measure and probability spaces
    ===================================================================== */
@@ -3761,6 +4180,117 @@ scene({
       ax: [['Starts at 0', 'B(0) = 0', '0 for every path', true], ['Variance grows linearly', 'Var B(t*) = t*', `sample ${f(vals.length > 1 ? sd(vals) ** 2 : NaN)} vs ${f(p.ts)}`, vals.length > 9 ? Math.abs(sd(vals) ** 2 - p.ts) < 3 * p.ts * Math.sqrt(2 / vals.length) : 'more paths'], ['Independent increments', 'Cov(B(0.3), B(t*) − B(0.3)) = 0', `sample ${f(cov)}`, p.ts > 0.3 && vals.length > 9 ? Math.abs(cov) < 3 * Math.sqrt(0.3 * (p.ts - 0.3) / vals.length) + 0.02 : 'needs t* &gt; 0.3']],
       der: [{ h: 'Quadratic variation equals time', li: ['For a partition with steps Δt = 1/m: Qₘ = Σ(ΔBᵢ)², with E[(ΔBᵢ)²] = Δt, so E[Qₘ] = 1.', 'Var(Qₘ) = Σ Var((ΔBᵢ)²) = m · 2Δt² = 2/m → 0, hence Qₘ → 1 in L² (and almost surely along dyadic partitions).', 'A smooth path would have Qₘ → 0: Brownian paths are rougher than any differentiable curve.'] }, { h: 'Scaling', li: ['For c &gt; 0, the path t ↦ B(ct)/√c is again a Brownian motion (same increments in law).', 'Hence the picture looks the same at every zoom if time is magnified by c and space by √c.'] }],
       ex: [['Wiener space (C[0, 1], 𝕎)', 'Paths of a random walk with step ±1/√n (converges to Brownian motion: Donsker)', 'Gaussian measures on Hilbert spaces'], ['Lebesgue measure on C[0, 1]: there is no translation-invariant σ-finite measure on an infinite-dimensional space', 'Brownian paths as elements of C¹: almost none of them are differentiable']] };
+  },
+});
+
+
+/* ---------- Wasserstein space: probability measures with the optimal-transport distance ---------- */
+const WSH = { two: 'Two clusters', ring: 'A ring', blob: 'A Gaussian blob', line: 'A line segment', square: 'A uniform square', smile: 'A smile' };
+function wsShape(kind, N, seed) {
+  const R = makeRng(seed), out = [];
+  for (let i = 0; i < N; i++) {
+    let x, y;
+    if (kind === 'blob') { x = 0.5 * R.norm(); y = 0.5 * R.norm(); }
+    else if (kind === 'ring') { const a = R() * TAU, r = 1 + 0.07 * R.norm(); x = r * Math.cos(a); y = r * Math.sin(a); }
+    else if (kind === 'two') { const s = i % 2 ? 1 : -1; x = 0.85 * s + 0.24 * R.norm(); y = 0.35 * s + 0.24 * R.norm(); }
+    else if (kind === 'line') { const t = R.uni(-1, 1); x = 1.25 * t + 0.04 * R.norm(); y = 0.55 * t + 0.04 * R.norm(); }
+    else if (kind === 'square') { x = R.uni(-0.95, 0.95); y = R.uni(-0.95, 0.95); }
+    else { const k = i % 5; if (k < 3) { const a = Math.PI * (1.15 + 0.7 * R()); x = 0.95 * Math.cos(a); y = 0.95 * Math.sin(a) + 0.15; } else { x = (k === 3 ? -0.4 : 0.4) + 0.07 * R.norm(); y = 0.45 + 0.07 * R.norm(); } y += 0.02 * R.norm(); }
+    out.push([x, y]);
+  }
+  return out;
+}
+function hungarian(C) { // minimum-cost perfect matching of an n × n cost matrix; returns a[i] = j
+  const n = C.length, INF = 1e300, u = new Float64Array(n + 1), v = new Float64Array(n + 1), p = new Int32Array(n + 1), way = new Int32Array(n + 1);
+  for (let i = 1; i <= n; i++) {
+    p[0] = i; let j0 = 0; const minv = new Float64Array(n + 1).fill(INF), used = new Uint8Array(n + 1);
+    do { used[j0] = 1; const i0 = p[j0]; let delta = INF, j1 = 0;
+      for (let j = 1; j <= n; j++) if (!used[j]) { const cur = C[i0 - 1][j - 1] - u[i0] - v[j]; if (cur < minv[j]) { minv[j] = cur; way[j] = j0; } if (minv[j] < delta) { delta = minv[j]; j1 = j; } }
+      for (let j = 0; j <= n; j++) if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
+      j0 = j1; } while (p[j0] !== 0);
+    do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+  }
+  const a = new Array(n); for (let j = 1; j <= n; j++) a[p[j] - 1] = j - 1; return a;
+}
+const wsCost = (a, b, pw) => { const d = Math.hypot(a[0] - b[0], a[1] - b[1]); return pw === 2 ? d * d : d; };
+function wsDist(X, Y, pw) { const C = X.map((a) => Y.map((b) => wsCost(a, b, pw))), m = hungarian(C), c = m.reduce((s, j, i) => s + C[i][j], 0) / X.length; return { m, W: pw === 2 ? Math.sqrt(c) : c, C }; }
+const wsRoot = (c, pw) => (pw === 2 ? Math.sqrt(c) : c);
+function wsGreedy(C) { const n = C.length, pairs = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) pairs.push([C[i][j], i, j]); pairs.sort((a, b) => a[0] - b[0]); const ui = new Uint8Array(n), uj = new Uint8Array(n), m = new Array(n); let k = 0; for (const [, i, j] of pairs) { if (ui[i] || uj[j]) continue; ui[i] = uj[j] = 1; m[i] = j; if (++k === n) break; } return m; }
+/* Wasserstein distance between two weighted measures on the line (monotone coupling of sorted supports) */
+function ws1d(a, wa, b, wb, pw) {
+  const ia = range(a.length).sort((i, j) => a[i] - a[j]), ib = range(b.length).sort((i, j) => b[i] - b[j]); let i = 0, j = 0, ra = wa[ia[0]], rb = wb[ib[0]], s = 0;
+  while (i < ia.length && j < ib.length) { const m = Math.min(ra, rb), d = Math.abs(a[ia[i]] - b[ib[j]]); s += m * (pw === 2 ? d * d : d); ra -= m; rb -= m; if (ra <= 1e-15) { i++; if (i < ia.length) ra = wa[ia[i]]; } if (rb <= 1e-15) { j++; if (j < ib.length) rb = wb[ib[j]]; } }
+  return wsRoot(s, pw);
+}
+const wsTau = (st) => 0.5 - 0.5 * Math.cos(st.t);
+function wsBuild(st, p) {
+  const X0 = wsShape(p.src, p.N, p.seed), Y0 = wsShape(p.tgt, p.N, p.seed + 101);
+  st.X = X0.map((a) => [a[0] + st.cs[0], a[1] + st.cs[1]]); st.Y = Y0.map((a) => [a[0] + st.ct[0], a[1] + st.ct[1]]);
+  const pw = p.cost === 'w2' ? 2 : 1, D = wsDist(st.X, st.Y, pw); st.m = D.m; st.W = D.W; st.C = D.C;
+  const g = wsGreedy(D.C); st.Wg = wsRoot(g.reduce((s, j, i) => s + D.C[i][j], 0) / p.N, pw); st.Wr = wsRoot(range(p.N).reduce((s, i) => s + D.C[i][i], 0) / p.N, pw); st.g = g;
+  const xs = st.X.map((a) => a[0]), ys = st.Y.map((a) => a[0]), w = xs.map(() => 1 / p.N);
+  st.thc = null; st.x1 = xs; st.y1 = ys; st.W1d = ws1d(xs, w, ys, w, pw);
+  st.curve = range(41).map((k) => { const t = k / 40, sx = xs.slice().sort((a, b) => a - b), sy = ys.slice().sort((a, b) => a - b), zg = sx.map((v, i) => (1 - t) * v + t * sy[i]); return [t, ws1d(xs, w, zg, w, pw), ws1d(xs, w, xs.concat(ys), w.map((v) => v * (1 - t)).concat(w.map((v) => v * t)), pw)]; });
+}
+function wsKde(pts, wts, x, h = 0.14) { let s = 0; for (let i = 0; i < pts.length; i++) s += wts[i] * Math.exp(-0.5 * ((x - pts[i]) / h) ** 2); return s / (h * Math.sqrt(TAU)); }
+scene({
+  id: 'wasser', fam: 'mea', name: 'Wasserstein space: optimal transport', title: 'The space of probability distributions, measured by moving mass',
+  blurb: 'Probability distributions form a space, and the <b>Wasserstein distance</b> <i>W<sub>p</sub></i>(μ, ν) is the least average cost of moving the mass of μ onto ν, where moving a unit of mass a distance <i>d</i> costs <i>d<sup>p</sup></i>. With it, the distributions on ℝⁿ become a complete metric space with straight lines between any two points: the <b>displacement interpolation</b> slides mass along the optimal paths, while the ordinary mixture just fades one picture into the other.',
+  params: [
+    { k: 'src', l: 'Source distribution μ', t: 'sel', o: Object.entries(WSH), def: 'two' },
+    { k: 'tgt', l: 'Target distribution ν', t: 'sel', o: Object.entries(WSH), def: 'smile' },
+    { k: 'N', l: 'Number of points in each', s: 'N', t: 'int', min: 6, max: 90, step: 1, def: 60 },
+    { k: 'cost', l: 'Cost of moving mass a distance d', t: 'sel', o: [['w2', 'd² (Wasserstein-2)'], ['w1', 'd (Wasserstein-1, earth mover’s)']], def: 'w2', g: 'obj' },
+    { k: 'seed', l: 'Random seed', t: 'int', min: 1, max: 999, step: 1, def: 3, g: 'obj' },
+    { k: 'lines', l: 'Optimal transport plan', t: 'bool', def: true, g: 'disp', live: true },
+    { k: 'greedy', l: 'Greedy plan for comparison', t: 'bool', def: false, g: 'disp', live: true },
+  ],
+  anim: 'time', rate: 0.6,
+  keep: ['cs', 'ct'],
+  howto: 'Drag the two crosses to move the source (blue) and target (orange) distributions. Press <b>Play</b> to slide the mass along the optimal plan (purple): that is the Wasserstein geodesic. The lower picture repeats the comparison on the line: the geodesic moves the bumps, the mixture (dashed) fades them.',
+  hint: 'Play to transport · drag the crosses to move the distributions',
+  init(p, prev) { const st = { t: 0, cs: prev && prev.cs ? prev.cs : [-1.6, 0], ct: prev && prev.ct ? prev.ct : [1.6, 0] }; wsBuild(st, p); return st; },
+  tick(st, p, dt) { st.t += dt; return true; },
+  status: (st) => `τ = ${fmtN(wsTau(st), 3)}`,
+  statement: (p) => `<i>W<sub>p</sub></i>(μ, ν) = ( min<sub>π ∈ Π(μ, ν)</sub> ∫ |<i>x</i> − <i>y</i>|<sup><i>p</i></sup> dπ )<sup>1/<i>p</i></sup>, &nbsp;<i>p</i> = ${p.cost === 'w2' ? 2 : 1}, &nbsp;μ = ${WSH[p.src].toLowerCase()}, ν = ${WSH[p.tgt].toLowerCase()}, ${p.N} points each`,
+  layout: () => ({ panes: ['map', 'side'], cls: 'c2', caps: { map: 'μ (blue) is transported onto ν (orange)', side: 'the same idea on the line: geodesic (solid) versus mixture (dashed)' },
+    map: { dom: () => ({ x0: -3.4, x1: 3.4, y0: -2.1, y1: 2.1 }), handles: (st) => [{ id: 'cs', x: st.cs[0], y: st.cs[1], col: C0, sq: true, r: 6, label: 'μ' }, { id: 'ct', x: st.ct[0], y: st.ct[1], col: C1, sq: true, r: 6, label: 'ν' }],
+      drag: (st, pp, id, x, y) => { st[id] = [x, y]; wsBuild(st, pp); },
+      draw(c, pl, st, pp, T) {
+        pl.gridLines(c, 0.5, T.rule, 1); const tau = wsTau(st);
+        if (pp.greedy) for (let i = 0; i < st.X.length; i++) pl.seg(c, st.X[i][0], st.X[i][1], st.Y[st.g[i]][0], st.Y[st.g[i]][1], rgba(C3, 0.4), 1, [3, 3]);
+        if (pp.lines) for (let i = 0; i < st.X.length; i++) pl.seg(c, st.X[i][0], st.X[i][1], st.Y[st.m[i]][0], st.Y[st.m[i]][1], rgba('#8b5fc7', 0.35), 1);
+        for (const a of st.X) pl.dot(c, a[0], a[1], 3.6, rgba(C0, 0.85));
+        for (const b of st.Y) pl.dot(c, b[0], b[1], 3.6, null, C1, 1.6);
+        for (let i = 0; i < st.X.length; i++) { const a = st.X[i], b = st.Y[st.m[i]], q = [(1 - tau) * a[0] + tau * b[0], (1 - tau) * a[1] + tau * b[1]]; pl.dot(c, q[0], q[1], 4.2, '#8b5fc7', T.field, 1); }
+      } },
+    side: { equal: false, pan: false, zoom: false, labels: ['x', 'density'], dom: () => ({ x0: -3.4, x1: 3.4, y0: -0.05, y1: 1.15 }), draw(c, pl, st, pp, T) {
+      const tau = wsTau(st), w = st.x1.map(() => 1 / st.x1.length), sx = st.x1.slice().sort((a, b) => a - b), sy = st.y1.slice().sort((a, b) => a - b), zg = sx.map((v, i) => (1 - tau) * v + tau * sy[i]), xs = range(301).map((i) => -3.4 + (6.8 * i) / 300);
+      const dens = (pts, wts) => xs.map((x) => [x, wsKde(pts, wts, x)]), mx = Math.max(...dens(st.x1, w).map((q) => q[1]), ...dens(st.y1, w).map((q) => q[1])) || 1, sc = (q) => q.map(([x, y]) => [x, y / mx]);
+      pl.gridLines(c, 0.5, T.rule, 1); pl.seg(c, -3.4, 0, 3.4, 0, T.ink3, 1);
+      pl.line(c, sc(dens(st.x1, w)), rgba(C0, 0.6), 1.4); pl.line(c, sc(dens(st.y1, w)), rgba(C1, 0.6), 1.4);
+      pl.line(c, sc(dens(st.x1.concat(st.y1), w.map((v) => v * (1 - tau)).concat(w.map((v) => v * tau)))), T.ink2, 1.8, [5, 4]);
+      const g = sc(dens(zg, w)); pl.poly(c, [[-3.4, 0]].concat(g, [[3.4, 0]]), rgba('#8b5fc7', 0.2)); pl.line(c, g, '#8b5fc7', 2.4);
+      for (let i = 0; i < sx.length; i += Math.max(1, Math.floor(sx.length / 30))) pl.seg(c, sx[i], -0.03, sy[i], -0.03, rgba('#8b5fc7', 0.25), 1);
+      pl.text(c, -3.3, 1.08, `τ = ${fmtN(tau, 3)}  ·  1-D: sort both samples and match them in order`, { font: '11.5px Archivo, sans-serif', col: T.ink3 });
+    } } }),
+  hud: (st, p) => `<span>W<sub>${p.cost === 'w2' ? 2 : 1}</sub>(μ, ν)<b>${fmtN(st.W, 5)}</b></span><span>τ<b>${fmtN(wsTau(st), 3)}</b></span>`,
+  legend: (st, p) => `<span><i class="lg-dot" style="background:#3d7dd8"></i>μ (source)</span><span><i class="lg-dot" style="background:transparent;border:1.6px solid #e0892b"></i>ν (target)</span><span><i class="lg-dot" style="background:#8b5fc7"></i>displacement interpolation μ<sub>τ</sub></span>${p.lines ? '<span><i class="lg-sw" style="border-color:#8b5fc7"></i>optimal plan</span>' : ''}${p.greedy ? '<span><i class="lg-sw" style="border-style:dashed;border-color:#d24a3c"></i>greedy plan</span>' : ''}<span><i class="lg-sw" style="border-style:dashed;border-color:var(--ink-2)"></i>mixture (1 − τ)μ + τν (lower panel)</span>`,
+  tiles: (st, p) => [{ l: `W${p.cost === 'w2' ? '₂' : '₁'}(μ, ν), optimal plan`, v: fmtN(st.W, 5), s: 'exact: Hungarian algorithm on the cost matrix' }, { l: 'Greedy plan', v: fmtN(st.Wg, 5), s: `${fmtN((100 * (st.Wg - st.W)) / st.W, 3)}% more than optimal` }, { l: 'Random plan', v: fmtN(st.Wr, 5), s: `${fmtN((100 * (st.Wr - st.W)) / st.W, 3)}% more than optimal` }, { l: 'Along the geodesic', v: `${fmtN(wsTau(st) * st.W, 4)} + ${fmtN((1 - wsTau(st)) * st.W, 4)}`, s: 'W(μ, μ_τ) + W(μ_τ, ν) = W(μ, ν)' }],
+  charts(st, p) { const C = st.curve, W = st.W1d; return { c1: { title: 'On the line: distance from μ along the geodesic (straight) and along the mixture (not a geodesic)', series: [{ name: 'W(μ, μ_τ), displacement interpolation', color: C4, data: C.map((q) => [q[0], q[1]]) }, { name: 'W(μ, (1 − τ)μ + τν), mixture', color: C1, data: C.map((q) => [q[0], q[2]]) }, { name: 'τ · W(μ, ν)', color: T0().ink3, dash: '4 4', data: [[0, 0], [1, W]] }], xlab: 'τ', ylab: `W${p.cost === 'w2' ? '₂' : '₁'}`, y0: 0 } }; },
+  notes: (st, p) => `<p>${p.cost === 'w2' ? 'With the cost d², moving a whole distribution by a vector c costs exactly |c|², and the optimal plan does not change: drag the crosses and watch the plan keep its shape. ' : 'With the cost d (the earth mover’s distance), the optimal plan can change when you move the distributions, and many plans can be optimal at once. '}The mixture path (1 − τ)μ + τν is a straight line in the vector space of measures, but in Wasserstein space it is a detour: on the line its distance from μ grows like √τ instead of τ. Displacement interpolation is the shortest path, which is why it gives natural morphs between shapes, images and colour histograms.</p>`,
+  theory(st, p) {
+    const pw = p.cost === 'w2' ? 2 : 1, f = (v) => fmtN(v, 6);
+    if (!st.thc) { const Wb = wsDist(st.Y, st.X, pw).W, W0 = wsDist(st.X, st.X, pw).W, Z = st.X.map((a, i) => { const b = st.Y[st.m[i]]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }), Wa = wsDist(st.X, Z, pw).W, Wc = wsDist(Z, st.Y, pw).W;
+    const R = wsShape('blob', p.N, p.seed + 7).map((a) => [a[0] * 0.6, a[1] * 0.6 + 1.2]), W1 = wsDist(st.X, R, pw).W, W2 = wsDist(R, st.Y, pw).W;
+    let gain = Infinity; const n = st.X.length; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const a = st.m[i], b = st.m[j]; gain = Math.min(gain, st.C[i][b] + st.C[j][a] - st.C[i][a] - st.C[j][b]); }
+    st.thc = { Wb, W0, Wa, Wc, W1, W2, gain, n }; }
+    const { Wb, W0, Wa, Wc, W1, W2, gain, n } = st.thc;
+    return { def: 'Let 𝒫<sub><i>p</i></sub>(ℝⁿ) be the probability measures with finite <i>p</i>-th moment. A <b>transport plan</b> between μ and ν is a measure π on ℝⁿ × ℝⁿ with marginals μ and ν. The <b>Wasserstein distance</b> is <i>W<sub>p</sub></i>(μ, ν) = (inf<sub>π</sub> ∫|<i>x</i> − <i>y</i>|ᵖ dπ)<sup>1/<i>p</i></sup>. For two clouds of <i>N</i> equally weighted points the optimal plan is a perfect matching, found exactly by the Hungarian algorithm. (𝒫<sub><i>p</i></sub>, <i>W<sub>p</sub></i>) is a complete, separable <b>geodesic</b> metric space.',
+      ax: [['Identity', 'W(μ, μ) = 0', f(W0), W0 < 1e-9], ['Symmetry', 'W(μ, ν) = W(ν, μ)', `${f(st.W)} = ${f(Wb)}`, Math.abs(st.W - Wb) < 1e-9], ['Triangle inequality', 'W(μ, ν) ≤ W(μ, ρ) + W(ρ, ν), ρ = a blob', `${f(st.W)} ≤ ${f(W1 + W2)}`, st.W <= W1 + W2 + 1e-9], ['Geodesic: equality at the midpoint', 'W(μ, μ½) + W(μ½, ν) = W(μ, ν)', `${f(Wa)} + ${f(Wc)} = ${f(Wa + Wc)}`, Math.abs(Wa + Wc - st.W) < 1e-6], ['Optimality: no swap helps', 'c(x₁, y₂) + c(x₂, y₁) ≥ c(x₁, y₁) + c(x₂, y₂)', `smallest swap gain ${fmtH(gain, 3)}`, gain >= -1e-9]],
+      axTitle: 'Metric axioms checked on your distributions',
+      der: [{ h: 'From Monge to Kantorovich', li: ['Monge (1781) asked for a map T moving μ onto ν with least total cost ∫ c(x, T(x)) dμ: how to move a pile of earth into a hole.', 'A map may not exist (one point cannot be split into two). Kantorovich (1942) allowed splitting: minimise over plans π, a linear program.', 'The dual problem: maximise ∫φ dμ + ∫ψ dν subject to φ(x) + ψ(y) ≤ c(x, y). For p = 1 this is sup over 1-Lipschitz f of ∫f dμ − ∫f dν (Kantorovich–Rubinstein).', `For your clouds the optimum is a matching of ${n} pairs; greedy nearest-first matching costs ${fmtN((100 * (st.Wg - st.W)) / st.W, 3)}% more.`] }, { h: 'On the line: just sort', li: ['In one dimension with a convex cost, the optimal plan matches points in increasing order: crossing two arrows never helps.', 'So W_p(μ, ν)ᵖ = ∫₀¹ |F⁻¹(s) − G⁻¹(s)|ᵖ ds with the quantile functions F⁻¹, G⁻¹.', `For the x-coordinates of your clouds: W = ${f(st.W1d)}.`, 'The geodesic interpolates quantile functions: (1 − τ)F⁻¹ + τG⁻¹. This is the lower picture.'] }, { h: 'Geodesics and Brenier’s theorem', li: ['If T is the optimal map, μ_τ = ((1 − τ) id + τT)#μ moves every particle at constant speed along a straight line.', 'Then W(μ, μ_τ) = τ W(μ, ν): the path has the shortest possible length, so it is a geodesic (McCann, 1997).', 'Brenier (1991): for the cost |x − y|² and μ with a density, the optimal map is the gradient of a convex function, T = ∇φ.', 'Benamou–Brenier (2000): W₂² is the least kinetic energy ∫∫ ρ|v|² of a flow ∂ρ/∂t + ∇·(ρv) = 0 carrying μ to ν. Otto: this makes 𝒫₂ an infinite-dimensional Riemannian manifold, in which the heat equation is the gradient flow of entropy.'] }],
+      ex: [['𝒫₂(ℝⁿ) with W₂: a geodesic space with nonnegative curvature', 'Earth mover’s distance between images and histograms (W₁)', 'Point clouds and shapes (matchings)', 'Gaussians: W₂² = |m₁ − m₂|² + tr(Σ₁ + Σ₂ − 2(Σ₁^½Σ₂Σ₁^½)^½)'], ['KL divergence: not symmetric, and infinite when supports differ', 'Total variation: every two point masses are at distance 1, however close the points are', 'The L² distance between densities: insensitive to how far mass must travel']] };
   },
 });
 
@@ -4112,6 +4642,293 @@ scene({
       ax: [['Symmetric, bilinear', 'η(u, v) = η(v, u)', `η(A, C) = ${f(eta(A, C))}`, true], ['Not positive definite', 'η(v, v) > 0 for v ≠ 0?', `η(C, C) = ${f(eta(C, C))}`, eta(C, C) > 0 ? true : false], ['Boost invariance', 'η(ΛA, ΛC) = η(A, C)', `${f(eta(Ab, Cb))} = ${f(eta(A, C))}`, Math.abs(eta(Ab, Cb) - eta(A, C)) < 1e-9], ['Reverse triangle inequality', 'τ(O, C) ≥ τ(O, A) + τ(A, C)', okT ? `${f(tC)} ≥ ${f(tA)} + ${f(tAC)}` : 'needs A and C in the future cone, A before C', okT ? tC >= tA + tAC - 1e-9 : 'n/a']], axTitle: 'Properties checked with your events',
       der: [{ h: 'Boosts are hyperbolic rotations', li: ['Write β = tanh φ (φ = rapidity). Then γ = cosh φ, γβ = sinh φ, and Λ = (cosh φ, −sinh φ; −sinh φ, cosh φ).', `Your β = ${f(b)}: φ = ${f(Math.atanh(b))}, γ = ${f(1 / Math.sqrt(1 - b * b))}.`, 'cosh² − sinh² = 1 makes η invariant, just as cos² + sin² = 1 makes rotations preserve x² + y². Composing boosts adds rapidities: velocities add as (β₁ + β₂)/(1 + β₁β₂).'] }, { h: 'The twin paradox', li: ['Proper time along a timelike segment Δ is τ = √(−η(Δ, Δ)), the time read by a clock carried along it.', okT ? `Home: τ(O → C) = ${f(tC)}. Travelling: τ(O → A) + τ(A → C) = ${f(tA)} + ${f(tAC)} = ${f(tA + tAC)}.` : 'Place A between O and C inside both light cones to compare.', 'For timelike vectors the triangle inequality reverses: the straight worldline is the longest. Indefiniteness flips Cauchy–Schwarz: |η(u, v)| ≥ √(η(u, u)η(v, v)) for timelike u, v.'] }],
       ex: [['ℝ^{1,3}: the spacetime of special relativity', 'Lorentzian manifolds (general relativity, curved spacetime)', 'The hyperboloid −t² + x² + y² = −1 inside ℝ^{1,2} is the hyperbolic plane'], ['ℝ² with the dot product (positive definite: Euclidean)', 'A degenerate form like η = diag(0, 1): some nonzero vectors are orthogonal to everything']] };
+  },
+});
+
+
+/* ---------- fibre bundles: the Möbius band, the cylinder and tangent bundles of S² and T² ---------- */
+const FBB = { cyl: 'Cylinder S¹ × ℝ (trivial line bundle)', mob: 'Möbius band (twisted line bundle)', sph: 'Tangent bundle of the sphere S²', tor: 'Tangent bundle of the torus T²' };
+const FBF = { rot: 'Rotation about the axis (two centres)', grad: 'Gradient of height (source and sink)', mix: 'Spiral: rotation + gradient', dip: 'Dipole: a single zero of index 2' };
+const FBT = { flow: 'Constant flow a∂u + b∂v (no zeros)', height: 'Gradient of height (four zeros)' };
+const FB_N = 6, FB_R = 1.55, FB_W = 0.55, TR_R = 1.45, TR_r = 0.62;
+function fbSec(st, p) { const eps = p.base === 'mob' ? -1 : 1, v = st.v, get = (k) => { const q = Math.floor(k / FB_N); return v[((k % FB_N) + FB_N) % FB_N] * (q % 2 === 0 ? 1 : eps); };
+  return (th) => { const x = (th / TAU) * FB_N, i = Math.floor(x), t = x - i, P0 = get(i - 1), P1 = get(i), P2 = get(i + 1), P3 = get(i + 2); return 0.5 * (2 * P1 + (-P0 + P2) * t + (2 * P0 - 5 * P1 + 4 * P2 - P3) * t * t + (-P0 + 3 * P1 - 3 * P2 + P3) * t * t * t); }; }
+function fbZeros(st, p) { const s = fbSec(st, p), N = 1440, z = []; let a = s(0); for (let i = 1; i <= N; i++) { const th = (i / N) * TAU, b = s(th); if (a === 0 || a * b < 0) z.push(th - (TAU / N) * (Math.abs(b) / (Math.abs(a) + Math.abs(b) || 1))); a = b; } return z; }
+const fbBase = (th) => [FB_R * Math.cos(th), FB_R * Math.sin(th), 0];
+const fbFib = (p, th) => (p.base === 'mob' ? [Math.cos(th / 2) * Math.cos(th), Math.cos(th / 2) * Math.sin(th), Math.sin(th / 2)] : [0, 0, 1]);
+/* tangent fields */
+function sphV(p, x) {
+  const rot = [-x[1], x[0], 0], gr = [-x[2] * x[0], -x[2] * x[1], 1 - x[2] * x[2]];
+  if (p.fld === 'rot') return rot; if (p.fld === 'grad') return gr;
+  if (p.fld === 'mix') { const a = (p.al * Math.PI) / 180; return vadd(vscale(rot, Math.cos(a)), vscale(gr, Math.sin(a))); }
+  const den = 1 - x[2]; if (den < 1e-9) return [0, 0, 0]; const X = x[0] / den, Y = x[1] / den, r2 = X * X + Y * Y, q = 1 + r2; // push forward ∂/∂X under inverse stereographic projection from the north pole
+  return [(2 * q - 4 * X * X) / (q * q), (-4 * X * Y) / (q * q), (4 * X) / (q * q)];
+}
+const torP = (u, v) => [(TR_R + TR_r * Math.cos(v)) * Math.cos(u), TR_r * Math.sin(v), (TR_R + TR_r * Math.cos(v)) * Math.sin(u)];
+const torDu = (u, v) => [-(TR_R + TR_r * Math.cos(v)) * Math.sin(u), 0, (TR_R + TR_r * Math.cos(v)) * Math.cos(u)];
+const torDv = (u, v) => [-TR_r * Math.sin(v) * Math.cos(u), TR_r * Math.cos(v), -TR_r * Math.sin(v) * Math.sin(u)];
+function torUV(p, u, v) { // field in parameter components (du, dv)
+  if (p.tf === 'flow') { const b = p.sl, n = Math.hypot(1, b); return [1 / n, b / n]; }
+  const Du = torDu(u, v), Dv = torDv(u, v), g = [0, 0, 1]; return [dot(g, Du) / dot(Du, Du), dot(g, Dv) / dot(Dv, Dv)];
+}
+const torV = (p, u, v) => { const w = torUV(p, u, v); return vadd(vscale(torDu(u, v), w[0]), vscale(torDv(u, v), w[1])); };
+function fbZeroList(p) {
+  if (p.base === 'sph') return p.fld === 'dip' ? [{ x: [0, 0, 1], idx: 2, n: 'north pole' }] : [{ x: [0, 0, 1], idx: 1, n: 'north pole' }, { x: [0, 0, -1], idx: 1, n: 'south pole' }];
+  if (p.base === 'tor') return p.tf === 'flow' ? [] : [[Math.PI / 2, 0, 'top (maximum)'], [Math.PI / 2, Math.PI, 'inner top (saddle)'], [-Math.PI / 2, 0, 'bottom (minimum)'], [-Math.PI / 2, Math.PI, 'inner bottom (saddle)']].map(([u, v, n]) => ({ uv: [u, v], x: torP(u, v), n }));
+  return [];
+}
+/* the index of a zero: the winding number of the field around a small loop, computed numerically */
+function fbIndex(p, z, K = 96) {
+  let e1, e2, at; const pts = [];
+  if (p.base === 'sph') { const n0 = z.x; e1 = unit(cross3(n0, Math.abs(n0[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])); e2 = cross3(n0, e1); for (let k = 0; k <= K; k++) { const a = (k / K) * TAU, q = unit(vadd(n0, vadd(vscale(e1, 0.06 * Math.cos(a)), vscale(e2, 0.06 * Math.sin(a))))); pts.push([a, sphV(p, q)]); } }
+  else { const [u0, v0] = z.uv; e1 = unit(torDu(u0, v0)); e2 = unit(torDv(u0, v0)); for (let k = 0; k <= K; k++) { const a = (k / K) * TAU, u = u0 + 0.05 * Math.cos(a), v = v0 + 0.05 * Math.sin(a); pts.push([a, torV(p, u, v)]); } }
+  let w = 0, prev = null; const curve = [];
+  for (const [a, V] of pts) { at = Math.atan2(dot(V, e2), dot(V, e1)); if (prev !== null) w += wrapPi(at - prev); prev = at; curve.push([a / TAU, w / TAU]); }
+  return { idx: Math.round(w / TAU), curve };
+}
+scene({
+  id: 'bundle', fam: 'man', name: 'Fibre bundles: Möbius band and hairy balls', title: 'Spaces that are products only locally',
+  blurb: 'A <b>fibre bundle</b> attaches a copy of a space <i>F</i> (the fibre) to every point of a base <i>B</i>, so that over small pieces of <i>B</i> the total space looks like a product, but globally it may be twisted. The cylinder and the Möbius band are both lines attached to a circle; only the cylinder is a genuine product. A <b>section</b> picks one point in each fibre, a vector field is a section of the tangent bundle, and twisting forces sections to vanish: every section of the Möbius band has a zero, and every vector field on a sphere has a zero (the hairy ball theorem).',
+  params: [
+    { k: 'base', l: 'Bundle', t: 'sel', o: Object.entries(FBB), def: 'mob' },
+    { k: 'fld', l: 'Vector field on S²', t: 'sel', o: Object.entries(FBF), def: 'rot', vis: (p) => p.base === 'sph' },
+    { k: 'al', l: 'Spiral angle', s: 'α (°)', t: 'num', min: 0, max: 90, step: 1, def: 40, vis: (p) => p.base === 'sph' && p.fld === 'mix', live: true },
+    { k: 'tf', l: 'Vector field on T²', t: 'sel', o: Object.entries(FBT), def: 'flow', vis: (p) => p.base === 'tor' },
+    { k: 'sl', l: 'Slope of the flow', s: 'b/a', t: 'num', min: -3, max: 3, step: 0.01, def: 0.618, vis: (p) => p.base === 'tor' && p.tf === 'flow' },
+    { k: 'parts', l: 'Particles flowing along the field', t: 'bool', def: true, g: 'disp', live: true, vis: (p) => p.base === 'sph' || p.base === 'tor' },
+    { k: 'arrows', l: 'Field arrows', t: 'bool', def: true, g: 'disp', live: true, vis: (p) => p.base === 'sph' || p.base === 'tor' },
+  ],
+  anim: 'time', rate: 1,
+  keep: ['v'],
+  howto: '<b>Line bundles</b>: drag the six handles in the flat picture to change the section; on the Möbius band the right edge is glued to the left edge upside down, so the section must cross zero an odd number of times. Play carries a fibre direction once around the circle: on the Möbius band it comes back reversed. <b>Tangent bundles</b>: pick a vector field; zeros are marked with their index, and Play lets particles flow along the field.',
+  hint: 'Drag the section handles · Play to go round the base or to flow',
+  init(p, prev) {
+    const st = { t: 0, v: prev && prev.v ? prev.v.slice() : [0.7, 0.85, 0.3, -0.2, 0.4, 0.6] };
+    if (p.base === 'sph' || p.base === 'tor') { const R = makeRng(7); st.P = range(240).map(() => fbSpawn(p, R)); st.R = R; }
+    return st;
+  },
+  tick(st, p, dt) {
+    st.t += dt;
+    if (p.base === 'sph' || p.base === 'tor') { const h = Math.min(dt, 0.05) * 0.8;
+      for (const q of st.P) { q.age += dt; if (p.base === 'sph') { const V = sphV(p, q.x); q.x = unit(vaddScaled(q.x, V, h)); q.tr.push(q.x); } else { const w = torUV(p, q.u, q.v); q.u += h * w[0] * 1.4; q.v += h * w[1] * 1.4; q.tr.push(torP(q.u, q.v)); } if (q.tr.length > 14) q.tr.shift(); if (q.age > q.life) Object.assign(q, fbSpawn(p, st.R)); } }
+    return true;
+  },
+  status: (st, p) => (p.base === 'cyl' || p.base === 'mob' ? `angle travelled ${fmtN((st.t * 180) / Math.PI % 720, 3)}°` : `t = ${fmtN(st.t, 3)}`),
+  statement: (p) => ({ cyl: 'E = S¹ × ℝ → S¹, &nbsp;transition function g = +1', mob: 'E = [0, 2π] × ℝ / (0, s) ∼ (2π, −s) → S¹, &nbsp;transition function g = −1', sph: 'TS² = {(x, v) : |x| = 1, v · x = 0} → S², &nbsp;fibre ℝ²', tor: 'TT² ≅ T² × ℝ² → T², &nbsp;fibre ℝ²' }[p.base]),
+  views: () => [['both', 'Total space + chart'], ['3d', 'Total space']],
+  layout: (p, v) => ({ panes: v === '3d' ? ['3d'] : ['3d', 'map'], cls: v === '3d' ? '' : 'c2', caps: { v3: p.base === 'cyl' || p.base === 'mob' ? 'the total space with a section' : 'the base with a vector field (a section of the tangent bundle)', map: p.base === 'cyl' || p.base === 'mob' ? 'cut open: base angle θ across, fibre up; arrows show the gluing' : p.base === 'sph' ? 'chart: longitude across, latitude up' : 'chart: the square with opposite edges glued' },
+    map: fbMap(p) }),
+  cam: (p) => (p.base === 'tor' ? { th: -1.2, ph: 0.4, r: 8.8 } : p.base === 'sph' ? { th: -0.9, ph: 0.45, r: 5 } : { th: -0.9, ph: 0.6, r: 7.8 }),
+  d3(V, st, p, T) {
+    const wc = isDark() ? 0xb9cbe8 : 0x445047;
+    if (p.base === 'cyl' || p.base === 'mob') {
+      if (V.setKey('fb' + p.base + isDark())) { const g = V.stat;
+        V.surface(g, (th, s) => vaddScaled(fbBase(th), fbFib(p, th), s * FB_W), { u: [0, TAU], v: [-1.25, 1.25], nu: 140, nv: 10, color: isDark() ? 0x5b8fd0 : 0x9cc0ea, opacity: 0.34, wire: 24, wireV: 4, wireOpacity: 0.18, shine: 40 });
+        V.curve(g, range(181).map((i) => fbBase((i / 180) * TAU)), wc, { dash: 0.06, opacity: 0.7 }); V.label(g, 'zero section (the base circle)', [0, 0, -0.95], T.ink3, { ui: true, size: 0.65 }); }
+      V.clear(V.dyn); const g = V.dyn, s = fbSec(st, p), pts = range(361).map((i) => { const th = (i / 360) * TAU; return vaddScaled(fbBase(th), fbFib(p, th), s(th) * FB_W); });
+      V.curve(g, pts, 0x3d7dd8, { r: 0.026, seg: 1 }); for (const th of fbZeros(st, p)) V.ball(g, fbBase(th), 0.07, 0xd24a3c);
+      for (let k = 0; k < FB_N; k++) { const th = (k / FB_N) * TAU; V.ball(g, vaddScaled(fbBase(th), fbFib(p, th), st.v[k] * FB_W), 0.045, 0x3d7dd8); }
+      const th = st.t % (2 * TAU), b = fbBase(th), f = fbFib(p, th); V.arrow(g, b, vaddScaled(b, f, 0.95), 0x8b5fc7, 0.028); V.ball(g, b, 0.05, 0x8b5fc7); V.arrow(g, fbBase(0), vaddScaled(fbBase(0), fbFib(p, 0), 0.95), 0x8b5fc7, 0.012, { opacity: 0.4 });
+      return;
+    }
+    const zs = fbZeroList(p);
+    if (V.setKey('fbt' + p.base + p.fld + p.tf + p.al + p.sl + p.arrows + isDark())) { const g = V.stat;
+      if (p.base === 'sph') V.surface(g, (a, b) => [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)], { u: [0, Math.PI], v: [0, TAU], nu: 40, nv: 64, color: isDark() ? 0x5b8fd0 : 0x9cc0ea, opacity: 0.55, wire: 12, wireV: 8, wireOpacity: 0.12 });
+      else V.surface(g, (u, v) => torP(u, v), { u: [0, TAU], v: [0, TAU], nu: 72, nv: 36, color: isDark() ? 0x5b8fd0 : 0x9cc0ea, opacity: 0.55, wire: 24, wireV: 12, wireOpacity: 0.12 });
+      if (p.arrows) { const L = []; const add = (x, Vv, nrm, sc) => { const m = norm(Vv); if (m < 1e-6) return; const d = vscale(Vv, sc / Math.max(m, 0.35)), a = vaddScaled(x, nrm, 0.012), b = vadd(a, d), sd = vscale(unit(cross3(nrm, d)), norm(d) * 0.28); L.push(...a, ...b, ...b, ...vadd(vsub(b, vscale(d, 0.35)), sd), ...b, ...vsub(vsub(b, vscale(d, 0.35)), sd)); };
+        if (p.base === 'sph') for (let i = 1; i < 14; i++) { const lat = -Math.PI / 2 + (i * Math.PI) / 14, n = Math.max(4, Math.round(28 * Math.cos(lat))); for (let j = 0; j < n; j++) { const lo = (j / n) * TAU, x = [Math.cos(lat) * Math.cos(lo), Math.cos(lat) * Math.sin(lo), Math.sin(lat)]; add(x, sphV(p, x), x, 0.11); } }
+        else for (let i = 0; i < 36; i++) for (let j = 0; j < 12; j++) { const u = (i / 36) * TAU, v = (j / 12) * TAU, x = torP(u, v), nr = unit(cross3(torDu(u, v), torDv(u, v))); add(x, torV(p, u, v), nr, 0.13); }
+        V.segs(g, L, isDark() ? 0xffcd86 : 0x8a4b12, 0.85); }
+      zs.forEach((z, i) => { const id = p.base === 'sph' ? fbIndex(p, z).idx : fbIndex(p, z).idx; V.ball(g, z.x, 0.06, 0xd24a3c); V.label(g, `index ${id > 0 ? '+' : ''}${id}`, vscale(z.x, p.base === 'sph' ? 1.2 : 1.12), '#d24a3c', { ui: true, size: 0.7 }); void i; });
+    }
+    V.clear(V.dyn); if (p.parts && st.P) { const L = []; for (const q of st.P) for (let i = 1; i < q.tr.length; i++) L.push(...q.tr[i - 1], ...q.tr[i]); V.segs(V.dyn, L, 0x3d7dd8, 0.9); V.points(V.dyn, st.P.map((q) => last(q.tr)), 0x3d7dd8, 3.5); }
+  },
+  hud(st, p) {
+    if (p.base === 'cyl' || p.base === 'mob') { const z = fbZeros(st, p), lap = Math.floor((st.t % (2 * TAU)) / TAU); return `<span>zeros of the section<b>${z.length}</b></span><span>fibre direction after the lap<b>${p.base === 'mob' && lap === 1 ? 'reversed' : 'as at the start'}</b></span>`; }
+    const zs = fbZeroList(p), s = zs.reduce((a, z) => a + fbIndex(p, z).idx, 0); return `<span>zeros<b>${zs.length}</b></span><span>sum of indices<b>${s}</b></span><span>χ<b>${p.base === 'sph' ? 2 : 0}</b></span>`;
+  },
+  legend: (st, p) => (p.base === 'cyl' || p.base === 'mob' ? '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>a section s(θ)</span><span><i class="lg-dot" style="background:#d24a3c"></i>zeros of the section</span><span><i class="lg-sw" style="border-color:#8b5fc7"></i>a fibre direction carried around the circle</span><span><i class="lg-sw" style="border-style:dashed;border-color:var(--ink-3)"></i>zero section = the base</span>' : '<span><i class="lg-sw" style="border-color:#8a4b12"></i>tangent vectors (the field)</span><span><i class="lg-sw" style="border-color:#3d7dd8"></i>particles following the field</span><span><i class="lg-dot" style="background:#d24a3c"></i>zeros, labelled with their index</span>'),
+  tiles(st, p) {
+    if (p.base === 'cyl' || p.base === 'mob') { const z = fbZeros(st, p); return [{ l: 'Zeros of your section', v: z.length, s: p.base === 'mob' ? 'always odd on the Möbius band' : 'can be 0 on the cylinder' }, { l: 'Transition function', v: p.base === 'mob' ? '−1' : '+1', s: 'how the fibre is glued after one turn' }, { l: 'Trivial bundle?', v: p.base === 'mob' ? '<span class="chip bad">no</span>' : '<span class="chip ok">yes</span>', s: p.base === 'mob' ? 'no nowhere-zero section exists' : 'S¹ × ℝ: a constant section never vanishes' }, { l: 'Total space orientable?', v: p.base === 'mob' ? 'no' : 'yes', s: p.base === 'mob' ? 'first Stiefel–Whitney class w₁ ≠ 0' : 'w₁ = 0' }]; }
+    const zs = fbZeroList(p), ids = zs.map((z) => fbIndex(p, z).idx), s = ids.reduce((a, b) => a + b, 0), chi = p.base === 'sph' ? 2 : 0;
+    return [{ l: 'Zeros of the field', v: zs.length, s: zs.map((z, i) => `${z.n}: ${ids[i] > 0 ? '+' : ''}${ids[i]}`).join(' · ') || 'nowhere zero' }, { l: 'Sum of indices', v: s, s: 'computed from winding numbers' }, { l: 'Euler characteristic χ', v: chi, s: p.base === 'sph' ? 'V − E + F = 2 for any triangulation' : 'V − E + F = 0' }, { l: 'Poincaré–Hopf Σ index = χ', v: s === chi ? '<span class="chip ok">holds</span>' : '<span class="chip bad">fails</span>', s: p.base === 'sph' ? 'so every field on S² has a zero' : 'the torus can be combed flat' }];
+  },
+  charts(st, p) {
+    if (p.base === 'cyl' || p.base === 'mob') { const s = fbSec(st, p), d = range(481).map((i) => { const th = (i / 480) * 2 * TAU; return [(th * 180) / Math.PI, s(th)]; }); return { c1: { title: 'The section over two turns of the base: s(θ + 2π) = ' + (p.base === 'mob' ? '−s(θ)' : 's(θ)'), series: [{ name: 's(θ)', color: C0, data: d }, { name: 'zero', color: T0().ink3, dash: '3 3', data: [[0, 0], [720, 0]] }], xlab: 'θ (degrees)', ylab: 's' } }; }
+    const zs = fbZeroList(p); if (!zs.length) return { c1: { title: 'No zeros: nothing to wind around. The flow has the same direction everywhere in the chart.', series: [] } };
+    return { c1: { title: 'Winding of the field around each zero: the end value is the index', series: zs.map((z, i) => ({ name: z.n, color: CATX[i], data: fbIndex(p, z).curve })), xlab: 'fraction of the small loop', ylab: 'turns of the field' } };
+  },
+  notes(st, p) { return `<p>${{ cyl: 'The cylinder is the product S¹ × ℝ: a constant section never vanishes, and the bundle is trivial. Its sections are just periodic functions s(θ + 2π) = s(θ).', mob: 'Sections of the Möbius band are antiperiodic functions: s(θ + 2π) = −s(θ). By the intermediate value theorem each one changes sign, so it vanishes somewhere. Carried once around, a fibre direction comes back reversed, like a spinor; twice around it returns.', sph: 'The indices of the zeros always add up to χ(S²) = 2, whatever field you choose. This is why you cannot comb a hairy ball flat, why there is always a point on Earth with no horizontal wind, and why a sphere has no global frame of tangent vectors.', tor: p.tf === 'flow' ? `On the torus a field without zeros exists: TT² ≅ T² × ℝ² is trivial. Your slope is b/a = ${fmtN(p.sl, 4)}: a rational slope gives closed flow lines, an irrational one winds densely around the torus and never closes.` : 'The gradient of height on an upright torus has a maximum, a minimum and two saddles: +1 + 1 − 1 − 1 = 0 = χ(T²). Morse theory reads the topology from critical points.' }[p.base]}</p>`; },
+  theory(st, p) {
+    const f = (v) => fmtN(v, 5);
+    if (p.base === 'cyl' || p.base === 'mob') {
+      const s = fbSec(st, p), th = 1.234, P = vaddScaled(fbBase(th), fbFib(p, th), s(th) * FB_W), back = Math.atan2(P[1], P[0]), z = fbZeros(st, p);
+      return { def: 'A <b>fibre bundle</b> is a continuous surjection π : <i>E</i> → <i>B</i> such that every point of <i>B</i> has a neighbourhood <i>U</i> with π⁻¹(<i>U</i>) ≅ <i>U</i> × <i>F</i> (local triviality). On overlaps the identifications differ by <b>transition functions</b> with values in a group acting on <i>F</i>. For a line bundle over the circle, two charts suffice and the single transition function is ±1. A <b>section</b> is a map <i>s</i> : <i>B</i> → <i>E</i> with π ∘ <i>s</i> = id.',
+        ax: [['Section property', 'π(s(θ)) = θ', `θ = ${f(th)} → ${f((back + TAU) % TAU)}`, Math.abs(((back + TAU) % TAU) - th) < 1e-9], ['Local triviality', 'over an arc U ≠ S¹: π⁻¹(U) ≅ U × ℝ', 'coordinates (θ, s) on any arc', true], ['Gluing after one turn', p.base === 'mob' ? 's(θ + 2π) = −s(θ)' : 's(θ + 2π) = s(θ)', `${f(s(0.4 + TAU))} vs ${f(s(0.4))}`, Math.abs(s(0.4 + TAU) - (p.base === 'mob' ? -1 : 1) * s(0.4)) < 1e-9], ['Your section vanishes?', p.base === 'mob' ? 'forced: an odd number of zeros' : 'not forced', `${z.length} zero${z.length === 1 ? '' : 's'}`, p.base === 'mob' ? z.length % 2 === 1 : true]],
+        axTitle: 'Bundle axioms with your section',
+        der: [{ h: 'Every section of the Möbius band vanishes', li: ['Cut the band along one fibre: you get the strip [0, 2π] × ℝ with (0, s) glued to (2π, −s).', 'A section is a continuous function s on [0, 2π] with s(2π) = −s(0).', 'If s(0) ≠ 0 the endpoints have opposite signs, so by the intermediate value theorem s has a zero inside. If s(0) = 0 it vanishes already.', `Your section: s(0) = ${f(s(0))}, s(2π) = ${f(s(TAU))}, zeros at ${z.map((t) => fmtN((t * 180) / Math.PI, 3) + '°').join(', ') || '–'}.`] }, { h: 'Classifying line bundles over the circle', li: ['Cover S¹ by two arcs; their intersection is two small arcs. The transition function is ±1 on each.', 'Changing the trivialisation can flip both signs, so only the product of the two signs matters: +1 or −1.', 'So there are exactly two real line bundles on S¹: the cylinder and the Möbius band (H¹(S¹; ℤ/2) = ℤ/2).', 'The Möbius band is not orientable: its first Stiefel–Whitney class is the nonzero element.'] }],
+        ex: [['Product bundles B × F', 'The Möbius band (twisted line bundle over S¹)', 'Tangent bundles TM and cotangent bundles T*M (phase space)', 'The Hopf fibration S³ → S² with fibre S¹', 'Principal bundles of gauge theory (electromagnetism: U(1))'], ['A cone over a circle: its fibre degenerates at the tip', 'A map whose fibres change topology (e.g. projecting a figure 8 to a line)', 'The Möbius band is not homeomorphic to S¹ × ℝ: its boundary is one circle, not two']] };
+    }
+    const zs = fbZeroList(p), ids = zs.map((z) => fbIndex(p, z).idx), s = ids.reduce((a, b) => a + b, 0), chi = p.base === 'sph' ? 2 : 0, x0 = unit([0.3, -0.5, 0.6]), V0 = sphV(p, x0), u0 = 1.1, v0 = 2.3, W0 = torV(p, u0, v0), nr = unit(cross3(torDu(u0, v0), torDv(u0, v0)));
+    return { def: 'The <b>tangent bundle</b> <i>TM</i> of a smooth surface is the union of all tangent planes, a 4-dimensional manifold mapping onto <i>M</i>; a <b>vector field</b> is a section. An isolated zero has an <b>index</b>: the number of turns the field makes along a small loop around it. The <b>Poincaré–Hopf theorem</b> says the indices of any field with isolated zeros add up to the Euler characteristic χ(<i>M</i>).',
+      ax: [['Field is tangent', p.base === 'sph' ? 'V(x) · x = 0' : 'V · n = 0', p.base === 'sph' ? `at x = ${vec3H(x0, 3)}: ${fmtH(dot(V0, x0), 2)}` : `at (u, v) = (${u0}, ${v0}): ${fmtH(dot(W0, nr), 2)}`, Math.abs(p.base === 'sph' ? dot(V0, x0) : dot(W0, nr)) < 1e-9], ['Indices from winding numbers', 'ind = (1/2π) ∮ dθ', ids.join(', ') || 'no zeros', true], ['Poincaré–Hopf', 'Σ indices = χ(M)', `${s} = ${chi}`, s === chi], ['Nowhere-zero field exists?', p.base === 'sph' ? 'only if χ = 0' : 'χ(T²) = 0', p.base === 'sph' ? 'χ(S²) = 2: no (hairy ball)' : 'yes: the constant flow', true]],
+      axTitle: 'Vector fields as sections of the tangent bundle',
+      der: [{ h: 'The hairy ball theorem', li: ['Suppose V were a nowhere-zero field on S². Normalise it to |V| = 1.', 'Then f_t(x) = cos(πt) x + sin(πt) V(x) deforms the identity map (t = 0) into the antipodal map (t = 1) through maps of the sphere to itself.', 'Degrees are deformation invariant, but the identity has degree +1 and the antipodal map on S² has degree (−1)³ = −1. Contradiction.', 'More generally S²ⁿ has no nowhere-zero field, while odd spheres do (S¹, S³ via quaternions).'] }, { h: 'Indices of your zeros', li: zs.length ? zs.map((z, i) => `${z.n}: the field turns ${ids[i]} time${Math.abs(ids[i]) === 1 ? '' : 's'} around a small loop.`).concat([`Sum ${s}, Euler characteristic ${chi}.`]) : ['The field has no zeros, so the sum of indices is 0 = χ(T²).', 'On the torus the tangent bundle is trivial: ∂u and ∂v give a global frame.'] }, { h: 'Why the sum is a topological invariant', li: ['Moving the field continuously can create or cancel zeros only in pairs of opposite index, so the sum cannot change.', 'Compare with the gradient of a height function: maxima and minima have index +1, saddles −1, so χ = #max − #saddles + #min (Morse).', 'For a triangulation put a source at each vertex, a saddle on each edge and a sink in each face: Σ index = V − E + F.'] }],
+      ex: [['TS²: nontrivial, no nowhere-zero section', 'TT²: trivial, T² × ℝ²', 'TS³: trivial (unit quaternions give three frames)', 'Weather: zero horizontal wind somewhere on Earth at every moment'], ['A surface with boundary: Poincaré–Hopf needs boundary conditions', 'Fields with non-isolated zeros: indices are not defined']] };
+  },
+});
+function vaddScaled(a, b, s) { return [a[0] + s * b[0], a[1] + s * b[1], a[2] + s * b[2]]; }
+function fbSpawn(p, R) {
+  if (p.base === 'sph') { const z = R.uni(-1, 1), t = R() * TAU, r = Math.sqrt(1 - z * z), x = [r * Math.cos(t), r * Math.sin(t), z]; return { x, tr: [x], age: 0, life: R.uni(1.5, 4) }; }
+  const u = R() * TAU, v = R() * TAU; return { u, v, tr: [torP(u, v)], age: 0, life: R.uni(1.5, 4) };
+}
+function fbMap(p) {
+  if (p.base === 'cyl' || p.base === 'mob') return { equal: false, labels: ['base angle θ', 'fibre coordinate s'], tickFmt: (v, ax) => (ax ? fmtN(v, 3) : fmtN((v * 180) / Math.PI, 3) + '°'), dom: () => ({ x0: -0.35, x1: TAU + 0.35, y0: -1.45, y1: 1.45 }),
+    handles: (st) => range(FB_N).map((k) => ({ id: k, x: (k / FB_N) * TAU, y: st.v[k], col: C0, r: 6 })),
+    drag: (st, pp, id, x, y) => { st.v[id] = clamp(y, -1.25, 1.25); },
+    read: (st, pp, x) => (x >= 0 && x <= TAU ? `θ = ${fmtN((x * 180) / Math.PI, 4)}°, s(θ) = <b>${fmtN(fbSec(st, pp)(x), 4)}</b>` : ''),
+    draw(c, pl, st, pp, T) {
+      const mob = pp.base === 'mob'; c.fillStyle = rgba(isDark() ? '#5b8fd0' : '#9cc0ea', 0.25); c.fillRect(pl.sx(0), pl.sy(1.25), pl.sx(TAU) - pl.sx(0), pl.sy(-1.25) - pl.sy(1.25));
+      pl.seg(c, -0.35, 0, TAU + 0.35, 0, T.ink3, 1.2, [5, 4]);
+      for (const x of [0, TAU]) pl.seg(c, x, -1.25, x, 1.25, T.ink2, 1.6);
+      pl.arrow(c, 0, -0.9, 0, 0.9, T.red, 2.4, 11); if (mob) pl.arrow(c, TAU, 0.9, TAU, -0.9, T.red, 2.4, 11); else pl.arrow(c, TAU, -0.9, TAU, 0.9, T.red, 2.4, 11);
+      pl.mtext(c, TAU, 1.33, mob ? 'glued upside down' : 'glued straight', T.red, { align: 'right', size: 13 });
+      const s = fbSec(st, pp); pl.line(c, range(361).map((i) => { const th = -0.35 + ((TAU + 0.7) * i) / 360; return [th, s(th)]; }), rgba(C0, 0.35), 1.4, [3, 3]);
+      pl.line(c, range(361).map((i) => [(i / 360) * TAU, s((i / 360) * TAU)]), C0, 2.6);
+      for (const th of fbZeros(st, pp)) pl.dot(c, th, 0, 6, C3, T.field, 1.4);
+      const lap = Math.floor((st.t % (2 * TAU)) / TAU), th = st.t % TAU, sg = mob && lap === 1 ? -1 : 1; pl.arrow(c, th, 0, th, 0.85 * sg, C4, 2.4, 10);
+    } };
+  if (p.base === 'sph') return { equal: false, labels: ['longitude', 'latitude'], tickFmt: (v) => fmtN((v * 180) / Math.PI, 3) + '°', dom: () => ({ x0: -Math.PI, x1: Math.PI, y0: -Math.PI / 2, y1: Math.PI / 2 }), pan: false, zoom: false,
+    draw(c, pl, st, pp, T) {
+      pl.gridLines(c, Math.PI / 6, T.rule, 1);
+      for (let i = 0; i < 24; i++) for (let j = 1; j < 12; j++) { const lo = -Math.PI + ((i + 0.5) * TAU) / 24, la = -Math.PI / 2 + (j * Math.PI) / 12, x = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)], Vv = sphV(pp, x), east = [-Math.sin(lo), Math.cos(lo), 0], north = [-Math.sin(la) * Math.cos(lo), -Math.sin(la) * Math.sin(lo), Math.cos(la)], ve = dot(Vv, east), vn = dot(Vv, north), m = Math.hypot(ve, vn); if (m < 1e-6) continue; const sc = 0.17 / Math.max(m, 0.35); pl.arrow(c, lo, la, lo + (ve * sc) / Math.max(Math.cos(la), 0.25), la + vn * sc, isDark() ? '#ffcd86' : '#8a4b12', 1.3, 6); }
+      if (st.P && pp.parts) for (const q of st.P) { const x = last(q.tr); pl.dot(c, Math.atan2(x[1], x[0]), Math.asin(clamp(x[2], -1, 1)), 2.2, C0); }
+      for (const z of fbZeroList(pp)) { const la = Math.asin(z.x[2]); pl.seg(c, -Math.PI, la, Math.PI, la, T.red, 2, [4, 3]); pl.mtext(c, 0, la, `${z.n}: index ${fbIndex(pp, z).idx}`, T.red, { dy: la > 0 ? 12 : -12, align: 'center', size: 13 }); }
+    } };
+  return { equal: true, labels: ['u (around the hole)', 'v (around the tube)'], tickFmt: (v) => fmtN((v * 180) / Math.PI, 3) + '°', dom: () => ({ x0: -Math.PI, x1: Math.PI, y0: -Math.PI, y1: Math.PI }), pan: false, zoom: false,
+    draw(c, pl, st, pp, T) {
+      pl.gridLines(c, Math.PI / 6, T.rule, 1);
+      for (const [a, b, d] of [[-Math.PI, -Math.PI, 0], [-Math.PI, Math.PI, 0], [-Math.PI, -Math.PI, 1], [Math.PI, -Math.PI, 1]]) { if (d === 0) pl.arrow(c, a + 1.2, b, a + 2 * Math.PI - 1.2, b, T.red, 2.4, 10); else pl.arrow(c, a, b + 1.2, a, b + 2 * Math.PI - 1.2, C4, 2.4, 10); }
+      for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) { const u = -Math.PI + ((i + 0.5) * TAU) / 20, v = -Math.PI + ((j + 0.5) * TAU) / 20, w = torUV(pp, u, v), Du = norm(torDu(u, v)), Dv = norm(torDv(u, v)), a = w[0] * Du, b = w[1] * Dv, m = Math.hypot(a, b); if (m < 1e-6) continue; const sc = 0.22 / Math.max(m, 0.4); pl.arrow(c, u, v, u + w[0] * Du * sc, v + w[1] * Dv * sc, isDark() ? '#ffcd86' : '#8a4b12', 1.3, 6); }
+      if (st.P && pp.parts) for (const q of st.P) pl.dot(c, wrapPi(q.u), wrapPi(q.v), 2.2, C0);
+      for (const z of fbZeroList(pp)) { pl.dot(c, wrapPi(z.uv[0]), wrapPi(z.uv[1]), 6, C3, T.field, 1.4); pl.mtext(c, wrapPi(z.uv[0]), wrapPi(z.uv[1]), `${fbIndex(pp, z).idx > 0 ? '+' : ''}${fbIndex(pp, z).idx}`, C3, { dx: 9, dy: -10, size: 14 }); }
+    } };
+}
+
+/* ---------- Schwarzschild spacetime: orbits and light around a black hole ---------- */
+const SZ_RAYS = range(25).map((i) => 2 + i * 0.5);
+function szOrbit(r0, L, gr, PH = 30 * Math.PI) {
+  const M = 1, f = (u) => M / (L * L) - u + (gr ? 3 * M * u * u : 0); let u = 1 / r0, w = 0, ph = 0; const h = 0.004, pts = [[r0, 0]], peri = []; let fate = 'bound', pw = 0;
+  while (ph < PH) {
+    const k1u = w, k1w = f(u), k2u = w + (h / 2) * k1w, k2w = f(u + (h / 2) * k1u), k3u = w + (h / 2) * k2w, k3w = f(u + (h / 2) * k2u), k4u = w + h * k3w, k4w = f(u + h * k3u);
+    u += (h / 6) * (k1u + 2 * k2u + 2 * k3u + k4u); w += (h / 6) * (k1w + 2 * k2w + 2 * k3w + k4w); ph += h;
+    if (pw > 0 && w <= 0) peri.push(ph); pw = w;
+    if (u >= 0.5) { pts.push([2, ph]); fate = 'captured'; break; }
+    if (u <= 1 / (8 * r0)) { fate = 'escapes'; break; }
+    pts.push([1 / u, ph]);
+  }
+  return { pts, peri, fate };
+}
+function szRay(b, D = 45) {
+  const M = 1, f = (u) => -u + 3 * M * u * u, u0 = 1 / Math.hypot(D, b); let u = u0, w = Math.sqrt(Math.max(0, 1 / (b * b) - u0 * u0 * (1 - 2 * M * u0))), ps = Math.asin(Math.min(1, b * u0)); const h = 0.002, pts = [[-Math.hypot(D, b) * Math.cos(ps), Math.hypot(D, b) * Math.sin(ps)]];
+  let fate = 'escapes', n = 0;
+  while (n++ < 40000) {
+    const k1u = w, k1w = f(u), k2u = w + (h / 2) * k1w, k2w = f(u + (h / 2) * k1u), k3u = w + (h / 2) * k2w, k3w = f(u + (h / 2) * k2u), k4u = w + h * k3w, k4w = f(u + h * k3u);
+    const un = u + (h / 6) * (k1u + 2 * k2u + 2 * k3u + k4u); w += (h / 6) * (k1w + 2 * k2w + 2 * k3w + k4w); ps += h;
+    if (un >= 0.5) { fate = 'captured'; const r = 2; pts.push([-r * Math.cos(ps), r * Math.sin(ps)]); break; }
+    if (un <= 0) { ps -= (h * un) / (un - u); break; }
+    u = un; const r = 1 / u; if (r < 300) pts.push([-r * Math.cos(ps), r * Math.sin(ps)]);
+  }
+  return { b, pts, fate, defl: fate === 'escapes' ? ps - Math.PI : NaN };
+}
+const szVeff = (r, L) => (1 - 2 / r) * (1 + (L * L) / (r * r));
+scene({
+  id: 'schwarz', fam: 'man', name: 'Schwarzschild spacetime: a black hole', title: 'Curved spacetime: orbits and light around a mass',
+  blurb: 'Outside a spherical mass <i>M</i>, general relativity gives the <b>Schwarzschild metric</b> d<i>s</i>² = −(1 − 2<i>M</i>/<i>r</i>) d<i>t</i>² + d<i>r</i>²/(1 − 2<i>M</i>/<i>r</i>) + <i>r</i>² dΩ² (units <i>G</i> = <i>c</i> = 1). Planets and light follow its geodesics. Orbits no longer close: they precess (Mercury’s 43″ per century), light bends by 4<i>M</i>/<i>b</i>, light can circle at <i>r</i> = 3<i>M</i>, and nothing comes back from inside the horizon <i>r</i> = 2<i>M</i>. The 3-D view shows the curved geometry of space (Flamm’s paraboloid).',
+  params: [
+    { k: 'kind', l: 'Follow', t: 'sel', o: [['orbit', 'A massive particle (planet)'], ['light', 'Light rays (photons)']], def: 'orbit' },
+    { k: 'r0', l: 'Starting radius (a turning point)', s: 'r₀ / M', t: 'num', min: 4, max: 40, step: 0.1, def: 20, vis: (p) => p.kind === 'orbit' },
+    { k: 'L', l: 'Angular momentum per unit mass', s: 'L / M', t: 'num', min: 2, max: 10, step: 0.01, def: 4.3, vis: (p) => p.kind === 'orbit' },
+    { k: 'b', l: 'Impact parameter of the highlighted ray', s: 'b / M', t: 'num', min: 2, max: 14, step: 0.01, def: 5.4, vis: (p) => p.kind === 'light' },
+    { k: 'newt', l: 'Newtonian orbit for comparison', t: 'bool', def: true, g: 'disp', live: true, vis: (p) => p.kind === 'orbit' },
+    { k: 'fan', l: 'Fan of rays b = 2 … 14', t: 'bool', def: true, g: 'disp', live: true, vis: (p) => p.kind === 'light' },
+  ],
+  anim: 'step', rate: 30,
+  howto: 'For a planet, set the starting radius and the angular momentum <i>L</i>, then press <b>Play</b>. Below <i>L</i> ≈ 4<i>M</i> the particle can fall in; just above, it whirls around the black hole several times before zooming out. For light, choose the impact parameter <i>b</i>: rays with <i>b</i> &lt; 3√3 <i>M</i> ≈ 5.196 <i>M</i> are captured.',
+  hint: 'Play to follow the geodesic · scroll to zoom · drag to rotate the funnel',
+  init(p) {
+    if (p.kind === 'light') { const rays = SZ_RAYS.map((b) => szRay(b)), main = szRay(p.b); return { rays, main, k: 0 }; }
+    const gr = szOrbit(p.r0, p.L, true), nw = szOrbit(p.r0, p.L, false); let R = 0; for (const [r] of gr.pts) R = Math.max(R, r); for (const [r] of nw.pts.slice(0, 4000)) R = Math.max(R, Math.min(r, 3 * p.r0));
+    return { gr, nw, R: Math.max(R, 8) * 1.12, k: 1 };
+  },
+  step(st, p) { if (p.kind === 'light') { st.k += 60; const n = Math.max(st.main.pts.length, ...(p.fan ? st.rays.map((r) => r.pts.length) : [0])); return st.k < n; } st.k += 22; return st.k < st.gr.pts.length; },
+  status: (st, p) => (p.kind === 'light' ? `ray b = ${fmtN(p.b, 4)} M: ${st.main.fate}` : `φ = ${fmtN(((st.gr.pts[Math.min(st.k, st.gr.pts.length - 1)][1]) * 180) / Math.PI, 4)}°, ${st.gr.fate}`),
+  statement: (p) => `d<i>s</i>² = −(1 − 2<i>M</i>/<i>r</i>) d<i>t</i>² + d<i>r</i>²/(1 − 2<i>M</i>/<i>r</i>) + <i>r</i>²(dθ² + sin²θ dφ²) &nbsp;<span class="k">orbit equation</span> <i>u</i>″ + <i>u</i> = ${p.kind === 'orbit' ? '<i>M</i>/<i>L</i>² + ' : ''}3<i>Mu</i>², <i>u</i> = 1/<i>r</i>${p.kind === 'orbit' ? `, <i>r</i>₀ = ${fmtN(p.r0, 3)}<i>M</i>, <i>L</i> = ${fmtN(p.L, 3)}<i>M</i>` : `, <i>b</i> = ${fmtN(p.b, 3)}<i>M</i>`}`,
+  views: () => [['both', 'Orbit plane + curved space'], ['map', 'Orbit plane']],
+  layout: (p, v) => ({ panes: v === 'map' ? ['map'] : ['map', '3d'], cls: v === 'map' ? '' : 'c2', caps: { map: 'the orbital plane (x, y) in units of M', v3: 'space curved by the mass: Flamm’s paraboloid z = 2√(2M(r − 2M))' },
+    map: { labels: ['x / M', 'y / M'], dom: (pp, st) => (pp.kind === 'light' ? { x0: -24, x1: 24, y0: -16, y1: 16 } : { x0: -st.R, x1: st.R, y0: -st.R, y1: st.R }),
+      read: (st, pp, x, y) => { const r = Math.hypot(x, y); return r > 2 ? `r = ${fmtN(r, 4)} M, clock rate √(1 − 2M/r) = <b>${fmtN(Math.sqrt(1 - 2 / r), 4)}</b>` : 'inside the horizon'; },
+      draw(c, pl, st, pp, T) {
+        const d = pl.dom; pl.gridLines(c, pp.kind === 'light' ? 4 : niceTicks(0, st.R, 5)[1] || 5, T.rule, 1);
+        pl.circle(c, 0, 0, 3, rgba(C1, 0.9), 1.4, null, [5, 4]); pl.mtext(c, 0, 3, 'photon sphere 3M', C1, { dy: -9, align: 'center', size: 12 });
+        if (pp.kind === 'orbit') { pl.circle(c, 0, 0, 6, rgba(C2, 0.9), 1.2, null, [2, 4]); pl.mtext(c, 6 * Math.SQRT1_2, -6 * Math.SQRT1_2, 'ISCO 6M', C2, { dx: 6, dy: 6, size: 12 }); }
+        pl.circle(c, 0, 0, 2, T.ink, 1.4, isDark() ? '#000000' : '#111a14'); pl.mtext(c, 0, -2, 'horizon 2M', T.ink2, { dy: 14, align: 'center', size: 12 });
+        if (pp.kind === 'light') {
+          const toXY = (r) => r.pts; if (pp.fan) for (const ry of st.rays) { const q = toXY(ry).slice(0, st.k); pl.line(c, q, ry.fate === 'captured' ? rgba(C3, 0.5) : rgba(isDark() ? '#ffcd86' : '#c9a227', 0.7), 1.1); }
+          const q = st.main.pts.slice(0, st.k); pl.line(c, q, C0, 2.6); if (q.length) { const e = last(q); pl.dot(c, e[0], e[1], 5, C0, T.field, 1.4); }
+          pl.seg(c, d.x0, pp.b, -8, pp.b, rgba(C0, 0.5), 1, [3, 4]); pl.mtext(c, d.x0, pp.b, `b = ${fmtN(pp.b, 3)}`, C0, { dx: 6, dy: -9, size: 12 });
+          return;
+        }
+        const xy = (q) => [q[0] * Math.cos(q[1]), q[0] * Math.sin(q[1])], k = Math.min(st.k, st.gr.pts.length), gp = st.gr.pts.slice(0, k).map(xy);
+        if (pp.newt) { const ph = st.gr.pts[k - 1][1], nq = st.nw.pts.filter((q) => q[1] <= ph).map(xy); pl.line(c, nq, T.ink3, 1.3, [5, 4], 0.85); }
+        pl.line(c, gp, C0, 2.2); const e = last(gp); pl.dot(c, e[0], e[1], 5.5, C3, T.field, 1.4);
+        for (const ph of st.gr.peri) { if (ph > st.gr.pts[k - 1][1]) break; const i = Math.round(ph / 0.004); const q = st.gr.pts[Math.min(i, st.gr.pts.length - 1)]; const P = xy(q); pl.seg(c, 0, 0, P[0], P[1], rgba(C4, 0.6), 1, [2, 3]); pl.dot(c, P[0], P[1], 3.2, C4); }
+      } } }),
+  cam: () => ({ th: -1.1, ph: 0.62, r: 6.4, tz: -0.3 }),
+  d3(V, st, p, T) {
+    const R = p.kind === 'light' ? 24 : st.R, s = 2.3 / R, zf = (r) => (2 * Math.sqrt(2 * Math.max(0, r - 2)) - 2 * Math.sqrt(2 * (R - 2))) * s, P = (r, ph) => [r * Math.cos(ph) * s, r * Math.sin(ph) * s, zf(r)];
+    if (V.setKey('sz' + p.kind + R.toFixed(3) + isDark())) { const g = V.stat, rp = RAMPS[isDark() ? 'dark' : 'light'];
+      V.surface(g, (a, ph) => P(2 + (R - 2) * a * a, ph), { u: [0, 1], v: [0, TAU], nu: 60, nv: 96, colorFn: (a) => c3(rp(0.1 + 0.8 * a)), opacity: 0.75, wire: 16, wireV: 24, wireOpacity: 0.16 });
+      for (const [r, col] of [[2, 0x111a14], [3, 0xe0892b], [6, 0x3a9d5d]]) if (r < R && (r !== 6 || p.kind === 'orbit')) V.curve(g, range(121).map((i) => P(r, (i / 120) * TAU)), col, { r: r === 2 ? 0.02 : 0.008 });
+      V.label(g, 'horizon', P(2, -0.6), T.ink2, { ui: true, size: 0.65 }); }
+    V.clear(V.dyn); const g = V.dyn;
+    if (p.kind === 'light') { const q = st.main.pts.slice(0, st.k).filter((a) => Math.hypot(a[0], a[1]) < R).map((a) => { const r = Math.hypot(a[0], a[1]); return P(r, Math.atan2(a[1], a[0])); }); if (q.length > 1) V.curve(g, q.map((a) => [a[0], a[1], a[2] + 0.02]), 0x3d7dd8, { r: 0.016, seg: 1 }); return; }
+    const k = Math.min(st.k, st.gr.pts.length), q = st.gr.pts.slice(Math.max(0, k - 3000), k).filter((_, i) => i % 3 === 0).map(([r, ph]) => { const a = P(r, ph); return [a[0], a[1], a[2] + 0.02]; });
+    if (q.length > 1) V.curve(g, q, 0x3d7dd8, { r: 0.016, seg: 1 }); const e = st.gr.pts[k - 1], a = P(e[0], e[1]); V.ball(g, [a[0], a[1], a[2] + 0.03], 0.05, 0xd24a3c);
+  },
+  hud(st, p) {
+    if (p.kind === 'light') return `<span>deflection<b>${st.main.fate === 'captured' ? 'captured' : fmtN((st.main.defl * 180) / Math.PI, 4) + '°'}</b></span><span>weak field 4M/b<b>${fmtN((4 / p.b) * (180 / Math.PI), 4)}°</b></span>`;
+    const k = Math.min(st.k, st.gr.pts.length) - 1, r = st.gr.pts[k][0]; return `<span>r<b>${fmtN(r, 4)} M</b></span><span>static clock rate<b>${r > 2 ? fmtN(Math.sqrt(1 - 2 / r), 4) : '0'}</b></span>`;
+  },
+  legend: (st, p) => p.kind === 'light' ? '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>highlighted ray</span><span><i class="lg-sw" style="border-color:#c9a227"></i>escaping rays</span><span><i class="lg-sw" style="border-color:#d24a3c"></i>captured rays (b &lt; 3√3 M)</span><span><i class="lg-sw" style="border-style:dashed;border-color:#e0892b"></i>photon sphere r = 3M</span>' : '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>geodesic of the Schwarzschild metric</span><span><i class="lg-sw" style="border-style:dashed;border-color:var(--ink-3)"></i>Newtonian orbit, same r₀ and L</span><span><i class="lg-dot" style="background:#8b5fc7"></i>periapses: they advance</span><span><i class="lg-sw" style="border-style:dotted;border-color:#3a9d5d"></i>innermost stable circular orbit r = 6M</span>',
+  tiles(st, p) {
+    if (p.kind === 'light') { const m = st.main; return [{ l: 'Fate of the ray', v: m.fate === 'captured' ? '<span class="chip bad">captured</span>' : '<span class="chip ok">escapes</span>', s: `critical b = 3√3 M = ${fmtN(3 * Math.sqrt(3), 5)} M` }, { l: 'Deflection angle', v: m.fate === 'captured' ? '–' : fmtN((m.defl * 180) / Math.PI, 5) + '°', s: `weak-field 4M/b = ${fmtN((4 / p.b) * (180 / Math.PI), 5)}°` }, { l: 'Closest approach', v: fmtN(Math.min(...m.pts.map((a) => Math.hypot(a[0], a[1]))), 5) + ' M', s: 'the photon sphere is at 3M' }, { l: 'Sun (M = 1.48 km, b = R☉)', v: '1.75″', s: 'Eddington’s 1919 eclipse test' }]; }
+    const E2 = szVeff(p.r0, p.L), g = st.gr, per = g.peri.length > 1 ? (g.peri[1] - g.peri[0] - TAU) : NaN, pred = (6 * Math.PI) / (p.L * p.L);
+    return [{ l: 'Energy per unit mass E', v: fmtN(Math.sqrt(E2), 6), s: E2 < 1 ? 'E < 1: bound' : 'E ≥ 1: unbound' }, { l: 'Fate', v: g.fate === 'captured' ? '<span class="chip bad">falls in</span>' : g.fate === 'escapes' ? '<span class="chip warn">escapes</span>' : '<span class="chip ok">orbits</span>', s: p.L < 2 * Math.sqrt(3) ? 'L < 2√3 M: no stable orbits at all' : 'L ≥ 2√3 M' }, { l: 'Periapsis advance per orbit', v: Number.isFinite(per) ? fmtN((per * 180) / Math.PI, 5) + '°' : '–', s: `weak-field 6πM²/L² = ${fmtN((pred * 180) / Math.PI, 4)}°` }, { l: 'Mercury', v: '43″ / century', s: '0.1035″ per orbit, 415 orbits per century' }];
+  },
+  charts(st, p) {
+    if (p.kind === 'light') { const rs = range(200).map((i) => 2.05 + i * 0.12); return { c1: { title: 'Effective potential for light (1 − 2M/r)/r²: rays with 1/b² above the peak fall in', series: [{ name: 'V(r)', color: C0, data: rs.map((r) => [r, (1 - 2 / r) / (r * r)]) }, { name: '1/b² (your ray)', color: C3, dash: '4 4', data: [[2, 1 / (p.b * p.b)], [26, 1 / (p.b * p.b)]] }], xlab: 'r / M', ylab: 'V', y0: 0 }, c2: { title: 'Deflection angle versus impact parameter', series: [{ name: 'Schwarzschild (numerical)', color: C0, data: st.rays.filter((r) => r.fate === 'escapes').map((r) => [r.b, (r.defl * 180) / Math.PI]) }, { name: 'weak field 4M/b', color: T0().ink3, dash: '4 4', data: range(60).map((i) => { const b = 5.3 + i * 0.15; return [b, (4 / b) * (180 / Math.PI)]; }) }], xlab: 'b / M', ylab: 'degrees', y0: 0 } }; }
+    const rs = range(240).map((i) => 2.2 + ((st.R - 2.2) * i) / 239), E2 = szVeff(p.r0, p.L), k = Math.min(st.k, st.gr.pts.length);
+    return { c1: { title: 'Effective potential (1 − 2M/r)(1 + L²/r²): the orbit moves where E² lies above it', series: [{ name: 'V_eff(r)', color: C0, data: rs.map((r) => [r, szVeff(r, p.L)]) }, { name: 'Newtonian 1 − 2M/r + L²/r²', color: T0().ink3, dash: '4 4', data: rs.map((r) => [r, 1 - 2 / r + (p.L * p.L) / (r * r)]) }, { name: 'E² (your orbit)', color: C3, dash: '3 3', data: [[rs[0], E2], [last(rs), E2]] }], xlab: 'r / M', ylab: 'V', y0: Math.min(...rs.map((r) => szVeff(r, p.L))) - 0.02, y1: Math.max(E2, szVeff(Math.max(3, p.r0 * 0.3), p.L)) + 0.03 },
+      c2: { title: 'Radius along the orbit', series: [{ name: 'Schwarzschild r(φ)', color: C0, data: st.gr.pts.slice(0, k).filter((_, i) => i % 6 === 0).map(([r, ph]) => [(ph * 180) / Math.PI, r]) }].concat(p.newt ? [{ name: 'Newton r(φ)', color: T0().ink3, dash: '4 4', data: st.nw.pts.filter((q, i) => i % 6 === 0 && q[1] <= st.gr.pts[k - 1][1]).map(([r, ph]) => [(ph * 180) / Math.PI, r]) }] : []), xlab: 'φ (degrees)', ylab: 'r / M', y0: 0 } };
+  },
+  notes(st, p) {
+    if (p.kind === 'light') return `<p>Light obeys <i>u</i>″ + <i>u</i> = 3<i>Mu</i>²: the right side bends the straight line <i>u</i> = sin φ / <i>b</i>. Far from the hole the bending is 4<i>M</i>/<i>b</i>, twice the Newtonian value, which Eddington confirmed in 1919. Rays with <i>b</i> close to 3√3 <i>M</i> loop around the photon sphere several times before escaping: the source of the bright ring in the Event Horizon Telescope images.</p>`;
+    return `<p>The only difference from Newton is the term 3<i>Mu</i>² in the orbit equation. It is tiny at large <i>r</i>, but it makes the periapsis advance by about 6π<i>M</i>²/<i>L</i>² each orbit, and close in it removes the centrifugal barrier: below <i>r</i> = 6<i>M</i> no circular orbit is stable, and particles with too little angular momentum spiral into the horizon. ${st.gr.fate === 'captured' ? 'This one is captured.' : ''}</p>`;
+  },
+  theory(st, p) {
+    const f = (v) => fmtN(v, 6);
+    let r, norm4, Ec, Lc;
+    if (p.kind === 'orbit') { const k = Math.min(st.k, st.gr.pts.length) - 1; r = Math.max(2.0001, st.gr.pts[k][0]); const E2 = szVeff(p.r0, p.L), A = 1 - 2 / r, rdot2 = E2 - A * (1 + (p.L * p.L) / (r * r)); Ec = Math.sqrt(E2); Lc = p.L; const tdot = Ec / A, phdot = p.L / (r * r); norm4 = -A * tdot * tdot + rdot2 / A + r * r * phdot * phdot; }
+    else { const q = st.main.pts[Math.min(st.k, st.main.pts.length) - 1] || st.main.pts[0]; r = Math.max(2.0001, Math.hypot(q[0], q[1])); const A = 1 - 2 / r, E = 1, L = p.b, rdot2 = E * E - (A * L * L) / (r * r); norm4 = -A * (E / A) ** 2 + rdot2 / A + r * r * (L / (r * r)) ** 2; Ec = 1; Lc = L; }
+    const A = 1 - 2 / r, K = 48 / r ** 6;
+    return { def: 'A <b>Lorentzian manifold</b> is a manifold with a metric of signature (−, +, +, +). The <b>Schwarzschild spacetime</b> (1916) is the unique spherically symmetric solution of Einstein’s vacuum equations <i>R<sub>μν</sub></i> = 0. Free particles follow timelike geodesics (<i>g</i>(<i>ẋ</i>, <i>ẋ</i>) = −1) and light follows null geodesics (<i>g</i>(<i>ẋ</i>, <i>ẋ</i>) = 0). The time and rotation symmetries give two conserved quantities: energy <i>E</i> = (1 − 2<i>M</i>/<i>r</i>)<i>ṫ</i> and angular momentum <i>L</i> = <i>r</i>²φ̇.',
+      ax: [['Lorentzian signature at your r', 'g_tt < 0 < g_rr outside r = 2M', `r = ${f(r)}: g_tt = ${f(-A)}, g_rr = ${f(1 / A)}`, A > 0], [p.kind === 'orbit' ? 'Timelike normalisation' : 'Null condition', p.kind === 'orbit' ? 'g(ẋ, ẋ) = −1' : 'g(ẋ, ẋ) = 0', f(norm4), Math.abs(norm4 - (p.kind === 'orbit' ? -1 : 0)) < 1e-6], ['Conserved quantities', 'E = (1 − 2M/r) ṫ, L = r² φ̇', `E = ${f(Ec)}, L = ${f(Lc)}`, true], ['The horizon is not a singularity', 'Kretschmann R_abcd R^abcd = 48M²/r⁶', `at your r: ${fmtH(K, 4)}; at r = 2M: ${fmtN(48 / 64, 4)}`, true]],
+      axTitle: 'The metric and the geodesic at the current point',
+      der: [{ h: 'The orbit equation', li: ['Write the normalisation −(1 − 2M/r)ṫ² + ṙ²/(1 − 2M/r) + r²φ̇² = −κ with κ = 1 (matter) or 0 (light).', 'Substitute ṫ = E/(1 − 2M/r) and φ̇ = L/r²: ṙ² = E² − (1 − 2M/r)(κ + L²/r²). The right side defines the effective potential.', 'With u = 1/r and ṙ = −L du/dφ, differentiate once in φ: u″ + u = κM/L² + 3Mu².', 'Newton gives u″ + u = M/L²: ellipses. The extra 3Mu² is the general-relativistic correction.'] },
+        { h: p.kind === 'orbit' ? 'Precession of the periapsis' : 'Bending of light', li: p.kind === 'orbit' ? ['For a near-circular orbit write u = u₀ + δ. Linearising gives δ″ + (1 − 6Mu₀)δ = 0, so δ oscillates with frequency √(1 − 6Mu₀) < 1.', 'One radial period takes 2π/√(1 − 6Mu₀) ≈ 2π(1 + 3Mu₀) in φ, so the periapsis advances by about 6πMu₀ ≈ 6πM²/L² per orbit.', `Your orbit: prediction ${fmtN((6 * Math.PI * 180) / (Math.PI * p.L * p.L), 4)}°, measured ${st.gr.peri.length > 1 ? fmtN(((st.gr.peri[1] - st.gr.peri[0] - TAU) * 180) / Math.PI, 4) + '°' : '– (needs two periapses)'}.`, 'The approximation is good when L ≫ M; close to the black hole the real advance is larger, up to whirls of several turns.'] : ['Without mass, u = sin φ / b is a straight line. Put u = sin φ / b + Mu₁ and keep first order in M.', 'u₁″ + u₁ = 3 sin²φ / b² has the solution u₁ = (1 + cos²φ)/b².', 'Setting u = 0 gives the asymptotes: φ ≈ −2M/b at one end and φ ≈ π + 2M/b at the other, so each end tilts by 2M/b.', `Total deflection 4M/b: for b = ${fmtN(p.b, 3)}M that is ${fmtN((4 / p.b) * (180 / Math.PI), 4)}°; the numerical integration gives ${st.main.fate === 'captured' ? 'capture' : fmtN((st.main.defl * 180) / Math.PI, 4) + '°'}.`, 'For the Sun, M = 1.48 km and b = 696 000 km give 8.5 × 10⁻⁶ rad = 1.75″.'] },
+        { h: 'Special radii', li: ['Horizon r = 2M: g_tt changes sign, and inside every future-directed path moves to smaller r.', 'Photon sphere r = 3M: the maximum of (1 − 2M/r)/r², where light can circle (unstably). Critical impact parameter 3√3 M.', 'ISCO r = 6M: the innermost stable circular orbit, where the maximum and minimum of V_eff merge (L = 2√3 M). Accretion disks end here.', 'For the Sun 2M = 2.95 km; for the Milky Way’s central black hole (4 million suns) 2M ≈ 12 million km.'] }],
+      ex: [['Schwarzschild (static), Kerr (rotating) and Reissner–Nordström (charged) black holes', 'Friedmann–Lemaître–Robertson–Walker spacetimes (cosmology)', 'Gravitational-wave spacetimes', 'Minkowski spacetime: M = 0 (previous space in this family)'], ['A Riemannian manifold: no light cones', 'Newtonian gravity: space is flat and time is absolute', 'Flamm’s paraboloid itself: it pictures only the spatial geometry at one instant, not the spacetime']] };
   },
 });
 
@@ -4966,6 +5783,34 @@ addCases(
 );
 
 
+addCases(
+  { id: 'ph-circle', sid: 'homology', p: { cloud: 'circle', N: 24, noise: 0.1, eps: 0 }, play: true, speed: 40, xp: true, title: 'Finding the hole in a noisy circle', note: 'As ε grows the points join into one component and a loop appears around the hole. It survives until ε is large enough for triangles to fill it: one long orange bar. All the other bars are short, which means they are noise.' },
+  { id: 'ph-two', sid: 'homology', p: { cloud: 'two', N: 34, noise: 0.06, eps: 0.6 }, title: 'Two holes, two long bars', note: 'Two circles give two long loop bars. The smaller circle’s hole fills in first, so its bar ends earlier.' },
+  { id: 'ph-noise', sid: 'homology', p: { cloud: 'random', N: 30, noise: 0, eps: 0.8 }, title: 'Random points: only short bars', note: 'Uniform random points have no real hole, so every loop bar is short and stays near the diagonal of the persistence diagram.' },
+  { id: 'ph-cech', sid: 'homology', p: { cloud: 'circle', N: 18, noise: 0.05, cx: 'cech', eps: 1.2 }, title: 'Čech complex: the nerve of the balls', note: 'A triangle appears only when the three balls share a point, so the complex has exactly the holes of the shaded union of balls (nerve theorem). Compare with the Rips complex, which fills triangles earlier.' },
+  { id: 'sob-sqrt', sid: 'sobolev', p: { mode: 'fn', fn: 'sqrt', p: 1 }, play: true, speed: 45, xp: true, title: '√x is in W¹·ᵖ only for p < 2', note: 'Play sweeps p from 1 to 8. ∫|u′|ᵖ = ∫(1/(2√x))ᵖ is finite only while p < 2, so the curve stops at p = 2: √x is not in H¹ even though it is continuous.' },
+  { id: 'sob-step', sid: 'sobolev', p: { mode: 'fn', fn: 'step', p: 2 }, title: 'A jump is not allowed', note: 'The step has derivative 0 everywhere except at ½, yet it is not in any Sobolev space: integration by parts produces a Dirac delta, so the weak-derivative check in Fig. 3 fails.' },
+  { id: 'sob-moll', sid: 'sobolev', p: { mode: 'seq', seq: 'moll' }, play: true, speed: 45, xp: true, title: 'Close in L², far apart in H¹', note: 'Smoothed steps converge to a step in L², but their slopes grow without bound: ‖uₙ′‖² ≈ 4n/3. The H¹ norm detects the jump that L² does not see.' },
+  { id: 'sob-four', sid: 'sobolev', p: { mode: 'seq', seq: 'sq' }, play: true, speed: 45, title: 'Fourier series and H¹', note: 'Partial sums of a square wave converge in L², with the Gibbs overshoot, but ‖uₙ′‖ grows. Switch to the tent: its coefficients decay like 1/k², and the sums converge in H¹.' },
+  { id: 'sob-fem', sid: 'sobolev', p: { mode: 'fem', load: 'peak' }, play: true, speed: 30, xp: true, title: 'Finite elements: orders h and h²', note: 'Each doubling of the mesh halves the H¹ error and quarters the L² error. In one dimension the finite element solution is even exact at the nodes.' },
+  { id: 'tp-ising', sid: 'tensor', p: { init: 'prod', tA: 90, pA: 0, tB: 90, pB: 0, ham: 'zz', J: 1, hz: 0 }, play: true, speed: 45, xp: true, title: 'Entangling two qubits', note: 'Both qubits start in |+⟩. The Ising coupling makes the concurrence |sin 2Jt|: the reduced Bloch arrows shrink to the centre at t = π/4 (maximal entanglement, Bell violation 2√2) and grow back at t = π/2.' },
+  { id: 'tp-swap', sid: 'tensor', p: { init: 'prod', tA: 0, pA: 0, tB: 180, pB: 0, ham: 'xy', J: 1, hz: 0 }, play: true, speed: 45, title: 'A swap passes through entanglement', note: 'Start with |0⟩|1⟩. The exchange interaction turns it into |1⟩|0⟩, and halfway through the qubits are maximally entangled: the √iSWAP gate of superconducting quantum processors.' },
+  { id: 'tp-sing', sid: 'tensor', p: { init: 'sing', ham: 'heis', J: 1, hz: 0.5 }, play: true, speed: 45, title: 'The singlet: perfectly anticorrelated', note: 'The singlet has total spin 0 and never changes under the Heisenberg interaction or a uniform field. Each qubit alone is completely random (arrows of length 0), yet the CHSH value is 2√2.' },
+  { id: 'fb-mob', sid: 'bundle', p: { base: 'mob' }, play: true, speed: 45, xp: true, title: 'Every section of the Möbius band vanishes', note: 'Drag the handles however you like: the section has an odd number of zeros, because the band is glued upside down. Play carries a fibre direction once around and it comes back reversed.' },
+  { id: 'fb-cyl', sid: 'bundle', p: { base: 'cyl' }, keep: { v: [0.6, 0.7, 0.5, 0.65, 0.55, 0.6] }, title: 'The cylinder is a product', note: 'On the cylinder a section can stay positive all the way around: S¹ × ℝ is a trivial bundle.' },
+  { id: 'fb-hairy', sid: 'bundle', p: { base: 'sph', fld: 'mix', al: 40 }, play: true, speed: 45, xp: true, title: 'You cannot comb a hairy ball', note: 'Any vector field on the sphere has zeros, and their indices add up to χ(S²) = 2. Change the field: the zeros move or merge, but the sum stays 2.' },
+  { id: 'fb-dip', sid: 'bundle', p: { base: 'sph', fld: 'dip' }, play: true, speed: 45, title: 'One zero of index 2', note: 'The dipole field (a constant flow carried onto the sphere by stereographic projection) has a single zero, and its index is 2: the field turns twice around it.' },
+  { id: 'fb-torus', sid: 'bundle', p: { base: 'tor', tf: 'height' }, play: true, speed: 45, title: 'Morse theory on a torus', note: 'The gradient of height on an upright torus has a maximum, a minimum and two saddles: +1 + 1 − 1 − 1 = 0 = χ(T²). Switch to the constant flow: no zeros at all.' },
+  { id: 'sz-prec', sid: 'schwarz', p: { kind: 'orbit', r0: 20, L: 4.3 }, play: true, speed: 55, xp: true, title: 'Orbits around a black hole precess', note: 'The orbit does not close: each periapsis (purple) comes later than the last. The Newtonian ellipse with the same start (dashed) closes exactly. For Mercury the same effect is 43″ per century.' },
+  { id: 'sz-whirl', sid: 'schwarz', p: { kind: 'orbit', r0: 20, L: 3.72 }, play: true, speed: 55, title: 'Zoom and whirl', note: 'With E² just below the peak of the effective potential, the particle dives in, whirls several times around the black hole near the unstable circular orbit and zooms back out.' },
+  { id: 'sz-fall', sid: 'schwarz', p: { kind: 'orbit', r0: 20, L: 3.6 }, play: true, speed: 55, title: 'Falling in', note: 'With too little angular momentum there is no barrier left in the effective potential, and the particle spirals through the horizon. In Newtonian gravity it would keep orbiting.' },
+  { id: 'sz-light', sid: 'schwarz', p: { kind: 'light', b: 5.2, fan: true }, play: true, speed: 55, xp: true, title: 'Light circling the photon sphere', note: 'A ray with b just above 3√3 M ≈ 5.196 M loops around the black hole near r = 3M before escaping; rays with smaller b are captured. This is the bright ring of black-hole images.' },
+  { id: 'ws-morph', sid: 'wasser', p: { src: 'two', tgt: 'smile', N: 60, cost: 'w2' }, play: true, speed: 45, xp: true, title: 'Morphing by moving mass', note: 'The Wasserstein geodesic slides every point along a straight line of the optimal plan, so the two clusters reshape into a smile. The lower panel compares it with the mixture, which simply fades.' },
+  { id: 'ws-shift', sid: 'wasser', p: { src: 'ring', tgt: 'ring', N: 40, cost: 'w2' }, keep: { cs: [-1.4, -0.5], ct: [1.4, 0.6] }, title: 'Shifting a distribution', note: 'For the cost d², W₂² splits into the squared distance between the means plus W₂² between the centred shapes. So dragging a cross changes the distance but never the optimal plan. The greedy plan is still far from optimal.' },
+  { id: 'ws-w1', sid: 'wasser', p: { src: 'blob', tgt: 'line', N: 50, cost: 'w1' }, title: 'The earth mover’s distance', note: 'With the cost d (W₁) long moves are relatively cheaper than with d², and the optimal plan changes. W₁ is the distance used in Wasserstein GANs and in image retrieval.' },
+);
+
+
 /* =====================================================================
    Fig. 5: history, motivation, problems and applications of each space
    ===================================================================== */
@@ -5163,6 +6008,35 @@ function updStory() {
 }
 
 
+/* history and applications of the spaces added later */
+Object.assign(STORY, {
+  homology: { tl: [['1752', 'Euler’s formula V − E + F = 2 for polyhedra.'], ['1857–1871', 'Riemann’s connectivity of surfaces; Enrico Betti counts independent cycles (Betti numbers).'], ['1895–1904', 'Poincaré’s <i>Analysis Situs</i> and its complements: simplicial complexes, boundaries, homology.'], ['1925–1927', 'Emmy Noether recasts Betti numbers as ranks of homology groups.'], ['1927–1948', 'Vietoris’s complex of a metric space (1927); Alexandrov’s nerve (1928); Čech homology (1932); Borsuk’s nerve theorem (1948).'], ['2000–2005', 'Edelsbrunner, Letscher and Zomorodian define persistent homology and its algorithm; Zomorodian and Carlsson compute it in general.'], ['2007–2009', 'Stability theorem (Cohen-Steiner, Edelsbrunner, Harer); Carlsson’s “Topology and data” launches topological data analysis.']],
+    why: 'Homology was invented to tell spaces apart by counting their holes, using linear algebra instead of pictures: boundaries of triangles are sums of edges, and a cycle that is not a boundary encloses a hole. Applied to data, the difficulty is that a finite set of points has no holes at all until you decide which points are “close”, and every choice of scale gives a different answer. Persistent homology answers the question at all scales at once and keeps the features that persist.',
+    solves: ['Detecting loops, voids and clusters in high-dimensional data without choosing a single scale', 'Summarising the shape of data in a way that is provably stable under noise', 'Classifying spaces up to deformation (algebraic topology)', 'Checking coverage of sensor networks without knowing positions (de Silva and Ghrist, 2007)'],
+    apps: ['Neuroscience: the circular and toroidal structure of head-direction and grid-cell activity', 'Materials science: pores, rings and voids in glasses, foams and granular media', 'Biology: protein structure, viral evolution and recombination, cell-shape analysis', 'Time series: detecting periodicity through loops in delay embeddings', 'Machine learning: persistence images and topological loss functions'] },
+  sobolev: { tl: [['1850s', 'Riemann builds complex analysis on the Dirichlet principle: harmonic functions minimise the energy ∫|∇u|².'], ['1870', 'Weierstrass shows the minimum need not be attained: the principle has a gap.'], ['1900–1906', 'Hilbert rescues the Dirichlet principle; Beppo Levi studies functions with integrable derivatives.'], ['1934', 'Leray constructs weak solutions of the Navier–Stokes equations.'], ['1935–1938', 'Sergei Sobolev introduces generalised derivatives, the spaces Wᵏ·ᵖ and his embedding theorems.'], ['1943–1960', 'Courant’s piecewise-linear approximations (1943); engineers develop finite elements, named by Clough (1960).'], ['1945–1954', 'Schwartz’s distributions; the Lax–Milgram lemma (1954).'], ['1972–1978', 'Babuška, Aziz, Strang, Fix and Ciarlet put finite elements on a rigorous Sobolev-space footing.']],
+    why: 'Physical equations are often solved by minimising an energy such as ∫|∇u|², but the minimiser may have corners, cracks or other non-smooth features, and the classical spaces of differentiable functions are not complete: minimising sequences can fail to converge inside them. Sobolev spaces keep exactly the functions with finite energy, using weak derivatives defined by integration by parts. They are complete, so minimisers exist, and the differential equation holds in a weak sense.',
+    solves: ['Existence and uniqueness of weak solutions of elliptic, parabolic and fluid equations (Riesz, Lax–Milgram)', 'Error estimates for finite element and spectral methods', 'Regularity: how smooth a solution is, given the data', 'Calculus of variations: existence of minimisers of energies'],
+    apps: ['Structural and crash simulation in aerospace, automotive and civil engineering (finite elements)', 'Computational fluid dynamics and weather prediction', 'Electromagnetics and antenna design', 'Image processing: H¹ smoothing and total-variation denoising', 'Quantum mechanics: the domain of the Hamiltonian is a Sobolev space', 'Physics-informed neural networks and Sobolev training'] },
+  tensor: { tl: [['1844', 'Grassmann’s <i>Ausdehnungslehre</i>: products of vectors in an algebra of extension.'], ['1900', 'Ricci and Levi-Civita’s absolute differential calculus: tensors in geometry, later used by Einstein.'], ['1932', 'Von Neumann’s <i>Mathematical Foundations of Quantum Mechanics</i>: composite systems as tensor products of Hilbert spaces.'], ['1935', 'Einstein, Podolsky and Rosen question completeness; Schrödinger names entanglement (<i>Verschränkung</i>).'], ['1964–1969', 'Bell’s inequality; Clauser, Horne, Shimony and Holt’s testable form (CHSH).'], ['1982', 'Aspect’s experiments with time-varying analysers.'], ['1993–1994', 'Quantum teleportation (Bennett et al.); Shor’s factoring algorithm.'], ['2015–2022', 'Loophole-free Bell tests; Nobel Prize to Aspect, Clauser and Zeilinger.']],
+    why: 'To describe two systems together you need every combination of their states, and every superposition of those combinations. The tensor product is the space that does this: it is the universal way to turn bilinear expressions into linear ones. In quantum mechanics it produces states that cannot be split into a state of each part. Einstein found this “spooky”; Bell showed it is experimentally testable and different from any classical explanation.',
+    solves: ['Describing composite and many-particle quantum systems', 'Quantifying correlations: entanglement entropy, concurrence, Bell violations', 'Multilinear algebra: stress, strain and elasticity tensors', 'Representing high-dimensional data and functions in low-rank form'],
+    apps: ['Quantum computing: entangling gates on qubits (CNOT, controlled phase, iSWAP)', 'Quantum key distribution, including device-independent schemes based on Bell tests', 'Quantum teleportation and quantum networks', 'Tensor networks (DMRG, matrix product states) in physics and chemistry', 'Tensor decompositions in machine learning and signal processing'] },
+  bundle: { tl: [['1858', 'Möbius and Listing independently describe the one-sided band.'], ['1885', 'Poincaré’s index theorem for vector fields on surfaces.'], ['1912', 'Brouwer proves the hairy ball theorem.'], ['1926', 'Hopf extends the index theorem to all dimensions (Poincaré–Hopf).'], ['1931', 'Hopf fibration S³ → S²; Dirac’s magnetic monopole, later seen as a twisted circle bundle.'], ['1933–1940', 'Seifert’s fibred spaces; Whitney’s sphere bundles; Stiefel–Whitney and Chern characteristic classes.'], ['1951', 'Steenrod’s <i>The Topology of Fibre Bundles</i>.'], ['1954–1975', 'Yang–Mills theory (1954); Wu and Yang identify gauge fields with connections on bundles (1975).']],
+    why: 'On a curved space there is no global way to compare tangent vectors, phases or frames at different points: each point has its own copy of the possibilities. Fibre bundles organise these copies so that locally they look like a product, while keeping track of how they twist globally. The twisting is measured by characteristic classes, which decide whether global choices such as a nowhere-zero vector field can exist.',
+    solves: ['Deciding when a nowhere-zero vector field or a global frame exists (obstruction theory)', 'Classifying twisted structures with characteristic classes', 'Describing fields whose phase or orientation has no global reference: gauge fields, Berry phases', 'Defining tangent spaces, connections and curvature coherently on manifolds'],
+    apps: ['Gauge theories of particle physics: electromagnetism and the Standard Model', 'Topological insulators and the quantum Hall effect (Chern numbers)', 'Computer graphics: direction and cross fields for meshing and fur, hair and texture synthesis', 'Robotics and control: configuration spaces and frame bundles', 'Meteorology and liquid crystals: forced zeros and defects of direction fields'] },
+  schwarz: { tl: [['1783–1796', 'Michell and Laplace imagine “dark stars” whose escape speed exceeds the speed of light.'], ['1859', 'Le Verrier finds Mercury’s perihelion advancing faster than Newton allows.'], ['Nov 1915', 'Einstein’s field equations; the theory accounts for Mercury’s missing 43″ per century.'], ['1916', 'Karl Schwarzschild finds the exact solution outside a spherical mass, while serving at the Russian front.'], ['1919', 'Eddington and Dyson measure light bending during a solar eclipse.'], ['1939', 'Oppenheimer and Snyder describe gravitational collapse.'], ['1958–1960', 'Finkelstein, Kruskal and Szekeres show the horizon is not a true singularity.'], ['2015–2022', 'LIGO detects merging black holes (2015); the Event Horizon Telescope images M87* (2019) and Sagittarius A* (2022).']],
+    why: 'Newtonian gravity acts instantly at a distance, which conflicts with special relativity, and it could not explain Mercury’s orbit. Einstein made gravity a property of spacetime itself: mass curves spacetime, and free bodies follow its geodesics. Schwarzschild’s solution is the first exact answer, the field of a single spherical mass. It predicted the perihelion shift, light bending and gravitational time dilation, and contained a horizon whose meaning took forty years to understand.',
+    solves: ['Precise orbits near massive bodies (Mercury, binary pulsars, stars near Sagittarius A*)', 'Light bending and gravitational lensing', 'Gravitational redshift and clock rates in a gravitational field', 'The structure of black holes: horizons, photon spheres, innermost stable orbits'],
+    apps: ['GPS: satellite clocks run about 38 microseconds per day fast and must be corrected', 'Gravitational lensing to map dark matter and find exoplanets', 'Event Horizon Telescope black-hole images', 'Gravitational-wave astronomy (waveform models)', 'Spacecraft navigation and planetary ephemerides'] },
+  wasser: { tl: [['1781', 'Monge’s memoir on cuts and fills: how to move earth at least cost.'], ['1942', 'Kantorovich relaxes the problem to a linear program over transport plans (Nobel Prize in economics, 1975).'], ['1955', 'Kuhn’s Hungarian algorithm for the assignment problem.'], ['1969–1970', 'Vaserstein uses the distance for Markov fields; Dobrushin names it after him.'], ['1991', 'Brenier: the optimal map for squared distance is the gradient of a convex function.'], ['1997–2001', 'McCann’s displacement interpolation; Jordan–Kinderlehrer–Otto gradient flows; Otto’s Riemannian calculus.'], ['1998–2000', 'The earth mover’s distance in image retrieval (Rubner, Tomasi, Guibas); Benamou–Brenier fluid formulation.'], ['2010–2018', 'Fields Medals to Villani (2010) and Figalli (2018); Sinkhorn transport (Cuturi, 2013); Wasserstein GANs (2017).']],
+    why: 'Many problems compare two distributions of something: mass, goods, pixels, cells, probability. Pointwise differences between densities ignore how far things are apart: two narrow bumps that do not overlap are equally far whether they are close or distant. The transport distance measures the cost of actually moving one distribution onto the other, so it respects the geometry of the underlying space and gives meaningful interpolations.',
+    solves: ['Optimal assignment and allocation of resources', 'Comparing histograms, images, shapes and point clouds by geometry', 'Interpolating and averaging distributions (barycentres)', 'Writing diffusion and other evolution equations as gradient flows'],
+    apps: ['Logistics and economics: matching supply to demand, labour and housing markets', 'Computer vision: image retrieval, colour transfer, shape matching', 'Machine learning: Wasserstein GANs, domain adaptation, generative flows', 'Single-cell biology: reconstructing developmental trajectories (Waddington-OT)', 'Weather and climate: comparing forecast fields and data assimilation'] },
+});
+
+
 /* =====================================================================
    Fig. 4: the family tree of spaces and the property matrix
    ===================================================================== */
@@ -5186,16 +6060,22 @@ const TNODES = [
   { id: 'ips', n: 'Inner-product space', s: 'angles ⟨x, y⟩', x: 1030, y: 360, sc: 'ip2', add: 'An inner product gives angles and orthogonality; its norm satisfies the parallelogram law.', not: 'ℓ¹ and ℓ^∞ are normed but their norms violate the parallelogram law, so no inner product produces them.' },
   { id: 'stat', n: 'Statistical manifold', s: 'Fisher information metric', x: 1260, y: 360, sc: 'gauss', add: 'A family of probability distributions as a Riemannian manifold, with the Fisher information as the metric.', not: 'KL divergence measures dissimilarity of distributions but is not a metric (not symmetric).' },
   { id: 'forms', n: 'Space forms', s: 'constant curvature K', x: 90, y: 440, sc: 'hyper', add: 'Riemannian manifolds of constant curvature: the sphere (K > 0), Euclidean space (K = 0) and the hyperbolic plane (K < 0).', not: 'A torus in ℝ³ has positive curvature outside and negative inside.' },
+  { id: 'simp', n: 'Simplicial complex', s: 'vertices, edges, triangles', x: 400, y: 200, sc: 'homology', add: 'A space glued from points, edges and filled triangles along shared faces. Boundary matrices turn its shape into linear algebra: the Betti numbers count components and holes, and persistent homology tracks them across scales in data.', not: 'A family of sets that contains a triangle but not one of its edges is not a simplicial complex: faces of simplices must be included.' },
+  { id: 'bundle', n: 'Fibre bundle', s: 'locally B × F', x: 240, y: 280, sc: 'bundle', add: 'A space that looks like a product U × F over small pieces U of a base, glued with transition functions that may twist: the Möbius band, tangent bundles, the phase space T*Q, the gauge fields of physics.', not: 'The Möbius band is locally a strip but not globally a product: every section has a zero, and its boundary is one circle instead of two.' },
+  { id: 'curv', n: 'Curved spacetime', s: 'Einstein: R_μν = 0', x: 240, y: 440, sc: 'schwarz', add: 'A Lorentzian manifold with curvature, solving Einstein’s equations. Around a mass (Schwarzschild) orbits precess, light bends and a horizon hides the interior of a black hole.', not: 'Minkowski spacetime is flat: free particles move on straight lines and light never bends.' },
+  { id: 'wass', n: 'Wasserstein space', s: 'transport distance W_p', x: 1110, y: 440, sc: 'wasser', add: 'Probability distributions with the cost of optimally moving one onto the other: a complete geodesic metric space in which the shortest path slides mass instead of fading it.', not: 'The set of distributions is convex but not a vector space (a difference of two distributions is not one), so there is no norm, only a metric.' },
+  { id: 'tens', n: 'Tensor product', s: 'H₁ ⊗ H₂', x: 790, y: 520, sc: 'tensor', add: 'The space of a composite system: dimensions multiply, products u ⊗ v span it, and most vectors are entangled sums of products.', not: 'The Cartesian product H₁ × H₂ (the direct sum) adds dimensions and contains no entangled states.' },
+  { id: 'sob', n: 'Sobolev space', s: 'weak derivatives in L²', x: 950, y: 520, sc: 'sobolev', add: 'Functions whose weak derivatives are integrable: H¹ = W¹·² is a Hilbert space with ∫uv + u′v′. Weak solutions of PDEs and finite element approximations live here.', not: 'A function with a jump is in L² but not in H¹: its weak derivative is a Dirac delta, not a function.' },
   { id: 'hil', n: 'Hilbert space', s: 'complete inner product', x: 950, y: 440, sc: 'onb', add: 'Complete and with an inner product: projections onto closed subspaces exist, orthonormal bases expand every vector, and the dual space is the space itself (Riesz).', not: 'L¹ is a Banach space but not a Hilbert space; the polynomials with the L² inner product are an inner-product space that is not complete.' },
 ];
 const TEDGES = [['set', 'top', '+ open sets'], ['set', 'vec', '+ linear structure'], ['set', 'mea', '+ σ-algebra, μ'], ['top', 'man', '+ local charts'], ['top', 'met', '+ distance'], ['man', 'smooth', '+ smooth atlas'], ['met', 'cmet', '+ completeness'], ['vec', 'nrm', '+ norm'], ['met', 'nrm', '', 1], ['mea', 'prob', 'μ(Ω) = 1'],
-  ['smooth', 'riem', '+ metric'], ['smooth', 'lor', '+ signature'], ['smooth', 'sympl', '+ ω'], ['smooth', 'lie', '+ group'], ['smooth', 'cpxp', '+ ℂ-charts'], ['nrm', 'ban', '+ complete'], ['cmet', 'ban', '', 1], ['nrm', 'ips', '+ ⟨·,·⟩'], ['ban', 'hil', '+ ⟨·,·⟩'], ['ips', 'hil', '+ complete'], ['riem', 'forms', '+ constant K'], ['prob', 'stat', '+ Fisher'], ['riem', 'stat', '', 1]];
-const SC_NODE = { fintop: 'top', interior: 'top', glue: 'man', pmetric: 'met', hamming: 'met', edit: 'met', cauchy: 'cmet', padic: 'cmet', ifs: 'cmet', basis: 'vec', linmap: 'vec', dual: 'vec', poly: 'vec', finite: 'vec', pball: 'nrm', minkowski: 'nrm', funcs: 'ban', opnorm: 'nrm', ip2: 'ips', gs3: 'ips', proj: 'ips', onb: 'hil', qubit: 'hil', wave: 'hil', rkhs: 'hil', lebesgue: 'mea', cantor: 'mea', montecarlo: 'prob', brownian: 'prob', surface: 'riem', geodesic: 'riem', transport: 'forms', hyper: 'forms', spacetime: 'lor', domain: 'cpxp', conformal: 'cpxp', riemann: 'cpxp', projective: 'cpxp', phase: 'sympl', hamilton: 'sympl', lorenz: 'sympl', dpend: 'sympl', julia: 'cpxp', so3: 'lie', simplex: 'stat', gauss: 'stat' };
+  ['smooth', 'riem', '+ metric'], ['smooth', 'lor', '+ signature'], ['smooth', 'sympl', '+ ω'], ['smooth', 'lie', '+ group'], ['smooth', 'cpxp', '+ ℂ-charts'], ['nrm', 'ban', '+ complete'], ['cmet', 'ban', '', 1], ['nrm', 'ips', '+ ⟨·,·⟩'], ['ban', 'hil', '+ ⟨·,·⟩'], ['ips', 'hil', '+ complete'], ['riem', 'forms', '+ constant K'], ['prob', 'stat', '+ Fisher'], ['riem', 'stat', '', 1], ['top', 'simp', '+ simplices'], ['man', 'bundle', '+ fibre F'], ['lor', 'curv', '+ curvature'], ['prob', 'wass', '+ transport cost'], ['met', 'wass', '', 1], ['hil', 'tens', '⊗'], ['hil', 'sob', '+ weak derivative']];
+const SC_NODE = { fintop: 'top', interior: 'top', glue: 'man', pmetric: 'met', hamming: 'met', edit: 'met', cauchy: 'cmet', padic: 'cmet', ifs: 'cmet', basis: 'vec', linmap: 'vec', dual: 'vec', poly: 'vec', finite: 'vec', pball: 'nrm', minkowski: 'nrm', funcs: 'ban', opnorm: 'nrm', ip2: 'ips', gs3: 'ips', proj: 'ips', onb: 'hil', qubit: 'hil', wave: 'hil', rkhs: 'hil', lebesgue: 'mea', cantor: 'mea', montecarlo: 'prob', brownian: 'prob', surface: 'riem', geodesic: 'riem', transport: 'forms', hyper: 'forms', spacetime: 'lor', domain: 'cpxp', conformal: 'cpxp', riemann: 'cpxp', projective: 'cpxp', phase: 'sympl', hamilton: 'sympl', lorenz: 'sympl', dpend: 'sympl', julia: 'cpxp', so3: 'lie', simplex: 'stat', gauss: 'stat', homology: 'simp', sobolev: 'sob', tensor: 'tens', bundle: 'bundle', schwarz: 'curv', wasser: 'wass' };
 const TN = Object.fromEntries(TNODES.map((n) => [n.id, n]));
 function ancestors(id) { const out = new Set([id]); let grow = true; while (grow) { grow = false; for (const [a, b] of TEDGES) if (out.has(b) && !out.has(a)) { out.add(a); grow = true; } } return out; }
 function buildTree() {
   const W = 142, H = 42;
-  let s = `<svg viewBox="0 0 1350 470" role="img" aria-label="Family tree of mathematical spaces"><defs><marker id="tah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="tah"/></marker><marker id="taha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="tah anc"/></marker></defs>`;
+  let s = `<svg viewBox="0 0 1350 550" role="img" aria-label="Family tree of mathematical spaces"><defs><marker id="tah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="tah"/></marker><marker id="taha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="tah anc"/></marker></defs>`;
   TEDGES.forEach(([a, b, lab, d], i) => {
     const A = TN[a], B = TN[b], y0 = A.y + H / 2, y1 = B.y - H / 2 - 2, my = y0 + Math.min(22, (y1 - y0) / 2);
     const path = Math.abs(A.x - B.x) < 2 ? `M${A.x} ${y0}V${y1}` : `M${A.x} ${y0}V${my}H${B.x}V${y1}`;
@@ -5207,7 +6087,7 @@ function buildTree() {
   $('treeBox').innerHTML = s;
   $('treeBox').onclick = (e) => { const g = e.target.closest('.tn'); if (!g) return; const n = TN[g.dataset.n]; if (n && SCN[n.sc]) { CUR.note = null; $('caseSel').value = ''; loadScene(n.sc); $('fig1').scrollIntoView({ behavior: 'smooth' }); } };
   $('treeBox').onkeydown = (e) => { if (e.key === 'Enter') { const g = e.target.closest('.tn'); if (g) g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } };
-  const PM = [['ℝⁿ with the dot product', 'ip2', 'y', 'y', 'y', 'y', 'y', 'n', 'n', 'the model every other row is compared with'], ['ℚ (rationals)', 'cauchy', '–', 'y', 'n', '–', '–', '1', 'n', 'has holes: √2 ∉ ℚ'], ['ℚₚ (p-adic numbers)', 'padic', '–', 'y', 'y', '–', '–', '1', 'n', 'ultrametric; ℤₚ is compact'], ['{0, 1}ⁿ with Hamming distance', 'hamming', 'y', 'y', 'y', '–', '–', 'n', 'y', 'a vector space over the field 𝔽₂'], ['ℓᵖ, 1 ≤ p < ∞, p ≠ 2', 'pball', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'parallelogram law fails'], ['ℓ^∞ (bounded sequences)', 'pball', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'not separable'], ['C[0, 1] with the sup norm', 'funcs', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'Banach; uniform convergence'], ['C[0, 1] with the L¹ norm', 'funcs', 'y', 'y', 'n', 'y', 'n', '∞', 'n', 'its completion is L¹'], ['L²[a, b]', 'onb', 'y', 'y', 'y', 'y', 'y', '∞', 'n', 'Hilbert; ≅ ℓ² via Fourier coefficients'], ['ℂ² (a qubit)', 'qubit', 'y', 'y', 'y', 'y', 'y', '2 (complex)', 'n', 'states form the Bloch sphere'], ['RKHS of a Gaussian kernel', 'rkhs', 'y', 'y', 'y', 'y', 'y', '∞', 'n', 'evaluation is an inner product'], ['Cantor set', 'cantor', '–', 'y', 'y', '–', '–', 'log 2/log 3', 'y', 'uncountable, measure zero'], ['Sphere S²', 'transport', '–', 'y', 'y', '–', '–', '2', 'y', 'curvature K = +1'], ['Hyperbolic plane H²', 'hyper', '–', 'y', 'y', '–', '–', '2', 'n', 'curvature K = −1'], ['Torus T²', 'glue', '–', 'y', 'y', '–', '–', '2', 'y', 'configuration space of a double pendulum'], ['Projective plane ℝP²', 'projective', '–', 'y', 'y', '–', '–', '2', 'y', 'non-orientable; χ = 1'], ['Phase space ℝ² with ω = dp ∧ dq', 'hamilton', 'y', '–', '–', '–', 'n', '2', 'n', 'symplectic: antisymmetric, not an inner product'], ['Minkowski spacetime ℝ¹·¹', 'spacetime', 'y', 'n', '–', 'n', 'n', '2', 'n', 'indefinite “inner product”'], ['Rotation group SO(3)', 'so3', '–', 'y', 'y', '–', '–', '3', 'y', 'a loop of 2π cannot be shrunk'], ['Gaussians N(μ, σ) with Fisher metric', 'gauss', '–', 'y', 'y', '–', '–', '2', 'n', 'a hyperbolic plane']];
+  const PM = [['ℝⁿ with the dot product', 'ip2', 'y', 'y', 'y', 'y', 'y', 'n', 'n', 'the model every other row is compared with'], ['ℚ (rationals)', 'cauchy', '–', 'y', 'n', '–', '–', '1', 'n', 'has holes: √2 ∉ ℚ'], ['ℚₚ (p-adic numbers)', 'padic', '–', 'y', 'y', '–', '–', '1', 'n', 'ultrametric; ℤₚ is compact'], ['{0, 1}ⁿ with Hamming distance', 'hamming', 'y', 'y', 'y', '–', '–', 'n', 'y', 'a vector space over the field 𝔽₂'], ['ℓᵖ, 1 ≤ p < ∞, p ≠ 2', 'pball', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'parallelogram law fails'], ['ℓ^∞ (bounded sequences)', 'pball', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'not separable'], ['C[0, 1] with the sup norm', 'funcs', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'Banach; uniform convergence'], ['C[0, 1] with the L¹ norm', 'funcs', 'y', 'y', 'n', 'y', 'n', '∞', 'n', 'its completion is L¹'], ['L²[a, b]', 'onb', 'y', 'y', 'y', 'y', 'y', '∞', 'n', 'Hilbert; ≅ ℓ² via Fourier coefficients'], ['ℂ² (a qubit)', 'qubit', 'y', 'y', 'y', 'y', 'y', '2 (complex)', 'n', 'states form the Bloch sphere'], ['RKHS of a Gaussian kernel', 'rkhs', 'y', 'y', 'y', 'y', 'y', '∞', 'n', 'evaluation is an inner product'], ['Cantor set', 'cantor', '–', 'y', 'y', '–', '–', 'log 2/log 3', 'y', 'uncountable, measure zero'], ['Sphere S²', 'transport', '–', 'y', 'y', '–', '–', '2', 'y', 'curvature K = +1'], ['Hyperbolic plane H²', 'hyper', '–', 'y', 'y', '–', '–', '2', 'n', 'curvature K = −1'], ['Torus T²', 'glue', '–', 'y', 'y', '–', '–', '2', 'y', 'configuration space of a double pendulum'], ['Projective plane ℝP²', 'projective', '–', 'y', 'y', '–', '–', '2', 'y', 'non-orientable; χ = 1'], ['Phase space ℝ² with ω = dp ∧ dq', 'hamilton', 'y', '–', '–', '–', 'n', '2', 'n', 'symplectic: antisymmetric, not an inner product'], ['Minkowski spacetime ℝ¹·¹', 'spacetime', 'y', 'n', '–', 'n', 'n', '2', 'n', 'indefinite “inner product”'], ['Rotation group SO(3)', 'so3', '–', 'y', 'y', '–', '–', '3', 'y', 'a loop of 2π cannot be shrunk'], ['Gaussians N(μ, σ) with Fisher metric', 'gauss', '–', 'y', 'y', '–', '–', '2', 'n', 'a hyperbolic plane'], ['H¹(0, 1) (Sobolev)', 'sobolev', 'y', 'y', 'y', 'y', 'y', '∞', 'n', 'one weak derivative in L²; jumps not allowed'], ['ℂ² ⊗ ℂ² (two qubits)', 'tensor', 'y', 'y', 'y', 'y', 'y', '4 (complex)', 'n', 'most vectors are entangled'], ['Möbius band', 'bundle', '–', 'y', 'y', '–', '–', '2', 'n', 'twisted line bundle; non-orientable'], ['Schwarzschild spacetime', 'schwarz', '–', 'n', '–', '–', '–', '4', 'n', 'curved, Ricci-flat; horizon at r = 2M'], ['𝒫₂(ℝⁿ) with W₂ (Wasserstein)', 'wasser', 'n', 'y', 'y', '–', '–', '∞', 'n', 'geodesic metric space of distributions'], ['Rips complex of a point cloud', 'homology', '–', 'y', 'y', '–', '–', '≤ 2', 'y', 'a finite simplicial complex']];
   const cell = (v) => (v === 'y' ? '<td class="y">✓</td>' : v === 'n' ? '<td class="n">✗</td>' : v === '–' ? '<td class="q">–</td>' : `<td>${esc(v)}</td>`);
   $('pmx').innerHTML = '<tr><th>Space</th><th>Vector space</th><th>Metric</th><th>Complete</th><th>Norm</th><th>Inner product</th><th>Dimension</th><th>Compact</th><th style="text-align:left">Note</th></tr>' + PM.map((r) => `<tr data-sc="${r[1]}"><td>${esc(r[0])}</td>${r.slice(2, 9).map((v, i) => (i === 5 ? `<td>${esc(v === 'n' ? 'n' : v === 'y' ? '–' : v)}</td>` : cell(v))).join('')}<td class="note">${esc(r[9])}</td></tr>`).join('');
   $('pmx').onclick = (e) => { const tr = e.target.closest('tr[data-sc]'); if (tr && SCN[tr.dataset.sc]) { CUR.note = null; $('caseSel').value = ''; loadScene(tr.dataset.sc); $('fig1').scrollIntoView({ behavior: 'smooth' }); } };
@@ -5236,9 +6116,14 @@ const LEARN = [
   ['Measure and integration', '<p>A <b>measure</b> assigns sizes to sets in a σ-algebra, additively over countable disjoint unions. Lebesgue measure extends length; the Cantor set has measure 0 yet as many points as ℝ.</p><p>The <b>Lebesgue integral</b> slices the range instead of the domain, ∫f = ∫₀^∞ μ{f &gt; t} dt, which handles limits of functions gracefully. A <b>probability space</b> is a measure space of total mass 1.</p>'],
   ['Manifolds and curvature', '<p>A <b>manifold</b> looks like ℝⁿ near each point. A <b>Riemannian metric</b> is an inner product on each tangent space; it gives lengths, angles, geodesics and curvature.</p><p>Gauss’s <b>Theorema Egregium</b>: curvature K can be measured from inside the surface. <b>Gauss–Bonnet</b>: ∬K dA = 2πχ ties local geometry to global topology. Parallel transport around a loop rotates a vector by ∬K dA.</p>'],
   ['Non-Euclidean geometry', '<p>On the sphere (K = +1) triangles have angle sum &gt; π and lines meet; on the hyperbolic plane (K = −1) the angle sum is &lt; π and through a point there are infinitely many parallels. In both, area = |angle sum − π|.</p><p>The Poincaré disk, the upper half-plane and the hyperboloid are three models of the same space; tilings {p, q} with 1/p + 1/q &lt; 1/2 exist only there.</p>'],
-  ['Spacetime', '<p>Minkowski space has an <b>indefinite</b> “inner product” −c²t² + x². Vectors are timelike, lightlike or spacelike. Lorentz boosts preserve it, just as rotations preserve the Euclidean one, and they move events along hyperbolas.</p><p>Proper time obeys a <b>reversed</b> triangle inequality: the straight worldline is the <i>longest</i> (the twin paradox).</p>'],
+  ['Homology: counting holes', '<p>A <b>simplicial complex</b> is built from vertices, edges and triangles. The <b>boundary</b> of a triangle is its three edges, of an edge its two endpoints, and ∂∂ = 0. <b>Betti numbers</b> β₀ = components, β₁ = independent loops, β₂ = cavities come from the ranks of the boundary matrices, and V − E + F = β₀ − β₁ + β₂.</p><p>For data, join points closer than ε and let ε grow: <b>persistent homology</b> records when each hole appears and disappears. Long bars are shape, short bars are noise.</p>'],
+  ['Sobolev spaces', '<p>A <b>weak derivative</b> of u is a function g with ∫uφ′ = −∫gφ for all smooth φ vanishing at the boundary. Corners have weak derivatives; jumps do not (their derivative is a Dirac delta).</p><p><b>W¹·ᵖ</b> asks u and u′ to be in Lᵖ; <b>H¹</b> = W¹·² is a Hilbert space. Weak solutions of PDEs and finite element approximations live in H¹, where Riesz and Lax–Milgram give existence and Galerkin gives the best approximation.</p>'],
+  ['Tensor products and entanglement', '<p>Two systems together live in <b>H₁ ⊗ H₂</b>, spanned by products u ⊗ v, with dimensions multiplying: n qubits need 2ⁿ amplitudes. A state that is not a product is <b>entangled</b>.</p><p>For two qubits, arrange the amplitudes in a 2 × 2 matrix C: the state is a product exactly when det C = 0, and the singular values of C (Schmidt coefficients) measure entanglement. Entangled states violate Bell’s inequality, which no classical theory can.</p>'],
+  ['Spacetime', '<p>Minkowski space has an <b>indefinite</b> “inner product” −c²t² + x². Vectors are timelike, lightlike or spacelike. Lorentz boosts preserve it, just as rotations preserve the Euclidean one, and they move events along hyperbolas.</p><p>Proper time obeys a <b>reversed</b> triangle inequality: the straight worldline is the <i>longest</i> (the twin paradox).</p><p>Mass <b>curves</b> spacetime. Around a star or black hole (Schwarzschild) geodesics are orbits that precess, light bends by 4GM/(c²b), clocks run slow by √(1 − 2GM/(rc²)), and inside r = 2GM/c² nothing can escape.</p>'],
+  ['Bundles: twisted products', '<p>A <b>fibre bundle</b> attaches a fibre F to every point of a base B, looking like B × F only locally. The Möbius band is a twisted line bundle over a circle; the tangent bundle collects all tangent planes of a surface.</p><p>Twisting forces <b>sections</b> to vanish: every section of the Möbius band has a zero, and by Poincaré–Hopf every vector field on a sphere has zeros whose indices add up to χ = 2 (you cannot comb a hairy ball).</p>'],
   ['Complex and projective spaces', '<p>On ℂ, differentiable (holomorphic) maps are <b>conformal</b>: they preserve angles. Adding a point ∞ gives the Riemann sphere, whose rigid motions are the Möbius transformations.</p><p>In the <b>projective plane</b> points are lines through the origin of ℝ³; parallel lines meet at infinity, and points and lines are dual. Homogeneous coordinates make it computable (computer vision, graphics).</p>'],
   ['Phase spaces', '<p>The <b>phase space</b> of a system collects all its states; dynamics is a flow on it. Fixed points are classified by the eigenvalues of the Jacobian. Hamiltonian flows preserve the symplectic form ω = dp ∧ dq and hence area (Liouville), so good long-time simulations use symplectic integrators; dissipative ones shrink volume onto <b>attractors</b>, sometimes fractal and chaotic (Lorenz).</p><p>Configuration spaces can be curved manifolds: a double pendulum lives on a torus.</p>'],
+  ['Optimal transport', '<p>The <b>Wasserstein distance</b> between two distributions is the least cost of moving one onto the other, with cost dᵖ per unit of mass moved a distance d. It makes distributions a complete geodesic metric space.</p><p>The geodesic between two distributions slides the mass along the optimal plan (displacement interpolation), unlike the mixture (1 − t)μ + tν, which fades. On the line, the optimal plan matches points in sorted order.</p>'],
   ['Groups and statistical manifolds', '<p>Symmetries form <b>Lie groups</b>, which are manifolds themselves: SO(3), the rotations of space, is a 3-ball with antipodal boundary points glued, and a 2π twist cannot be undone while a 4π twist can.</p><p>Families of distributions form <b>statistical manifolds</b> with the Fisher information metric; the Gaussians N(μ, σ) form a hyperbolic plane.</p>'],
 ];
 const GUIDE = [
@@ -5256,11 +6141,18 @@ const GUIDE = [
   ['Stability and chaos of a system', 'Phase space', 'Fixed points, linearisation, attractors, Lyapunov exponents.'],
   ['Simulating planets or molecules for a very long time', 'Symplectic (Hamiltonian) phase space', 'Symplectic integrators keep energy bounded and phase-space area exact.'],
   ['Comparing statistical models', 'Statistical manifold (Fisher metric)', 'Natural gradient, information geometry.'],
+  ['Solve PDEs, finite elements, energy minimisation', 'Sobolev space H¹ or H¹₀', 'Weak solutions exist (Lax–Milgram) and Galerkin gives the best approximation in energy.'],
+  ['Composite quantum systems, quantum computing', 'Tensor product of Hilbert spaces', 'Entanglement, Schmidt decomposition and Bell tests are built in.'],
+  ['Fields that must twist: combing, frames, gauge fields', 'Fibre bundle', 'Characteristic classes and Poincaré–Hopf tell when a nowhere-zero section exists.'],
+  ['The shape of data: clusters, loops, voids', 'Simplicial complex + persistent homology', 'Barcodes summarise all scales at once and are stable under noise.'],
+  ['Compare or morph distributions, images, point clouds', 'Wasserstein space', 'The distance reflects how far mass has to move.'],
+  ['GPS, black holes, gravitational lensing', 'Curved Lorentzian manifold (Schwarzschild)', 'Geodesics give orbits, light bending and clock rates.'],
 ];
 const REFS = [
   'J. R. Munkres, <i>Topology</i>, 2nd ed. Prentice Hall, 2000.',
   'J. Stillwell, <i>Geometry of Surfaces</i>. Springer, 1992.',
   'J. R. Weeks, <i>The Shape of Space</i>, 3rd ed. CRC Press, 2020.',
+  'H. Edelsbrunner and J. Harer, <i>Computational Topology: An Introduction</i>. AMS, 2010; G. Carlsson, “Topology and data”, <i>Bull. AMS</i> 46, 255–308, 2009.',
   'W. A. Sutherland, <i>Introduction to Metric and Topological Spaces</i>, 2nd ed. Oxford University Press, 2009.',
   'M. F. Barnsley, <i>Fractals Everywhere</i>, 2nd ed. Academic Press, 1993 (Hausdorff metric, iterated function systems).',
   'F. Q. Gouvêa, <i>p-adic Numbers: An Introduction</i>, 3rd ed. Springer, 2020.',
@@ -5269,19 +6161,23 @@ const REFS = [
   'P. R. Halmos, <i>Finite-Dimensional Vector Spaces</i>. Springer, 1974.',
   'E. Kreyszig, <i>Introductory Functional Analysis with Applications</i>. Wiley, 1978.',
   'H. Brezis, <i>Functional Analysis, Sobolev Spaces and Partial Differential Equations</i>. Springer, 2011.',
+  'L. C. Evans, <i>Partial Differential Equations</i>, 2nd ed. AMS, 2010; S. C. Brenner and L. R. Scott, <i>The Mathematical Theory of Finite Element Methods</i>, 3rd ed. Springer, 2008.',
   'W. Rudin, <i>Real and Complex Analysis</i>, 3rd ed. McGraw-Hill, 1987.',
   'G. B. Folland, <i>Real Analysis: Modern Techniques and Their Applications</i>, 2nd ed. Wiley, 1999.',
   'L. N. Trefethen, <i>Approximation Theory and Approximation Practice</i>. SIAM, 2013 (Chebyshev and Legendre expansions).',
   'I. Daubechies, <i>Ten Lectures on Wavelets</i>. SIAM, 1992.',
   'M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i>. Cambridge University Press, 2010.',
+  'J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, “Proposed experiment to test local hidden-variable theories”, <i>Phys. Rev. Lett.</i> 23, 880–884, 1969.',
   'D. J. Griffiths and D. F. Schroeter, <i>Introduction to Quantum Mechanics</i>, 3rd ed. Cambridge University Press, 2018.',
   'N. Aronszajn, “Theory of reproducing kernels”, <i>Trans. AMS</i> 68, 337–404, 1950; B. Schölkopf and A. J. Smola, <i>Learning with Kernels</i>. MIT Press, 2002.',
   'C. E. Rasmussen and C. K. I. Williams, <i>Gaussian Processes for Machine Learning</i>. MIT Press, 2006.',
   'M. P. do Carmo, <i>Differential Geometry of Curves and Surfaces</i>, 2nd ed. Dover, 2016.',
   'J. M. Lee, <i>Introduction to Riemannian Manifolds</i>, 2nd ed. Springer, 2018.',
+  'N. Steenrod, <i>The Topology of Fibre Bundles</i>. Princeton University Press, 1951; J. W. Milnor, <i>Topology from the Differentiable Viewpoint</i>. Princeton University Press, 1965 (Poincaré–Hopf).',
   'V. I. Arnold, <i>Mathematical Methods of Classical Mechanics</i>, 2nd ed. Springer, 1989; E. Hairer, C. Lubich and G. Wanner, <i>Geometric Numerical Integration</i>, 2nd ed. Springer, 2006.',
   'J. W. Anderson, <i>Hyperbolic Geometry</i>, 2nd ed. Springer, 2005.',
   'E. F. Taylor and J. A. Wheeler, <i>Spacetime Physics</i>, 2nd ed. Freeman, 1992.',
+  'J. B. Hartle, <i>Gravity: An Introduction to Einstein’s General Relativity</i>. Addison-Wesley, 2003; C. W. Misner, K. S. Thorne and J. A. Wheeler, <i>Gravitation</i>. Freeman, 1973.',
   'T. Needham, <i>Visual Complex Analysis</i>. Oxford University Press, 1997.',
   'J. Richter-Gebert, <i>Perspectives on Projective Geometry</i>. Springer, 2011.',
   'S. H. Strogatz, <i>Nonlinear Dynamics and Chaos</i>, 2nd ed. Westview, 2015.',
@@ -5290,6 +6186,7 @@ const REFS = [
   'S. L. Altmann, <i>Rotations, Quaternions, and Double Groups</i>. Dover, 2005.',
   'S. Amari, <i>Information Geometry and Its Applications</i>. Springer, 2016.',
   'P. Mörters and Y. Peres, <i>Brownian Motion</i>. Cambridge University Press, 2010.',
+  'C. Villani, <i>Optimal Transport: Old and New</i>. Springer, 2009; G. Peyré and M. Cuturi, “Computational optimal transport”, <i>Foundations and Trends in Machine Learning</i> 11, 355–607, 2019.',
 ];
 function buildLearn() {
   $('learn').innerHTML = LEARN.map(([h, b]) => `<div class="lc"><h3>${h}</h3>${b}</div>`).join('');
