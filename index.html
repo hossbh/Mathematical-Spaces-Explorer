@@ -515,6 +515,65 @@ body.shot .pane { height: calc(100vh - 80px) !important; }
 .tl li b { font-family: var(--f-math); font-size: 14px; color: var(--blue); }
 .tl li span { color: var(--ink-2); }
 
+/* ---------- figure panes: a header strip (caption, readout, view buttons) above the drawing ---------- */
+.pane { display: flex; flex-direction: column; }
+.pane .ph { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 3px 6px 3px 10px; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--sheet) 82%, var(--field)); position: relative; z-index: 2; }
+.pane .ph .pcap { position: static; inset: auto; flex: 1 1 auto; min-width: 0; padding: 0; background: none; border: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; font-stretch: 85%; color: var(--ink-2); }
+.pane .ph .pread { flex: 0 1 auto; min-width: 0; max-width: 62%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pane .ph .pread b { font-family: var(--f-math); font-weight: 600; color: var(--ink); }
+.pane .ph .v3tools { position: static; display: flex; gap: 3px; flex: 0 0 auto; }
+.btn.xs { height: 22px; padding: 0 7px; font-size: 11px; }
+.btn.rv.on { border-color: var(--blue); color: var(--blue); }
+.pane .pb { position: relative; flex: 1 1 auto; min-height: 0; }
+.pane .pb > canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.pane.side { padding: 0; overflow: hidden; }
+.pane.v3 .pb .v3host { position: absolute; inset: 0; }
+.pane.v3 .pb canvas { cursor: grab; }
+.readout { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; padding: 6px 10px; border: 1px solid var(--rule); border-left: 3px solid var(--blue); background: var(--card); font-size: 12.5px; color: var(--ink-2); }
+.readout:empty, .readout[hidden] { display: none; }
+.readout span { white-space: nowrap; }
+.readout b { font-family: var(--f-math); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; margin-left: 5px; }
+.stage-hint { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--ink-3); }
+.stage-hint[hidden] { display: none; }
+.stage-hint button { border: 0; background: transparent; color: var(--ink-3); cursor: pointer; font-size: 15px; line-height: 1; padding: 0 4px; }
+.legend .lg-sw { width: 24px; }
+.legend .ax3 { color: var(--ink-3); }
+.legend .ax3 b { font-family: var(--f-math); font-style: italic; font-weight: 600; }
+.cleg svg { display: inline-block; flex: 0 0 auto; }
+.f2row.solo { grid-template-columns: minmax(0, 1fr); }
+.f2row.solo .c2 { display: none; }
+body.shot .readout, body.shot .stage-hint { display: none !important; }
+@media (max-width: 640px) { .pane .ph .pread { display: none; } .pane .ph .v3tools .btn:not(.rv):not(#spinBtn) { display: none; } }
+
+/* Fig. 4 tree, redesigned */
+.treebox { padding: 8px 4px; }
+.tn rect.bx { fill: var(--sheet); stroke: var(--rule-2); stroke-width: 1.2; transition: fill .15s, stroke .15s; }
+.tn rect.st { stroke: none; fill: var(--ink-3); }
+.tn.br-top rect.st, .tsw.br-top { fill: #3a9d5d; background: #3a9d5d; }
+.tn.br-alg rect.st, .tsw.br-alg { fill: #3d7dd8; background: #3d7dd8; }
+.tn.br-mea rect.st, .tsw.br-mea { fill: #e0892b; background: #e0892b; }
+.tn text.t { font: 650 12.5px var(--f-ui); }
+.tn text.s { font: italic 11px var(--f-math); }
+.tn:hover rect.bx, .tn:focus rect.bx { fill: var(--card); stroke: var(--blue); outline: none; }
+.tn.anc rect.bx { stroke: var(--blue); stroke-width: 1.8; }
+.tn.on rect.bx { fill: var(--pos-fill); stroke: var(--blue); stroke-width: 2.6; }
+.te { stroke: var(--ink-3); stroke-width: 1.3; opacity: .75; }
+.te.d { stroke-dasharray: 5 4; opacity: .6; }
+.te.anc { stroke: var(--blue); stroke-width: 2.4; opacity: 1; }
+.tleg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 12px; color: var(--ink-2); align-items: center; }
+.tleg span { display: inline-flex; align-items: center; gap: 6px; }
+.tleg svg { flex: 0 0 auto; overflow: visible; }
+.tsw { display: inline-block; width: 16px; height: 5px; border-radius: 2px; }
+
+/* legend swatches: real line styles instead of boxes */
+.legend i.lg-sw { width: 26px; height: 0; border: 0; border-top: 2.5px solid; border-radius: 0; }
+.legend i.lg-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; }
+.chart .cleg svg, .c2 .cleg svg { display: inline-block; width: auto; height: 12px; flex: 0 0 auto; }
+.cleg span { white-space: nowrap; }
+
+/* chart axis labels: mathematical names keep their case */
+.mt.lab { font-family: var(--f-math); font-style: italic; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; fill: var(--ink-2); }
+
 </style>
 </head>
 <body>
@@ -567,11 +626,13 @@ body.shot .pane { height: calc(100vh - 80px) !important; }
           </div>
         </div>
         <div class="stage" id="stage">
-          <div class="pane" id="paneMap"><canvas id="mapCv" aria-label="Picture of the space"></canvas><div class="pcap" id="mapCap"></div><div class="v3hud" id="hud"></div><div class="mapread" id="mapRead"></div><div class="v3hint" id="hint"><span id="hintT"></span><button id="hintX" aria-label="Dismiss">×</button></div></div>
-          <div class="pane v3" id="pane3d"><div class="v3host" id="v3host"></div><div class="v3cap" id="v3Cap"></div><div class="v3msg" id="v3msg" hidden></div><div class="v3tools"><button class="btn" data-view="iso">Iso</button><button class="btn" data-view="top">Top</button><button class="btn" data-view="front">Front</button><button class="btn" data-view="side">Side</button></div><div class="v3spin"><button class="btn" id="spinBtn" title="Turn the 3-D view slowly">Spin</button></div></div>
-          <div class="pane side" id="paneSide"><canvas id="sideCv" aria-label="Second view"></canvas><div class="pcap" id="sideCap"></div><div class="mapread" id="sideRead"></div></div>
+          <div class="pane" id="paneMap"><div class="ph"><span class="pcap" id="mapCap"></span><span class="pread" id="mapRead"></span><button class="btn xs rv" id="mapReset" title="Undo zooming and panning (or double-click the picture)">Reset view</button></div><div class="pb"><canvas id="mapCv" aria-label="Picture of the space"></canvas></div></div>
+          <div class="pane v3" id="pane3d"><div class="ph"><span class="pcap" id="v3Cap"></span><span class="v3tools"><button class="btn xs rv" data-view="iso" title="Back to the starting viewpoint (or double-click the picture)">Reset view</button><button class="btn xs" data-view="top" title="Look down the vertical axis">Top</button><button class="btn xs" data-view="front" title="Look along the second axis">Front</button><button class="btn xs" data-view="side" title="Look along the first axis">Side</button><button class="btn xs" id="spinBtn" title="Turn the 3-D view slowly">Spin</button></span></div><div class="pb"><div class="v3host" id="v3host"></div><div class="v3msg" id="v3msg" hidden></div></div></div>
+          <div class="pane side" id="paneSide"><div class="ph"><span class="pcap" id="sideCap"></span><span class="pread" id="sideRead"></span><button class="btn xs rv" id="sideReset" title="Undo zooming and panning (or double-click the picture)">Reset view</button></div><div class="pb"><canvas id="sideCv" aria-label="Second view"></canvas></div></div>
         </div>
+        <div class="readout" id="hud"></div>
         <div class="legend" id="legend"></div>
+        <div class="stage-hint" id="hint"><span id="hintT"></span><button id="hintX" aria-label="Dismiss">×</button></div>
       </section>
 
       <section class="plate" id="fig2">
@@ -592,8 +653,9 @@ body.shot .pane { height: calc(100vh - 80px) !important; }
 
       <section class="plate" id="fig4">
         <div class="plate-h"><span class="fig">Fig. 4</span><h2>The family tree of spaces</h2></div>
-        <p class="cap" style="margin:0 0 10px">Each arrow adds one piece of structure. Every space inherits everything above it: a Hilbert space is a Banach space, which is a normed space, which is a metric space, which is a topological space. The space on screen is highlighted together with its ancestors. Click a box to open an example of that kind of space.</p>
+        <p class="cap" style="margin:0 0 10px">Read the tree from the top down: each arrow adds one piece of structure, and every space inherits everything above it: a Hilbert space is a Banach space, which is a normed space, which is a metric space, which is a topological space. The space on screen is highlighted together with its ancestors. Click a box to open an example of that kind of space.</p>
         <div class="treebox" id="treeBox"></div>
+        <div class="tleg" id="treeLeg"></div>
         <div class="tinfo" id="treeInfo"></div>
         <h3 class="sub">Properties at a glance</h3>
         <div class="tscroll"><table class="pmx" id="pmx"></table></div>
@@ -830,7 +892,7 @@ function niceTicks(a, b, n = 6) {
    SVG line chart (themed via CSS classes, or explicit colours for reports)
    ===================================================================== */
 function lineChart(o) {
-  const W = o.w || 760, H = o.h || 250, pl = 58, pr = 14, pt = 10, pb = 36, iw = W - pl - pr, ih = H - pt - pb;
+  const W = o.w || 760, H = o.h || 250, pl = 58, pr = 14, pt = o.ylab ? 28 : 10, pb = 36, iw = W - pl - pr, ih = H - pt - pb;
   const pal = o.pal; // when set, explicit colours (report)
   const S = o.series.filter((s) => s.data && s.data.length);
   let xs = [], ys = [];
@@ -839,7 +901,7 @@ function lineChart(o) {
   if (!xs.length || !ys.length) return `<svg viewBox="0 0 ${W} ${H}" role="img"><text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="mt" ${pal ? `fill="${pal.ink3}"` : ''}>No data yet</text></svg>`;
   if (o.xlog) xs = xs.filter((v) => v > 0);
   let x0 = o.x0 ?? Math.min(...xs), x1 = o.x1 ?? Math.max(...xs); if (x1 <= x0) x1 = x0 + 1;
-  if (o.xlog) { x0 = Math.floor(Math.log10(x0)); x1 = Math.ceil(Math.log10(x1)); if (x1 <= x0) x1 = x0 + 1; }
+  if (o.xlog) { x0 = o.x0 !== undefined ? Math.log10(o.x0) : Math.floor(Math.log10(x0)); x1 = o.x1 !== undefined ? Math.log10(o.x1) : Math.ceil(Math.log10(x1)); if (x1 <= x0) x1 = x0 + 1; }
   let y0, y1;
   if (o.ylog) { const lo = Math.min(...ys), hi = Math.max(...ys); y0 = Math.floor(Math.log10(lo)); y1 = Math.ceil(Math.log10(hi)); if (y1 <= y0) y1 = y0 + 1; if (y1 - y0 > 24) y0 = y1 - 24; }
   else { y0 = o.y0 ?? Math.min(...ys); y1 = o.y1 ?? Math.max(...ys); if (y1 <= y0) { y1 = y0 + 1; y0 -= 1; } const pad = (y1 - y0) * 0.06; if (o.y0 === undefined) y0 -= pad; if (o.y1 === undefined) y1 += pad; }
@@ -848,15 +910,17 @@ function lineChart(o) {
   const cls = (c, col) => (pal ? `stroke="${col}"` : `class="${c}"`);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" preserveAspectRatio="xMidYMid meet" data-x0="${x0}" data-x1="${x1}" data-pl="${pl}" data-iw="${iw}" data-xlog="${o.xlog ? 1 : 0}">`;
   // grid & ticks
-  const xt = o.xlog ? range(x1 - x0 + 1).map((e) => 10 ** (x0 + e)) : niceTicks(x0, x1, Math.max(3, Math.floor(iw / 80)));
-  for (const v of xt) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${pt}" y2="${pt + ih}" ${cls('gl', pal && pal.grid)}/><text x="${X(v)}" y="${pt + ih + 15}" text-anchor="middle" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>${fmtN(v, 4)}</text>`;
+  const tdig = (a, b, t) => { const st = t.length > 1 ? Math.abs(t[1] - t[0]) : Math.abs(b - a) || 1, mx = Math.max(Math.abs(a), Math.abs(b)) || 1; return clamp(Math.ceil(Math.log10(mx) - Math.log10(st)) + 1, 3, 10); };
+  const xt = o.xlog ? range(Math.max(0, Math.floor(x1 + 1e-9) - Math.ceil(x0 - 1e-9) + 1)).map((e) => 10 ** (Math.ceil(x0 - 1e-9) + e)) : niceTicks(x0, x1, Math.max(3, Math.floor(iw / 80)));
+  const xd = o.xlog ? 4 : tdig(x0, x1, xt);
+  for (const v of xt) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${pt}" y2="${pt + ih}" ${cls('gl', pal && pal.grid)}/><text x="${X(v)}" y="${pt + ih + 15}" text-anchor="middle" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>${fmtN(v, xd)}</text>`;
   if (o.ylog) {
     const step = Math.max(1, Math.ceil((y1 - y0) / 7));
     for (let e = y0; e <= y1; e += step) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(10 ** e)}" y2="${Y(10 ** e)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(10 ** e) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>10<tspan dy="-5" font-size="8">${e}</tspan></text>`;
-  } else for (const v of niceTicks(y0, y1, 5)) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(v)}" y2="${Y(v)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>${fmtN(v, 4)}</text>`;
+  } else { const yt = niceTicks(y0, y1, 5), yd = tdig(y0, y1, yt); for (const v of yt) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(v)}" y2="${Y(v)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>${fmtN(v, yd)}</text>`; }
   s += `<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt + ih}" ${cls('axis', pal && pal.ink3)}/><line x1="${pl}" x2="${pl + iw}" y1="${pt + ih}" y2="${pt + ih}" ${cls('axis', pal && pal.ink3)}/>`;
-  if (o.xlab) s += `<text x="${pl + iw}" y="${H - 4}" text-anchor="end" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>${esc(o.xlab)}</text>`;
-  if (o.ylab) s += `<text x="12" y="${pt + 2}" text-anchor="start" class="mt lab" transform="rotate(-90 12 ${pt + 2}) translate(-${ih} 0)" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>${esc(o.ylab)}</text>`;
+  if (o.xlab) s += `<text x="${pl + iw}" y="${H - 4}" text-anchor="end" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>${esc(o.xlab)} →</text>`;
+  if (o.ylab) s += `<text x="${pl - 50}" y="${pt - 10}" text-anchor="start" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>↑ ${esc(o.ylab)}</text>`;
   if (o.band) for (const b of o.band) {
     const up = b.data.filter((d) => Number.isFinite(d[2]) && (!o.ylog || d[2] > 0)).map((d) => `${X(d[0]).toFixed(1)},${Y(d[2]).toFixed(1)}`);
     const dn = b.data.filter((d) => Number.isFinite(d[1]) && (!o.ylog || d[1] > 0)).map((d) => `${X(d[0]).toFixed(1)},${Y(d[1]).toFixed(1)}`).reverse();
@@ -869,14 +933,16 @@ function lineChart(o) {
     if (seg.length) pts.push(seg);
     for (const p of pts) {
       if (se.dots) for (const q of p) { const [a, b] = q.split(','); s += `<circle cx="${a}" cy="${b}" r="${se.r || 2.4}" fill="${se.color}" opacity="${se.op ?? 0.85}"/>`; }
-      else s += `<polyline points="${p.join(' ')}" fill="none" stroke="${se.color}" stroke-width="${se.w || 2}" ${se.dash ? `stroke-dasharray="${se.dash}"` : ''} stroke-linejoin="round" opacity="${se.op ?? 1}"/>`;
+      else { if (p.length === 1 || se.marks) for (const q of p) { const [qa, qb] = q.split(','); s += `<circle cx="${qa}" cy="${qb}" r="${se.r || 3}" fill="${se.color}" opacity="${se.op ?? 1}"/>`; } }
+      if (!se.dots) s += `<polyline points="${p.join(' ')}" fill="none" stroke="${se.color}" stroke-width="${se.w || 2}" ${se.dash ? `stroke-dasharray="${se.dash}"` : ''} stroke-linejoin="round" opacity="${se.op ?? 1}"/>`;
     }
   }
   if (o.vlines) for (const v of o.vlines) s += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${pt}" y2="${pt + ih}" stroke="${v.color}" stroke-dasharray="3 3"/>`;
   s += `</g><line class="hover-l" x1="0" x2="0" y1="${pt}" y2="${pt + ih}" visibility="hidden"/></svg>`;
   return s;
 }
-function legendHTML(series) { return series.filter((s) => s.name).map((s) => `<span><i style="border-top-color:${s.color}${s.dash ? ';border-top-style:dashed' : ''}"></i>${s.name}</span>`).join(''); }
+function legendSwatch(s) { return s.dots ? `<svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="3.6" fill="${s.color}"/></svg>` : `<svg width="30" height="12" aria-hidden="true"><line x1="1" y1="6" x2="29" y2="6" stroke="${s.color}" stroke-width="${Math.max(2, s.w || 2.2)}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}/>${s.marks ? `<circle cx="15" cy="6" r="3.2" fill="${s.color}"/>` : ''}</svg>`; }
+function legendHTML(series) { return series.filter((s) => s.name).map((s) => `<span>${legendSwatch(s)}${SUB(s.name)}</span>`).join(''); }
 function hookHover(svgWrap, series, readEl, fmtX) {
   const svg = svgWrap.querySelector('svg'); if (!svg || !svg.dataset.x0) return;
   const x0 = +svg.dataset.x0, x1 = +svg.dataset.x1, pl = +svg.dataset.pl, iw = +svg.dataset.iw, xl = svg.dataset.xlog === '1';
@@ -886,7 +952,7 @@ function hookHover(svgWrap, series, readEl, fmtX) {
     let x = x0 + ((px - pl) / iw) * (x1 - x0); if (xl) x = 10 ** x;
     if (px < pl || px > pl + iw) return;
     hl.setAttribute('x1', px); hl.setAttribute('x2', px); hl.setAttribute('visibility', 'visible');
-    const parts = series.filter((s) => s.name && s.data.length).map((s) => { let b = s.data[0]; for (const d of s.data) if (Math.abs(d[0] - x) < Math.abs(b[0] - x)) b = d; return `${s.name} <b>${fmtN(b[1], 5)}</b>`; });
+    const parts = series.filter((s) => s.name && s.data.length).map((s) => { let b = s.data[0]; for (const d of s.data) if (Math.abs(d[0] - x) < Math.abs(b[0] - x)) b = d; return `${SUB(s.name)} <b>${fmtN(b[1], 5)}</b>`; });
     readEl.innerHTML = `${fmtX ? fmtX(x) : 'x = <b>' + fmtN(x, 4) + '</b>'} · ${parts.join(' · ')}`;
   };
   svg.onmouseleave = () => { hl.setAttribute('visibility', 'hidden'); readEl.innerHTML = ''; };
@@ -1114,7 +1180,9 @@ class Plane {
     this.W = w; this.H = h; this.dpr = dpr;
     return { w, h };
   }
-  plotRect() { const p = this.axes === 'frame' ? this.pad : { l: 3, r: 3, t: 3, b: 3 }; return { x: p.l, y: p.t, w: this.W - p.l - p.r, h: this.H - p.t - p.b }; }
+  plotRect() { const L = this.labels || ['', ''], p = this.axes === 'frame' ? { l: this.pad.l, r: this.pad.r, t: L[1] ? 26 : this.pad.t, b: L[0] ? 38 : this.pad.b } : { l: 3, r: 3, t: 3, b: 3 }; return { x: p.l, y: p.t, w: this.W - p.l - p.r, h: this.H - p.t - p.b }; }
+  isHome() { const a = this.want, b = this.home; if (!a || !b) return true; const s = Math.max(Math.abs(b.x1 - b.x0), Math.abs(b.y1 - b.y0)) * 1e-6; return ['x0', 'x1', 'y0', 'y1'].every((k) => Math.abs(a[k] - b[k]) <= s); }
+  resetView() { if (!this.home) return; this.want = Object.assign({}, this.home); this.fit(); if (this.onView) this.onView(); }
   setDomain(d) { this.want = Object.assign({}, d); this.home = Object.assign({}, d); this.size(); this.fit(); }
   fit() {
     if (!this.want) return; if (!this.W) this.size();
@@ -1146,12 +1214,13 @@ class Plane {
     const R = this.plotRect(), d = this.dom;
     c.strokeStyle = T.rule2; c.lineWidth = 1; c.setLineDash([]); c.strokeRect(R.x + 0.5, R.y + 0.5, R.w - 1, R.h - 1);
     c.fillStyle = T.ink3; c.font = '11px "STIX Two Text", serif'; c.textAlign = 'center'; c.textBaseline = 'top';
-    for (const v of niceTicks(d.x0, d.x1, Math.max(3, Math.floor(R.w / 90)))) { const px = this.sx(v); c.fillRect(px, R.y + R.h, 1, 4); c.fillText(this.tickFmt ? this.tickFmt(v, 0) : fmtN(v, 3), px, R.y + R.h + 6); }
+    const dig = (t, a, b) => clamp(Math.ceil(Math.log10(Math.max(Math.abs(a), Math.abs(b)) || 1) - Math.log10(t.length > 1 ? Math.abs(t[1] - t[0]) : 1)) + 1, 3, 9), xt = niceTicks(d.x0, d.x1, Math.max(3, Math.floor(R.w / 90))), yt = niceTicks(d.y0, d.y1, Math.max(3, Math.floor(R.h / 60))), dx = dig(xt, d.x0, d.x1), dy = dig(yt, d.y0, d.y1);
+    for (const v of xt) { const px = this.sx(v); c.fillRect(px, R.y + R.h, 1, 4); c.fillText(this.tickFmt ? this.tickFmt(v, 0) : fmtN(v, dx), px, R.y + R.h + 6); }
     c.textAlign = 'right'; c.textBaseline = 'middle';
-    for (const v of niceTicks(d.y0, d.y1, Math.max(3, Math.floor(R.h / 60)))) { const py = this.sy(v); c.fillRect(R.x - 4, py, 4, 1); c.fillText(this.tickFmt ? this.tickFmt(v, 1) : fmtN(v, 3), R.x - 6, py); }
+    for (const v of yt) { const py = this.sy(v); c.fillRect(R.x - 4, py, 4, 1); c.fillText(this.tickFmt ? this.tickFmt(v, 1) : fmtN(v, dy), R.x - 6, py); }
     c.font = 'italic 13px "STIX Two Text", serif'; c.fillStyle = T.ink2; c.textAlign = 'right'; c.textBaseline = 'bottom';
-    if (this.labels[0]) c.fillText(this.labels[0], R.x + R.w - 2, R.y + R.h + 28);
-    if (this.labels[1]) { c.save(); c.translate(R.x - 36, R.y + 4); c.rotate(-Math.PI / 2); c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText(this.labels[1], 0, 0); c.restore(); }
+    if (this.labels[0]) c.fillText(this.labels[0] + '  →', R.x + R.w, R.y + R.h + 35);
+    if (this.labels[1]) { c.textAlign = 'left'; c.fillText('↑  ' + this.labels[1], Math.max(2, R.x - 30), R.y - 7); }
   }
   drawHandle(c, hd, T) {
     const X = this.sx(hd.x), Y = this.sy(hd.y), r = hd.r || 6.5, col = hd.col || T.blue;
@@ -1252,7 +1321,7 @@ class Plane {
     cv.addEventListener('pointercancel', () => { down = null; });
     cv.addEventListener('pointerleave', () => { if (!down && this.onHover) this.onHover(null); });
     cv.addEventListener('wheel', (e) => {
-      if (!this.dom || !this.canZoom) return; e.preventDefault();
+      if (!this.dom || !this.canZoom) return; if (!(e.ctrlKey || e.metaKey)) { if (this.onWheelHint) this.onWheelHint(); return; } e.preventDefault();
       const p = pos(e), wx = this.wx(p[0]), wy = this.wy(p[1]), s = Math.exp(Math.sign(e.deltaY) * 0.14), w = this.want;
       this.want = { x0: wx + (w.x0 - wx) * s, x1: wx + (w.x1 - wx) * s, y0: wy + (w.y0 - wy) * s, y1: wy + (w.y1 - wy) * s }; this.fit(); if (this.onView) this.onView();
     }, { passive: false });
@@ -1293,7 +1362,7 @@ class View3D {
     el.addEventListener('pointerup', () => (d = null));
     el.addEventListener('pointercancel', () => (d = null));
     el.addEventListener('contextmenu', (e) => e.preventDefault());
-    el.addEventListener('wheel', (e) => { e.preventDefault(); this.orb.r = clamp(this.orb.r * Math.exp(Math.sign(e.deltaY) * 0.1), 0.3, 80); this.need = true; }, { passive: false });
+    el.addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey)) { if (this.onWheelHint) this.onWheelHint(); return; } e.preventDefault(); this.orb.r = clamp(this.orb.r * Math.exp(Math.sign(e.deltaY) * 0.1), 0.3, 80); this.need = true; }, { passive: false });
     el.addEventListener('dblclick', () => this.view('iso'));
   }
   setHome(o) { this.home = Object.assign({ th: -0.95, ph: 0.42, r: 6, tx: 0, ty: 0, tz: 0 }, o || {}); this.orb = Object.assign({}, this.home); this.need = true; }
@@ -1380,6 +1449,14 @@ class View3D {
     const c = col ?? (isDark() ? 0x8aa1c6 : 0x66726a);
     [[L, 0, 0], [0, L, 0], [0, 0, L]].forEach((e, i) => { this.arrow(g, [0, 0, 0], e, c, 0.008); if (lab[i]) this.label(g, lab[i], [e[0] * 1.09, e[1] * 1.09, e[2] * 1.09], css3(c), { size: 0.85 }); });
   }
+  /* a small axis marker in the bottom-right corner; labs = [[short, long], …] or null to hide */
+  setAxes(labs) {
+    const key = labs ? labs.map((a) => a[0]).join('|') + isDark() : 'none'; if (this.gzKey === key) return; this.gzKey = key; this.need = true;
+    if (this.gz) { this.clear(this.gz); } this.gzOn = !!labs; if (!labs) return;
+    if (!this.gz) { this.gzScene = new THREE.Scene(); this.gz = new THREE.Group(); this.gzScene.add(this.gz); this.gzScene.add(new THREE.AmbientLight(0xffffff, 0.75)); const d = new THREE.DirectionalLight(0xffffff, 0.45); d.position.set(2, 3, 4); this.gzScene.add(d); this.gzCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, 0.1, 20); }
+    const cols = [0xd24a3c, 0x3a9d5d, 0x3d7dd8], css = ['#d24a3c', '#3a9d5d', '#3d7dd8'];
+    [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach((e, i) => { this.arrow(this.gz, [0, 0, 0], vscale(e, 1.05), cols[i], 0.045); this.label(this.gz, labs[i][0], vscale(e, 1.45), css[i], { size: 5.2 }); });
+  }
   render(dt) {
     if (!this.ok) return;
     const r = this.host.getBoundingClientRect(), w = Math.max(10, r.width | 0), h = Math.max(10, r.height | 0);
@@ -1391,6 +1468,7 @@ class View3D {
     this.cam.position.set(o.tx + o.r * Math.cos(o.ph) * Math.cos(o.th), o.ty + o.r * Math.cos(o.ph) * Math.sin(o.th), o.tz + o.r * Math.sin(o.ph));
     this.cam.lookAt(o.tx, o.ty, o.tz);
     this.renderer.render(this.scene, this.cam);
+    if (this.gzOn && this.gzScene) { const R = this.renderer, s = Math.min(104, Math.round(Math.min(w, h) * 0.26)), dir = vsub([this.cam.position.x, this.cam.position.y, this.cam.position.z], [o.tx, o.ty, o.tz]), n = norm(dir) || 1; this.gzCam.position.set((dir[0] / n) * 6, (dir[1] / n) * 6, (dir[2] / n) * 6); this.gzCam.up.set(0, 0, 1); this.gzCam.lookAt(0, 0, 0); R.autoClear = false; R.clearDepth(); R.setScissorTest(true); R.setScissor(w - s - 4, 4, s, s); R.setViewport(w - s - 4, 4, s, s); R.render(this.gzScene, this.gzCam); R.setScissorTest(false); R.setViewport(0, 0, w, h); R.autoClear = true; }
     this.need = false;
   }
 }
@@ -1533,18 +1611,18 @@ function setupStage(force) {
   $('paneMap').hidden = !L.panes.includes('map');
   $('pane3d').hidden = !L.panes.includes('3d');
   $('paneSide').hidden = !L.panes.includes('side');
-  $('mapCap').textContent = (L.caps && L.caps.map) || '';
-  $('sideCap').textContent = (L.caps && L.caps.side) || '';
-  $('v3Cap').textContent = (L.caps && L.caps.v3) || '';
+  for (const [id, k] of [['mapCap', 'map'], ['sideCap', 'side'], ['v3Cap', 'v3']]) { const t = (L.caps && L.caps[k]) || ''; $(id).innerHTML = SUB(esc(t)); $(id).title = t; }
   $('f1title').textContent = sc.title || 'The space';
   $('hintT').textContent = sc.hint || 'Drag the handles · drag the background to pan · scroll to zoom · double-click to reset the view';
   if (L.panes.includes('3d') && !VW.v3) {
-    VW.v3 = new View3D($('v3host'));
+    VW.v3 = new View3D($('v3host')); VW.v3.onWheelHint = wheelHint;
     if (!VW.v3.ok) { $('v3msg').hidden = false; $('v3msg').textContent = 'WebGL is not available in this browser, so the 3-D view is off. The 2-D views work as usual.'; }
   }
+  if (VW.v3 && VW.v3.ok) VW.v3.setAxes(sc.ax3 === null ? null : sc.ax3 ? sc.ax3(p) : [['x'], ['y'], ['z']]);
   if (VW.v3 && L.panes.includes('3d') && (force || CUR.camFor !== sc.id)) { VW.v3.setHome(sc.cam ? sc.cam(p) : {}); VW.v3.spin = !!sc.spin; CUR.camFor = sc.id; $('spinBtn').classList.toggle('on', VW.v3.spin); }
   const cfg = (pl, o, which) => {
-    pl.axes = o.axes || 'frame'; pl.equal = o.equal !== false; pl.canPan = o.pan !== false; pl.canZoom = o.zoom !== false; pl.labels = o.labels || ['', '']; pl.tickFmt = o.tickFmt || null;
+    pl.axes = o.axes || 'frame'; pl.equal = o.equal !== false; pl.canPan = o.pan !== false; pl.canZoom = o.zoom !== false; pl.labels = o.labels || (pl.axes === 'frame' ? ['x', 'y'] : ['', '']); pl.tickFmt = o.tickFmt || null;
+    $(which === 'side' ? 'sideReset' : 'mapReset').hidden = !(pl.canPan || pl.canZoom);
     const st = () => CUR.st, pp = () => CUR.p;
     pl.handles = o.handles ? () => o.handles(st(), pp()) : null;
     pl.onDrag = o.drag ? (id, x, y, h) => { o.drag(st(), pp(), id, x, y, h); dirty(true); f3Soon(); } : null;
@@ -1555,7 +1633,7 @@ function setupStage(force) {
   };
   cfg(VW.map, L.map || {}, 'map');
   cfg(VW.side, L.side || {}, 'side');
-  applyDomains(true);
+  applyDomains(true); markRV();
   const an = sc.anim;
   $('playBtn').disabled = !an; $('stepBtn').disabled = !an; $('restartBtn').disabled = !an && !sc.init; $('endBtn').hidden = !(an === 'step' || (an === 'time' && sc.tEnd));
   $('speedBox').style.visibility = an ? '' : 'hidden';
@@ -1569,11 +1647,16 @@ function applyDomains(force) {
   if (ds && (force || ks !== CUR.sideKey)) { VW.side.size(); VW.side.setDomain(ds); CUR.sideKey = ks; }
   void sc;
 }
+let wheelT = 0;
+function wheelHint() { const t = performance.now(); if (t - wheelT < 6000) return; wheelT = t; toast('To zoom, hold Ctrl (⌘ on a Mac) while scrolling. Reset view or a double-click goes back.'); }
+function markRV() { if (!VW.map) return; $('mapReset').classList.toggle('on', !VW.map.isHome()); $('sideReset').classList.toggle('on', !VW.side.isHome()); }
 function bindStage() {
   VW.map = new Plane($('mapCv')); VW.side = new Plane($('sideCv'));
-  VW.map.onView = () => dirty(); VW.side.onView = () => dirty();
+  VW.map.onView = () => { dirty(); markRV(); }; VW.side.onView = () => { dirty(); markRV(); };
+  VW.map.onWheelHint = VW.side.onWheelHint = wheelHint;
+  $('mapReset').onclick = () => VW.map.resetView(); $('sideReset').onclick = () => VW.side.resetView();
   $('viewSeg').onclick = (e) => { const b = e.target.closest('.seg-b'); if (!b) return; S.view[CUR.sc.id] = b.dataset.v; setupStage(false); dirty(true); saveHash(); };
-  document.querySelectorAll('#pane3d .v3tools .btn').forEach((b) => (b.onclick = () => VW.v3 && VW.v3.view(b.dataset.view)));
+  document.querySelectorAll('#pane3d [data-view]').forEach((b) => (b.onclick = () => VW.v3 && VW.v3.view(b.dataset.view)));
   $('spinBtn').onclick = () => { if (!VW.v3) return; VW.v3.spin = !VW.v3.spin; $('spinBtn').classList.toggle('on', VW.v3.spin); };
   $('hintX').onclick = () => { $('hint').hidden = true; lsSet('mse-hint', '1'); };
   if (lsGet('mse-hint')) $('hint').hidden = true;
@@ -1644,10 +1727,12 @@ function render() {
   applyDomains(false);
   if (CUR.panes.includes('map') && L.map && L.map.draw) VW.map.paint((c, pl, T) => L.map.draw(c, pl, st, p, T));
   if (CUR.panes.includes('side') && L.side && L.side.draw) VW.side.paint((c, pl, T) => L.side.draw(c, pl, st, p, T));
+  if (CUR.panes.includes('3d') && VW.v3 && VW.v3.ok) VW.v3.setAxes(sc.ax3 === null ? null : sc.ax3 ? sc.ax3(p) : [['x'], ['y'], ['z']]);
   if (CUR.panes.includes('3d') && VW.v3 && VW.v3.ok && sc.d3) { try { sc.d3(VW.v3, st, p, T0()); } catch (e) { console.error(e); } VW.v3.need = true; }
   let hud = ''; try { hud = sc.hud ? sc.hud(st, p) : ''; } catch (e) { console.error(e); }
   $('hud').innerHTML = hud; $('hud').hidden = !hud;
   let lg = ''; try { lg = sc.legend ? sc.legend(st, p) : ''; } catch (e) { console.error(e); }
+  if (CUR.panes.includes('3d') && sc.ax3) { try { const a = sc.ax3(p); if (a.some((x) => x[1])) lg += `<span class="ax3">3-D axes: ${a.map((x, i) => `<i class="lg-sw" style="border-color:${['#d24a3c', '#3a9d5d', '#3d7dd8'][i]};width:14px"></i><b>${x[0]}</b>${x[1] ? ' = ' + x[1] : ''}`).join(' · ')}</span>`; } catch (e) { console.error(e); } }
   $('legend').innerHTML = lg;
 }
 function updStatus() {
@@ -1666,8 +1751,9 @@ function updFig2() {
   $('c1t').textContent = (ch.c1 && ch.c1.title) || '';
   chartInto('ch1', 'cleg', 'ch1r', ch.c1 && ch.c1.series && ch.c1.series.length ? ch.c1 : null, 'a');
   $('c2t').textContent = (ch.c2 && ch.c2.title) || '';
-  chartInto('ch2', 'cleg2', 'ch2r', ch.c2 && ch.c2.series && ch.c2.series.length ? Object.assign({ h: 230 }, ch.c2) : null, 'b');
+  chartInto('ch2', 'cleg2', 'ch2r', ch.c2 && ch.c2.series && ch.c2.series.length ? Object.assign({ w: 560, h: 270 }, ch.c2) : null, 'b');
   $('notes').innerHTML = notes;
+  $('ch2').closest('.f2row').classList.toggle('solo', !(ch.c2 && ch.c2.series && ch.c2.series.length));
 }
 function theoryHTML(th) {
   const ax = th.ax && th.ax.length ? `<h3 class="h" style="margin-top:14px">${th.axTitle || 'Axioms checked with your numbers'}</h3><div class="tscroll"><table class="ktab ax"><tr><th>Axiom</th><th>Statement</th><th>With your numbers</th><th></th></tr>${th.ax.map((a) => `<tr><td>${a[0]}</td><td class="st">${a[1]}</td><td class="v">${a[2]}</td><td class="${a[3] === true ? 'ok' : a[3] === false ? 'bad' : 'na'}">${a[3] === true ? '✓ holds' : a[3] === false ? '✗ fails' : a[3] || ''}</td></tr>`).join('')}</table></div>` : '';
@@ -1731,7 +1817,7 @@ function bindTop() {
   $('repBtn').onclick = () => $('fig5').scrollIntoView({ behavior: 'smooth' });
   $('playBtn').onclick = () => { const sc = CUR.sc; if (!sc.anim) return; if (CUR.st.done) { restart(true); return; } PLAY = !PLAY; updPlay(); if (!PLAY) updFig3(); dirty(); };
   $('stepBtn').onclick = stepOnce;
-  $('restartBtn').onclick = () => restart();
+  $('restartBtn').onclick = () => restart(PLAY);
   $('endBtn').onclick = runToEnd;
   const sp = $('speed'); sp.value = S.speed; sp.oninput = () => { S.speed = +sp.value; updSpeedLabel(); }; updSpeedLabel();
   $('csvBtn').onclick = () => { const sc = CUR.sc; const csv = sc.csv ? sc.csv(CUR.st, CUR.p) : 'quantity,value,detail\n' + (sc.tiles ? sc.tiles(CUR.st, CUR.p) : []).map((t) => [t.l, t.v, t.s || ''].map((x) => '"' + String(x).replace(/<[^>]+>/g, '').replace(/"/g, '""') + '"').join(',')).join('\n'); download(`spaces-${sc.id}.csv`, csv, 'text/csv'); };
@@ -1744,6 +1830,8 @@ function bindTop() {
     else if (e.key === 'r' || e.key === 'R') restart();
     else if (e.key === 'e' || e.key === 'E') runToEnd();
   });
+  /* a focused button would otherwise be clicked again when Space is released (Restart right after Play) */
+  document.addEventListener('keyup', (e) => { if (e.key === ' ' && !e.target.closest('input, textarea, select')) e.preventDefault(); });
 }
 function applyCase(c) {
   S.pp[c.sid] = Object.assign({}, c.p || {});
@@ -1994,6 +2082,7 @@ function glueWalk(st, kind, dt) {
   if (st.trail.length > 4000) st.trail.splice(0, st.trail.length - 4000);
 }
 scene({
+  ax3: null,
   id: 'glue', fam: 'top', name: 'Surfaces glued from a square', title: 'Quotient spaces: gluing the edges of a square',
   blurb: 'Glue opposite edges of a square, matching the arrows, and you get a cylinder, a Möbius strip, a torus, a Klein bottle, a sphere or the projective plane. Play folds the square in 3-D while a small walker with a flag crosses the glued edges: on a non-orientable surface it comes back mirror-reversed.',
   params: [
@@ -2260,6 +2349,7 @@ function hcPos(w, n, ang) {
 const HC_CODES = { none: 'none', rep: 'repetition code {00…0, 11…1}', even: 'even-weight code (all words of even weight)' };
 function hcCode(kind, n) { if (kind === 'rep') return [0, (1 << n) - 1]; if (kind === 'even') return range(1 << n).filter((w) => hamW(w) % 2 === 0); return []; }
 scene({
+  ax3: null,
   id: 'hamming', fam: 'met', name: 'The Hamming cube', title: 'Binary words with the Hamming distance',
   blurb: 'Words of <i>n</i> bits are the corners of an <i>n</i>-dimensional cube. The Hamming distance counts the bits in which two words differ: the number of edges on a shortest path. Balls are the error patterns a code can correct. For <i>n</i> ≥ 4 Play turns the hypercube in four and more dimensions.',
   params: [
@@ -2800,6 +2890,7 @@ const isPrime = (n) => n > 1 && range(n - 2).every((i) => n % (i + 2) !== 0);
 const modp = (a, p) => ((a % p) + p) % p;
 function ffLines(p) { const dirs = [[0, 1]].concat(range(p).map((m) => [1, m])); return dirs.map((d) => { const pts = []; const seen = new Set(); for (let k = 0; k < p; k++) { const q = [modp(k * d[0], p), modp(k * d[1], p)], key = q[0] * p + q[1]; if (!seen.has(key)) { seen.add(key); pts.push(q); } } return { d, pts }; }); }
 scene({
+  ax3: null,
   id: 'finite', fam: 'vec', name: 'Vector spaces over finite fields', title: 'The plane over 𝔽ₚ: a finite geometry',
   blurb: 'Over the field 𝔽ₚ = {0, 1, …, p − 1} (arithmetic mod a prime p) the plane 𝔽ₚ² has p² points. Its lines through 0 are the 1-dimensional subspaces: there are exactly p + 1, each with p points, and they wrap around. On a torus the wrapping is visible. Try a non-prime modulus: ℤ₄ and ℤ₆ are not fields, and the “lines” break.',
   params: [
@@ -2864,6 +2955,7 @@ const ballArea2 = (p) => (4 * gammaF(1 + 1 / p) ** 2) / gammaF(1 + 2 / p);
 
 /* ---------- unit balls of the lp norms ---------- */
 scene({
+  ax3: () => [['x₁', 'first coordinate'], ['x₂', 'second coordinate'], ['x₃', 'third coordinate']],
   id: 'pball', fam: 'nrm', name: 'Unit balls of the ℓᵖ norms', title: 'The shape of “length one”',
   blurb: 'Each norm has a unit ball {‖<i>x</i>‖ ≤ 1}. For ‖<i>x</i>‖<sub>p</sub> = (Σ|<i>x<sub>i</sub></i>|<sup>p</sup>)<sup>1/p</sup> it is an octahedron at <i>p</i> = 1, a sphere at <i>p</i> = 2 and a cube as <i>p</i> → ∞. Play sweeps <i>p</i>. Below <i>p</i> = 1 the ball caves in and the triangle inequality fails: no longer a norm. The wireframe is the dual ball, for the exponent <i>q</i> with 1/<i>p</i> + 1/<i>q</i> = 1.',
   params: [
@@ -3181,7 +3273,7 @@ scene({
     return [{ l: '‖u‖<sub>L²</sub>', v: fmtN(I.L2, 5), s: 'u itself is square-integrable' }, { l: '‖u′‖<sub>L²</sub>', v: I.div2 || !m2 ? '∞' : fmtN(I.D2, 5), s: `‖u‖<sub>H¹</sub> = ${I.div2 || !m2 ? '∞' : fmtN(Math.hypot(I.L2, I.D2), 5)}` }, { l: `In W¹·ᵖ, p = ${fmtN(p.p, 3)}?`, v: ch(mp), s: `‖u′‖<sub>Lᵖ</sub> = ${mp ? fmtN(I.Dp, 4) : '∞'}` }, { l: 'In H¹ / Lipschitz W¹·∞?', v: `${ch(m2)} ${ch(mi)}`, s: p.fn === 'user' ? (I.jump ? 'a jump was detected' : 'estimated by refining the grid') : F.tag }];
   },
   charts(st, p) {
-    if (p.mode === 'fem') { const H = st.hist; return { c1: { title: 'Error versus number of elements (log–log): H¹ error ∝ h, L² error ∝ h²', series: [{ name: 'L² error', color: C0, data: H.map((h) => [h[0], h[1]]), dots: false }, { name: 'H¹ error', color: C1, data: H.map((h) => [h[0], h[2]]) }, { name: 'slope −1', color: T0().ink3, dash: '4 4', data: [[2, H[0][2]], [1024, (H[0][2] * 2) / 1024]] }, { name: 'slope −2', color: T0().ink3, dash: '2 4', data: [[2, H[0][1]], [1024, (H[0][1] * 4) / 1024 ** 2]] }], xlog: true, ylog: true, xlab: 'number of elements n', ylab: 'error' } }; }
+    if (p.mode === 'fem') { const H = st.hist, n0 = H[0][0], nL = Math.max(4, last(H)[0]); return { c1: { title: H.length < 2 ? 'Error versus number of elements (log–log). Press Play to refine the mesh' : 'Error versus number of elements (log–log): each doubling halves the H¹ error and quarters the L² error', series: [{ name: 'H¹ error |u − u_h|', color: C1, marks: true, data: H.map((h) => [h[0], h[2]]) }, { name: 'L² error ‖u − u_h‖', color: C0, marks: true, data: H.map((h) => [h[0], h[1]]) }, { name: 'reference ∝ 1/n (slope −1)', color: C1, dash: '6 4', w: 1.4, op: 0.7, data: [[n0, H[0][2]], [nL, (H[0][2] * n0) / nL]] }, { name: 'reference ∝ 1/n² (slope −2)', color: C0, dash: '2 4', w: 1.4, op: 0.7, data: [[n0, H[0][1]], [nL, (H[0][1] * n0 * n0) / (nL * nL)]] }], xlog: true, ylog: true, x0: 1.5, x1: 1500, xlab: 'number of elements n = 1/h', ylab: 'error (log scale)' } }; }
     if (p.mode === 'seq') { const H = st.hist; return { c1: { title: 'Distance to the limit (log scale)', series: [{ name: '‖uₙ − u‖ in L²', color: C0, data: H.map((h) => [h[0], h[1]]) }, { name: 'sup |uₙ − u|', color: C2, data: H.map((h) => [h[0], h[4]]) }].concat(SOBS[p.seq].Ld ? [{ name: '‖uₙ′ − u′‖ in L²', color: C1, data: H.map((h) => [h[0], h[3]]) }] : []), ylog: true, xlab: 'n', ylab: 'distance' }, c2: { title: 'Size of the derivative ‖uₙ′‖ in L²', series: [{ name: '‖uₙ′‖', color: C1, data: H.map((h) => [h[0], h[2]]) }], y0: 0, xlab: 'n', ylab: '‖uₙ′‖' } }; }
     const sw = st.sweep; if (!sw.length) return { c1: { title: 'Press Play to sweep p from 1 to 8 and watch ‖u′‖ in Lᵖ', series: [] } };
     return { c1: { title: '‖u′‖ in Lᵖ as p grows (a gap means the integral diverges: u ∉ W¹·ᵖ)', series: [{ name: '‖u′‖ in Lᵖ', color: C1, data: sw.map((s) => [s[0], s[1]]) }, { name: '‖u‖ in Lᵖ', color: C0, data: sw.map((s) => [s[0], s[2]]) }], x0: 1, x1: 8, y0: 0, xlab: 'p', ylab: 'norm' } };
@@ -3390,6 +3482,7 @@ function gsData(V) {
   return { u, w, R, P };
 }
 scene({
+  ax3: () => [['x', ''], ['y', ''], ['z', '']],
   id: 'gs3', fam: 'hil', name: 'Gram–Schmidt in ℝ³', title: 'Gram–Schmidt: from any basis to an orthonormal one',
   blurb: 'Take three vectors, subtract from each its projections on the directions already found, and normalise. Play shows each projection and subtraction; the result is an orthonormal basis and the factorisation <i>V</i> = <i>QR</i>.',
   params: [
@@ -3467,6 +3560,7 @@ function lsFit(pts, deg) {
   return { X, y, b, yh, r, d, n };
 }
 scene({
+  ax3: null,
   id: 'proj', fam: 'hil', name: 'Projection and least squares', title: 'Least squares is an orthogonal projection',
   blurb: 'Fitting a line to <i>n</i> data points means projecting the data vector <i>y</i> ∈ ℝⁿ onto the plane spanned by the columns 1 and <i>x</i>. The residual is orthogonal to that plane and Pythagoras splits ‖<i>y</i>‖². The 3-D view shows this exactly, in the three dimensions that contain 1, <i>x</i> and <i>y</i>.',
   params: [
@@ -3661,6 +3755,7 @@ function qEvolve(s, m, ang) { // U = cos(a/2) I − i sin(a/2) m·σ
   return [Cx.add(Cx.sc(s[0], c), mi(ms0)), Cx.add(Cx.sc(s[1], c), mi(ms1))];
 }
 scene({
+  ax3: () => [['x', '⟨σˣ⟩ (|+⟩ points this way)'], ['y', '⟨σʸ⟩ (|+i⟩)'], ['z', '⟨σᶻ⟩ (|0⟩ at the top)']],
   id: 'qubit', fam: 'hil', name: 'The qubit: ℂ² and the Bloch sphere', title: 'A two-dimensional complex Hilbert space',
   blurb: 'A qubit lives in ℂ² with ⟨<i>u</i>|<i>v</i>⟩ = <i>ū</i>₀<i>v</i>₀ + <i>ū</i>₁<i>v</i>₁. Unit vectors up to a phase form a sphere (the Bloch sphere): orthogonal states sit at opposite poles, and |⟨χ|ψ⟩|² is a measurement probability. Play runs a Hamiltonian: the state precesses about its axis.',
   params: [
@@ -3746,6 +3841,7 @@ function wvCoef(p) { const c = [p.c1, p.c2, p.c3, p.c4, p.c5], s = Math.sqrt(c.r
 function wvPsi(B, a, t) { const re = new Float64Array(WV_M), im = new Float64Array(WV_M); for (let n = 0; n < 5; n++) { if (!a[n][0] && !a[n][1]) continue; const z = Cx.mul(a[n], [Math.cos(B.E[n] * t), -Math.sin(B.E[n] * t)]), ph = B.phi[n]; for (let i = 0; i < WV_M; i++) { re[i] += z[0] * ph[i]; im[i] += z[1] * ph[i]; } } return { re, im }; }
 function wvStats(B, P) { let n2 = 0, mx = 0, mx2 = 0; for (let i = 0; i < WV_M; i++) { const d = P.re[i] ** 2 + P.im[i] ** 2, w = B.h * (i === 0 || i === WV_M - 1 ? 0.5 : 1); n2 += w * d; mx += w * d * B.xs[i]; mx2 += w * d * B.xs[i] ** 2; } return { n2, mx, sx: Math.sqrt(Math.max(0, mx2 - mx * mx)) }; }
 scene({
+  ax3: () => [['x', 'position x'], ['Re', 'Re ψ(x)'], ['Im', 'Im ψ(x)']],
   id: 'wave', fam: 'hil', name: 'Quantum states in L²', title: 'A wave packet as a vector in L²',
   blurb: 'The state of a particle is a unit vector ψ in L². Expand it in the orthonormal eigenbasis of the energy, ψ = Σ <i>a<sub>n</sub></i>φ<sub>n</sub>; each coordinate turns with its own frequency <i>E<sub>n</sub></i>, so the packet sloshes while its norm stays exactly 1. The 3-D view draws ψ(<i>x</i>) as a curve in (<i>x</i>, Re ψ, Im ψ).',
   params: [
@@ -3907,6 +4003,7 @@ function tpInfo(psi) {
   return { rA: bl(rhoA), rB: bl(rhoB), rhoA, rhoB, det, C, l1, l2, S, T, chsh, nrm: tpInner(c, c)[0] };
 }
 scene({
+  ax3: () => [['x', '⟨σˣ⟩ of each qubit'], ['y', '⟨σʸ⟩'], ['z', '⟨σᶻ⟩ (|0⟩ at the top)']],
   id: 'tensor', fam: 'hil', name: 'Tensor products: two qubits ℂ² ⊗ ℂ²', title: 'Composite systems and entanglement',
   blurb: 'Two quantum systems together live in the <b>tensor product</b> of their Hilbert spaces, not in the direct sum: ℂ² ⊗ ℂ² is 4-dimensional, with basis |00⟩, |01⟩, |10⟩, |11⟩. Most of its vectors are <b>entangled</b>: they cannot be written as |<i>a</i>⟩ ⊗ |<i>b</i>⟩. Then each qubit on its own is in a mixed state, and its Bloch vector shrinks inside the ball. Play couples the two qubits and watches entanglement grow and fade.',
   params: [
@@ -3941,12 +4038,12 @@ scene({
       pl.text(c, 0.1, -2.8, `det C = ${fmtC(I.det, 3).replace(/<[^>]+>/g, '')}  (0 ⇔ product state)`, { font: '12px "STIX Two Text", serif', col: T.ink2 });
       const bars = [['Schmidt λ₁', I.l1, 1, C2], ['Schmidt λ₂', I.l2, 1, C2], ['concurrence', I.C, 1, C1], ['entropy (bits)', I.S, 1, C4], ['CHSH max', I.chsh, 2 * Math.SQRT2, C3]];
       bars.forEach(([lab, v, mx, col], i) => { const y = 1.75 - i * 0.62, x0 = 4.45, w = 2.9; pl.text(c, 3.75, y + 0.26, lab, { font: '11.5px Archivo, sans-serif', col: T.ink2 }); c.fillStyle = rgba(col, 0.85); c.fillRect(pl.sx(x0), pl.sy(y + 0.13), pl.sx(x0 + (w * v) / mx) - pl.sx(x0), pl.sy(y - 0.13) - pl.sy(y + 0.13)); c.strokeStyle = T.rule2; c.lineWidth = 1; c.strokeRect(pl.sx(x0), pl.sy(y + 0.13), pl.sx(x0 + w) - pl.sx(x0), pl.sy(y - 0.13) - pl.sy(y + 0.13)); pl.text(c, x0 - 0.05, y, fmtN(v, 3), { font: '12px "STIX Two Text", serif', col: T.ink, align: 'right' }); if (lab === 'CHSH max') { const xb = x0 + (w * 2) / mx; pl.seg(c, xb, y - 0.24, xb, y + 0.24, T.red, 1.6); pl.text(c, xb, y - 0.4, 'classical limit 2', { font: '10.5px Archivo, sans-serif', col: T.red, align: 'center' }); } });
-      const ent = I.C > 1e-3; pl.text(c, 3.75, -1.65, ent ? (I.chsh > 2 + 1e-6 ? 'entangled, and it violates Bell’s inequality' : 'entangled') : 'a product state: not entangled', { font: '650 12.5px Archivo, sans-serif', col: ent ? T.blue : T.ink3 });
+      const ent = I.C > 1e-3; pl.text(c, 3.75, -1.65, ent ? (I.chsh > 2 + 1e-6 ? 'entangled · violates Bell' : 'entangled') : 'product state: not entangled', { font: '650 12.5px Archivo, sans-serif', col: ent ? T.blue : T.ink3 });
       pl.text(c, 3.75, -2.15, `|r_A| = ${fmtN(norm(I.rA), 4)}, |r_B| = ${fmtN(norm(I.rB), 4)}`, { font: '12px "STIX Two Text", serif', col: T.ink2 });
       pl.text(c, 3.75, -2.6, 'equal lengths: the Schmidt coefficients', { font: '11px Archivo, sans-serif', col: T.ink3 });
       pl.text(c, 3.75, -3.05, 'of A and B are the same', { font: '11px Archivo, sans-serif', col: T.ink3 });
     } } }),
-  cam: () => ({ th: -1.35, ph: 0.28, r: 9.8 }),
+  cam: () => ({ th: -1.45, ph: 0.25, r: 12.5 }),
   d3(V, st, p, T) {
     const off = [[-1.4, 0, 0], [1.4, 0, 0]], wc = isDark() ? 0xb9cbe8 : 0x445047;
     if (V.setKey('tp' + isDark())) {
@@ -4538,6 +4635,7 @@ function geoArc(c, pl, a, b, toS, newPath) {
 }
 function triAngles(P) { const tang = (a, b) => { const C = orthoCircle(a, b); if (!C) return unit([b[0] - a[0], b[1] - a[1]]); let t = [-(a[1] - C.c[1]), a[0] - C.c[0]]; if (t[0] * (b[0] - a[0]) + t[1] * (b[1] - a[1]) < 0) t = [-t[0], -t[1]]; return unit(t); }; return range(3).map((i) => { const a = P[i], t1 = tang(a, P[(i + 1) % 3]), t2 = tang(a, P[(i + 2) % 3]); return Math.acos(clamp(t1[0] * t2[0] + t1[1] * t2[1], -1, 1)); }); }
 scene({
+  ax3: () => [['x', ''], ['y', ''], ['z', 'x² + y² − z² = −1']],
   id: 'hyper', fam: 'man', name: 'The hyperbolic plane', title: 'Constant negative curvature: Poincaré disk, half-plane and hyperboloid',
   blurb: 'In the hyperbolic plane (curvature −1) triangles have angle sums below 180° and area π − (A + B + C). The Poincaré disk squeezes the infinite plane into a disk: all tiles of the regular tiling {p, q} are congruent, they only look smaller near the rim. Play glides through the plane with a hyperbolic isometry. The 3-D view lifts the same tiling to the hyperboloid.',
   params: [
@@ -4843,6 +4941,7 @@ function szRay(b, D = 45) {
 }
 const szVeff = (r, L) => (1 - 2 / r) * (1 + (L * L) / (r * r));
 scene({
+  ax3: () => [['x', 'x / M'], ['y', 'y / M'], ['z', 'embedding height (curvature of space)']],
   id: 'schwarz', fam: 'man', name: 'Schwarzschild spacetime: a black hole', title: 'Curved spacetime: orbits and light around a mass',
   blurb: 'Outside a spherical mass <i>M</i>, general relativity gives the <b>Schwarzschild metric</b> d<i>s</i>² = −(1 − 2<i>M</i>/<i>r</i>) d<i>t</i>² + d<i>r</i>²/(1 − 2<i>M</i>/<i>r</i>) + <i>r</i>² dΩ² (units <i>G</i> = <i>c</i> = 1). Planets and light follow its geodesics. Orbits no longer close: they precess (Mercury’s 43″ per century), light bends by 4<i>M</i>/<i>b</i>, light can circle at <i>r</i> = 3<i>M</i>, and nothing comes back from inside the horizon <i>r</i> = 2<i>M</i>. The 3-D view shows the curved geometry of space (Flamm’s paraboloid).',
   params: [
@@ -4870,13 +4969,13 @@ scene({
       read: (st, pp, x, y) => { const r = Math.hypot(x, y); return r > 2 ? `r = ${fmtN(r, 4)} M, clock rate √(1 − 2M/r) = <b>${fmtN(Math.sqrt(1 - 2 / r), 4)}</b>` : 'inside the horizon'; },
       draw(c, pl, st, pp, T) {
         const d = pl.dom; pl.gridLines(c, pp.kind === 'light' ? 4 : niceTicks(0, st.R, 5)[1] || 5, T.rule, 1);
-        pl.circle(c, 0, 0, 3, rgba(C1, 0.9), 1.4, null, [5, 4]); pl.mtext(c, 0, 3, 'photon sphere 3M', C1, { dy: -9, align: 'center', size: 12 });
-        if (pp.kind === 'orbit') { pl.circle(c, 0, 0, 6, rgba(C2, 0.9), 1.2, null, [2, 4]); pl.mtext(c, 6 * Math.SQRT1_2, -6 * Math.SQRT1_2, 'ISCO 6M', C2, { dx: 6, dy: 6, size: 12 }); }
-        pl.circle(c, 0, 0, 2, T.ink, 1.4, isDark() ? '#000000' : '#111a14'); pl.mtext(c, 0, -2, 'horizon 2M', T.ink2, { dy: 14, align: 'center', size: 12 });
+        pl.circle(c, 0, 0, 3, rgba(C1, 0.9), 1.4, null, [5, 4]);
+        if (pp.kind === 'orbit') pl.circle(c, 0, 0, 6, rgba(C2, 0.9), 1.2, null, [2, 4]);
+        pl.circle(c, 0, 0, 2, T.ink, 1.4, isDark() ? '#000000' : '#111a14');
         if (pp.kind === 'light') {
           const toXY = (r) => r.pts; if (pp.fan) for (const ry of st.rays) { const q = toXY(ry).slice(0, st.k); pl.line(c, q, ry.fate === 'captured' ? rgba(C3, 0.5) : rgba(isDark() ? '#ffcd86' : '#c9a227', 0.7), 1.1); }
           const q = st.main.pts.slice(0, st.k); pl.line(c, q, C0, 2.6); if (q.length) { const e = last(q); pl.dot(c, e[0], e[1], 5, C0, T.field, 1.4); }
-          pl.seg(c, d.x0, pp.b, -8, pp.b, rgba(C0, 0.5), 1, [3, 4]); pl.mtext(c, d.x0, pp.b, `b = ${fmtN(pp.b, 3)}`, C0, { dx: 6, dy: -9, size: 12 });
+          pl.seg(c, d.x0, pp.b, -8, pp.b, rgba(C0, 0.5), 1, [3, 4]);
           return;
         }
         const xy = (q) => [q[0] * Math.cos(q[1]), q[0] * Math.sin(q[1])], k = Math.min(st.k, st.gr.pts.length), gp = st.gr.pts.slice(0, k).map(xy);
@@ -4900,7 +4999,7 @@ scene({
     if (p.kind === 'light') return `<span>deflection<b>${st.main.fate === 'captured' ? 'captured' : fmtN((st.main.defl * 180) / Math.PI, 4) + '°'}</b></span><span>weak field 4M/b<b>${fmtN((4 / p.b) * (180 / Math.PI), 4)}°</b></span>`;
     const k = Math.min(st.k, st.gr.pts.length) - 1, r = st.gr.pts[k][0]; return `<span>r<b>${fmtN(r, 4)} M</b></span><span>static clock rate<b>${r > 2 ? fmtN(Math.sqrt(1 - 2 / r), 4) : '0'}</b></span>`;
   },
-  legend: (st, p) => p.kind === 'light' ? '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>highlighted ray</span><span><i class="lg-sw" style="border-color:#c9a227"></i>escaping rays</span><span><i class="lg-sw" style="border-color:#d24a3c"></i>captured rays (b &lt; 3√3 M)</span><span><i class="lg-sw" style="border-style:dashed;border-color:#e0892b"></i>photon sphere r = 3M</span>' : '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>geodesic of the Schwarzschild metric</span><span><i class="lg-sw" style="border-style:dashed;border-color:var(--ink-3)"></i>Newtonian orbit, same r₀ and L</span><span><i class="lg-dot" style="background:#8b5fc7"></i>periapses: they advance</span><span><i class="lg-sw" style="border-style:dotted;border-color:#3a9d5d"></i>innermost stable circular orbit r = 6M</span>',
+  legend: (st, p) => '<span><i class="lg-dot" style="background:#111a14;border:1px solid var(--ink-2)"></i>black hole: horizon r = 2M</span>' + (p.kind === 'light' ? '<span><i class="lg-sw" style="border-color:#3d7dd8"></i>highlighted ray (thin dashed: its impact parameter b)</span><span><i class="lg-sw" style="border-color:#c9a227"></i>escaping rays</span><span><i class="lg-sw" style="border-color:#d24a3c"></i>captured rays (b &lt; 3√3 M)</span><span><i class="lg-sw" style="border-style:dashed;border-color:#e0892b"></i>photon sphere r = 3M</span>' : '<span><i class="lg-sw" style="border-style:dashed;border-color:#e0892b"></i>photon sphere r = 3M</span><span><i class="lg-sw" style="border-color:#3d7dd8"></i>geodesic of the Schwarzschild metric</span><span><i class="lg-sw" style="border-style:dashed;border-color:var(--ink-3)"></i>Newtonian orbit, same r₀ and L</span><span><i class="lg-dot" style="background:#8b5fc7"></i>periapses: they advance</span><span><i class="lg-sw" style="border-style:dotted;border-color:#3a9d5d"></i>innermost stable circular orbit r = 6M</span>'),
   tiles(st, p) {
     if (p.kind === 'light') { const m = st.main; return [{ l: 'Fate of the ray', v: m.fate === 'captured' ? '<span class="chip bad">captured</span>' : '<span class="chip ok">escapes</span>', s: `critical b = 3√3 M = ${fmtN(3 * Math.sqrt(3), 5)} M` }, { l: 'Deflection angle', v: m.fate === 'captured' ? '–' : fmtN((m.defl * 180) / Math.PI, 5) + '°', s: `weak-field 4M/b = ${fmtN((4 / p.b) * (180 / Math.PI), 5)}°` }, { l: 'Closest approach', v: fmtN(Math.min(...m.pts.map((a) => Math.hypot(a[0], a[1]))), 5) + ' M', s: 'the photon sphere is at 3M' }, { l: 'Sun (M = 1.48 km, b = R☉)', v: '1.75″', s: 'Eddington’s 1919 eclipse test' }]; }
     const E2 = szVeff(p.r0, p.L), g = st.gr, per = g.peri.length > 1 ? (g.peri[1] - g.peri[0] - TAU) : NaN, pred = (6 * Math.PI) / (p.L * p.L);
@@ -4959,6 +5058,7 @@ function zerosPoles(f, box) {
 }
 function winding(f, c, r, N = 1440) { let s = 0, prev = Cx.arg(f([c[0] + r, c[1]])); for (let k = 1; k <= N; k++) { const a = (k / N) * TAU, cur = Cx.arg(f([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)])); s += wrapPi(cur - prev); prev = cur; } return s / TAU; }
 scene({
+  ax3: () => [['Re', 'Re z'], ['Im', 'Im z'], ['h', 'height log(1 + |f(z)|)']],
   id: 'domain', fam: 'cpx', name: 'Domain colouring of complex functions', title: 'Seeing a complex function: colour is the argument, rings are the modulus',
   blurb: 'A complex function maps the plane ℂ to itself, so its graph lives in four dimensions. Domain colouring paints each point <i>z</i> by the value <i>f</i>(<i>z</i>): hue = argument, rings = powers of 2 in |<i>f</i>|. Zeros are where all colours meet anticlockwise, poles where they meet clockwise. The argument principle counts them: the winding of <i>f</i> around a circle equals zeros − poles inside. Type any formula in <i>z</i>.',
   params: [
@@ -5264,6 +5364,7 @@ const ATT = {
 };
 const rk4_3 = (F, x, h, p) => { const k1 = F(x, p), k2 = F(vaxpy(x, h / 2, k1), p), k3 = F(vaxpy(x, h / 2, k2), p), k4 = F(vaxpy(x, h, k3), p); return x.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); };
 scene({
+  ax3: () => [['x', 'state variable x'], ['y', 'state variable y'], ['z', 'state variable z']],
   id: 'lorenz', fam: 'dyn', name: 'Strange attractors in 3-D', title: 'Chaos in a three-dimensional phase space',
   blurb: 'Lorenz’s model of convection has a 3-D phase space. Volumes shrink everywhere, so all states fall onto an attractor of zero volume, yet nearby states separate exponentially: a <b>strange attractor</b> with fractal dimension ≈ 2.06. Two trajectories start a millionth apart; watch them agree, then part ways. The chart’s slope is the Lyapunov exponent.',
   params: [
@@ -5315,6 +5416,7 @@ function dpAcc(s, g = 9.81) { const [t1, t2, w1, w2] = s, d = t1 - t2, den = 3 -
 const dpRK = (s, h) => { const k1 = dpAcc(s), k2 = dpAcc(vaxpy(s, h / 2, k1)), k3 = dpAcc(vaxpy(s, h / 2, k2)), k4 = dpAcc(vaxpy(s, h, k3)); return s.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); };
 const dpE = (s, g = 9.81) => { const [t1, t2, w1, w2] = s; return w1 * w1 + 0.5 * w2 * w2 + w1 * w2 * Math.cos(t1 - t2) - 2 * g * Math.cos(t1) - g * Math.cos(t2); };
 scene({
+  ax3: null,
   id: 'dpend', fam: 'dyn', name: 'Double pendulum on a torus', title: 'Configuration space T² = S¹ × S¹',
   blurb: 'A double pendulum is described by two angles, each living on a circle. Its configuration space is therefore a torus S¹ × S¹, and its motion is a curve on that torus (its phase space, with the two angular velocities, is 4-dimensional). Play swings the pendulum and traces (θ₁, θ₂) on the torus and on the flat square with opposite edges glued. A twin started 0.001 rad away soon parts company: chaos.',
   params: [
@@ -5427,6 +5529,7 @@ function hamStep(S, kind, z, h) {
 function hamJac(S, kind, z, h) { const e = 1e-6, a = hamStep(S, kind, [z[0] + e, z[1]], h), b = hamStep(S, kind, [z[0] - e, z[1]], h), c = hamStep(S, kind, [z[0], z[1] + e], h), d = hamStep(S, kind, [z[0], z[1] - e], h); return [[(a[0] - b[0]) / (2 * e), (c[0] - d[0]) / (2 * e)], [(a[1] - b[1]) / (2 * e), (c[1] - d[1]) / (2 * e)]]; }
 const omega = (u, v) => u[0] * v[1] - u[1] * v[0];
 scene({
+  ax3: () => [['q', 'position'], ['p', 'momentum'], ['H', 'energy H(q, p)']],
   id: 'hamilton', fam: 'dyn', name: 'Hamiltonian phase space', title: 'Symplectic geometry: the space where classical mechanics lives',
   blurb: 'In Hamiltonian mechanics a state is a point (<i>q</i>, <i>p</i>) of position and momentum, and the energy <i>H</i> generates the motion through Hamilton’s equations <i>q̇</i> = ∂<i>H</i>/∂<i>p</i>, <i>ṗ</i> = −∂<i>H</i>/∂<i>q</i>. The phase space carries a <b>symplectic form</b> ω = d<i>p</i> ∧ d<i>q</i> that measures oriented area, and the flow preserves it exactly. Play runs a numerical integrator: symplectic methods keep the area of the purple blob and keep the orbit on its energy level for ever; ordinary methods let both drift. The 3-D view lifts the orbit onto the energy surface.',
   params: [
@@ -5502,6 +5605,7 @@ const rodr = (n, th) => { const [x, y, z] = n, c = Math.cos(th), s = Math.sin(th
 const axOf = (p) => { const a = (p.az * Math.PI) / 180, e = (p.el * Math.PI) / 180; return [Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)]; };
 const rotVec = (n, th) => { let t = th % TAU; if (t > Math.PI) t -= TAU; return vscale(n, t / Math.PI); };
 scene({
+  ax3: () => [['x', 'rotation vector = axis × angle'], ['y', ''], ['z', '']],
   id: 'so3', fam: 'grp', name: 'The rotation group SO(3)', title: 'All rotations of space form a 3-dimensional manifold',
   blurb: 'Every rotation is a turn by an angle θ ≤ π about an axis <i>n</i>: a point θ<i>n</i> of a ball of radius π. Turning by π about <i>n</i> or about −<i>n</i> is the same rotation, so opposite points of the boundary are glued: SO(3) ≅ ℝP³. Play turns the object steadily: the point runs to the boundary, jumps to the opposite side and returns. A full 360° turn traces a loop that cannot be shrunk to a point; a 720° turn can (the belt or plate trick). Quaternions see the difference as a sign.',
   params: [
@@ -5565,6 +5669,7 @@ const TV = (a, b) => 0.5 * a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0);
 const HEL = (a, b) => Math.sqrt(Math.max(0, 1 - a.reduce((s, v, i) => s + Math.sqrt(Math.max(0, v * b[i])), 0)));
 const DIVS = { kl: ['KL(p ‖ x)', (p, x) => KL(p, x)], rkl: ['KL(x ‖ p)', (p, x) => KL(x, p)], fr: ['Fisher–Rao distance', FR], hel: ['Hellinger distance', HEL], tv: ['Total variation', TV], euc: ['Euclidean distance', (p, x) => Math.hypot(...p.map((v, i) => v - x[i]))] };
 scene({
+  ax3: () => [['√p₁', '√(probability of outcome 1)'], ['√p₂', '√(probability of outcome 2)'], ['√p₃', '√(probability of outcome 3)']],
   id: 'simplex', fam: 'grp', name: 'The probability simplex', title: 'Distributions on three outcomes form a curved space',
   blurb: 'A probability distribution on three outcomes is a point (<i>p</i>₁, <i>p</i>₂, <i>p</i>₃) of a triangle. How far apart are two distributions? The KL divergence is not symmetric and not a metric; the <b>Fisher information metric</b> is a genuine Riemannian metric, and the map <i>p</i> ↦ √<i>p</i> turns the triangle into a piece of a sphere where Fisher–Rao geodesics are great circles. The 3-D view shows that sphere.',
   params: [
@@ -6062,29 +6167,33 @@ const TNODES = [
   { id: 'forms', n: 'Space forms', s: 'constant curvature K', x: 90, y: 440, sc: 'hyper', add: 'Riemannian manifolds of constant curvature: the sphere (K > 0), Euclidean space (K = 0) and the hyperbolic plane (K < 0).', not: 'A torus in ℝ³ has positive curvature outside and negative inside.' },
   { id: 'simp', n: 'Simplicial complex', s: 'vertices, edges, triangles', x: 400, y: 200, sc: 'homology', add: 'A space glued from points, edges and filled triangles along shared faces. Boundary matrices turn its shape into linear algebra: the Betti numbers count components and holes, and persistent homology tracks them across scales in data.', not: 'A family of sets that contains a triangle but not one of its edges is not a simplicial complex: faces of simplices must be included.' },
   { id: 'bundle', n: 'Fibre bundle', s: 'locally B × F', x: 240, y: 280, sc: 'bundle', add: 'A space that looks like a product U × F over small pieces U of a base, glued with transition functions that may twist: the Möbius band, tangent bundles, the phase space T*Q, the gauge fields of physics.', not: 'The Möbius band is locally a strip but not globally a product: every section has a zero, and its boundary is one circle instead of two.' },
-  { id: 'curv', n: 'Curved spacetime', s: 'Einstein: R_μν = 0', x: 240, y: 440, sc: 'schwarz', add: 'A Lorentzian manifold with curvature, solving Einstein’s equations. Around a mass (Schwarzschild) orbits precess, light bends and a horizon hides the interior of a black hole.', not: 'Minkowski spacetime is flat: free particles move on straight lines and light never bends.' },
-  { id: 'wass', n: 'Wasserstein space', s: 'transport distance W_p', x: 1110, y: 440, sc: 'wasser', add: 'Probability distributions with the cost of optimally moving one onto the other: a complete geodesic metric space in which the shortest path slides mass instead of fading it.', not: 'The set of distributions is convex but not a vector space (a difference of two distributions is not one), so there is no norm, only a metric.' },
+  { id: 'curv', n: 'Curved spacetime', s: 'Einstein: Rμν = 0', x: 240, y: 440, sc: 'schwarz', add: 'A Lorentzian manifold with curvature, solving Einstein’s equations. Around a mass (Schwarzschild) orbits precess, light bends and a horizon hides the interior of a black hole.', not: 'Minkowski spacetime is flat: free particles move on straight lines and light never bends.' },
+  { id: 'wass', n: 'Wasserstein space', s: 'transport distance Wₚ', x: 1110, y: 440, sc: 'wasser', add: 'Probability distributions with the cost of optimally moving one onto the other: a complete geodesic metric space in which the shortest path slides mass instead of fading it.', not: 'The set of distributions is convex but not a vector space (a difference of two distributions is not one), so there is no norm, only a metric.' },
   { id: 'tens', n: 'Tensor product', s: 'H₁ ⊗ H₂', x: 790, y: 520, sc: 'tensor', add: 'The space of a composite system: dimensions multiply, products u ⊗ v span it, and most vectors are entangled sums of products.', not: 'The Cartesian product H₁ × H₂ (the direct sum) adds dimensions and contains no entangled states.' },
   { id: 'sob', n: 'Sobolev space', s: 'weak derivatives in L²', x: 950, y: 520, sc: 'sobolev', add: 'Functions whose weak derivatives are integrable: H¹ = W¹·² is a Hilbert space with ∫uv + u′v′. Weak solutions of PDEs and finite element approximations live here.', not: 'A function with a jump is in L² but not in H¹: its weak derivative is a Dirac delta, not a function.' },
   { id: 'hil', n: 'Hilbert space', s: 'complete inner product', x: 950, y: 440, sc: 'onb', add: 'Complete and with an inner product: projections onto closed subspaces exist, orthonormal bases expand every vector, and the dual space is the space itself (Riesz).', not: 'L¹ is a Banach space but not a Hilbert space; the polynomials with the L² inner product are an inner-product space that is not complete.' },
 ];
 const TEDGES = [['set', 'top', '+ open sets'], ['set', 'vec', '+ linear structure'], ['set', 'mea', '+ σ-algebra, μ'], ['top', 'man', '+ local charts'], ['top', 'met', '+ distance'], ['man', 'smooth', '+ smooth atlas'], ['met', 'cmet', '+ completeness'], ['vec', 'nrm', '+ norm'], ['met', 'nrm', '', 1], ['mea', 'prob', 'μ(Ω) = 1'],
-  ['smooth', 'riem', '+ metric'], ['smooth', 'lor', '+ signature'], ['smooth', 'sympl', '+ ω'], ['smooth', 'lie', '+ group'], ['smooth', 'cpxp', '+ ℂ-charts'], ['nrm', 'ban', '+ complete'], ['cmet', 'ban', '', 1], ['nrm', 'ips', '+ ⟨·,·⟩'], ['ban', 'hil', '+ ⟨·,·⟩'], ['ips', 'hil', '+ complete'], ['riem', 'forms', '+ constant K'], ['prob', 'stat', '+ Fisher'], ['riem', 'stat', '', 1], ['top', 'simp', '+ simplices'], ['man', 'bundle', '+ fibre F'], ['lor', 'curv', '+ curvature'], ['prob', 'wass', '+ transport cost'], ['met', 'wass', '', 1], ['hil', 'tens', '⊗'], ['hil', 'sob', '+ weak derivative']];
+  ['smooth', 'riem', '+ metric'], ['smooth', 'lor', '+ signature'], ['smooth', 'sympl', '+ ω'], ['smooth', 'lie', '+ group'], ['smooth', 'cpxp', '+ ℂ-charts'], ['nrm', 'ban', '+ complete'], ['cmet', 'ban', '', 1], ['nrm', 'ips', '+ ⟨·,·⟩'], ['ban', 'hil', '+ ⟨·,·⟩'], ['ips', 'hil', '+ complete'], ['riem', 'forms', '+ constant K'], ['prob', 'stat', '+ Fisher'], ['riem', 'stat', '', 1, 'hide'], ['top', 'simp', '+ simplices'], ['man', 'bundle', '+ fibre F'], ['lor', 'curv', '+ curvature'], ['prob', 'wass', '+ transport cost'], ['met', 'wass', '', 1], ['hil', 'tens', '⊗'], ['hil', 'sob', '+ weak derivative']];
 const SC_NODE = { fintop: 'top', interior: 'top', glue: 'man', pmetric: 'met', hamming: 'met', edit: 'met', cauchy: 'cmet', padic: 'cmet', ifs: 'cmet', basis: 'vec', linmap: 'vec', dual: 'vec', poly: 'vec', finite: 'vec', pball: 'nrm', minkowski: 'nrm', funcs: 'ban', opnorm: 'nrm', ip2: 'ips', gs3: 'ips', proj: 'ips', onb: 'hil', qubit: 'hil', wave: 'hil', rkhs: 'hil', lebesgue: 'mea', cantor: 'mea', montecarlo: 'prob', brownian: 'prob', surface: 'riem', geodesic: 'riem', transport: 'forms', hyper: 'forms', spacetime: 'lor', domain: 'cpxp', conformal: 'cpxp', riemann: 'cpxp', projective: 'cpxp', phase: 'sympl', hamilton: 'sympl', lorenz: 'sympl', dpend: 'sympl', julia: 'cpxp', so3: 'lie', simplex: 'stat', gauss: 'stat', homology: 'simp', sobolev: 'sob', tensor: 'tens', bundle: 'bundle', schwarz: 'curv', wasser: 'wass' };
 const TN = Object.fromEntries(TNODES.map((n) => [n.id, n]));
+const TBRANCH = { top: 'top', man: 'top', smooth: 'top', riem: 'top', lor: 'top', curv: 'top', sympl: 'top', lie: 'top', cpxp: 'top', forms: 'top', bundle: 'top', simp: 'top', met: 'alg', cmet: 'alg', vec: 'alg', nrm: 'alg', ban: 'alg', ips: 'alg', hil: 'alg', sob: 'alg', tens: 'alg', mea: 'mea', prob: 'mea', stat: 'mea', wass: 'mea' };
 function ancestors(id) { const out = new Set([id]); let grow = true; while (grow) { grow = false; for (const [a, b] of TEDGES) if (out.has(b) && !out.has(a)) { out.add(a); grow = true; } } return out; }
 function buildTree() {
   const W = 142, H = 42;
-  let s = `<svg viewBox="0 0 1350 550" role="img" aria-label="Family tree of mathematical spaces"><defs><marker id="tah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="tah"/></marker><marker id="taha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="tah anc"/></marker></defs>`;
-  TEDGES.forEach(([a, b, lab, d], i) => {
-    const A = TN[a], B = TN[b], y0 = A.y + H / 2, y1 = B.y - H / 2 - 2, my = y0 + Math.min(22, (y1 - y0) / 2);
-    const path = Math.abs(A.x - B.x) < 2 ? `M${A.x} ${y0}V${y1}` : `M${A.x} ${y0}V${my}H${B.x}V${y1}`;
+  let s = `<svg viewBox="0 6 1350 552" role="img" aria-label="Family tree of mathematical spaces"><defs><marker id="tah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" class="tah"/></marker><marker id="taha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" class="tah anc"/></marker></defs>`;
+  /* connectors first (behind the boxes): down from the parent, along a shared rail, down into the child, with rounded corners */
+  const draw = (dashed) => TEDGES.forEach(([a, b, , d, hide], i) => {
+    if (!!d !== dashed || hide) return;
+    const A = TN[a], B = TN[b], y0 = A.y + H / 2, y1 = B.y - H / 2 - 1.5, my = y0 + Math.min(20, (y1 - y0) / 2), sx = Math.sign(B.x - A.x), r = Math.min(7, Math.abs(B.x - A.x) / 2, (my - y0) - 1);
+    const path = Math.abs(A.x - B.x) < 2 ? `M${A.x} ${y0}V${y1}` : `M${A.x} ${y0}V${my - r}Q${A.x} ${my} ${A.x + sx * r} ${my}H${B.x - sx * r}Q${B.x} ${my} ${B.x} ${my + r}V${y1}`;
     s += `<path class="te${d ? ' d' : ''}" data-e="${i}" d="${path}" marker-end="url(#tah)"/>`;
-    if (lab) s += `<text class="tel" data-el="${i}" x="${B.x + 5}" y="${y1 - 6}" text-anchor="start">${esc(lab)}</text>`;
   });
-  for (const n of TNODES) s += `<g class="tn" data-n="${n.id}" tabindex="0"><title>${esc(n.add)}</title><rect x="${n.x - W / 2}" y="${n.y - H / 2}" width="${W}" height="${H}" rx="4"/><text class="t" x="${n.x}" y="${n.y - 3}">${esc(n.n)}</text><text class="s" x="${n.x}" y="${n.y + 13}">${esc(n.s)}</text></g>`;
+  draw(true); draw(false);
+  for (const n of TNODES) s += `<g class="tn br-${TBRANCH[n.id] || 'set'}" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(n.n + ': ' + n.s)}"><title>${esc(n.n + ': ' + n.add)}</title><rect class="bx" x="${n.x - W / 2}" y="${n.y - H / 2}" width="${W}" height="${H}" rx="6"/><rect class="st" x="${n.x - W / 2 + 1}" y="${n.y - H / 2 + 1}" width="${W - 2}" height="4" rx="2"/><text class="t" x="${n.x}" y="${n.y - 1}">${esc(n.n)}</text><text class="s" x="${n.x}" y="${n.y + 14}">${esc(n.s)}</text></g>`;
   s += '</svg>';
   $('treeBox').innerHTML = s;
+  $('treeLeg').innerHTML = '<span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te"/><path d="M26 2L33 6L26 10z" class="tah"/></svg>adds one piece of structure (the grey line in each box names it)</span><span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te d"/><path d="M26 2L33 6L26 10z" class="tah"/></svg>is also a special case of (inherits that structure too)</span><span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te anc"/><path d="M26 2L33 6L26 10z" class="tah anc"/></svg>the space on screen and everything it inherits</span><span><i class="tsw br-top"></i>topology and geometry</span><span><i class="tsw br-alg"></i>algebra and analysis</span><span><i class="tsw br-mea"></i>measure and probability</span>';
   $('treeBox').onclick = (e) => { const g = e.target.closest('.tn'); if (!g) return; const n = TN[g.dataset.n]; if (n && SCN[n.sc]) { CUR.note = null; $('caseSel').value = ''; loadScene(n.sc); $('fig1').scrollIntoView({ behavior: 'smooth' }); } };
   $('treeBox').onkeydown = (e) => { if (e.key === 'Enter') { const g = e.target.closest('.tn'); if (g) g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } };
   const PM = [['ℝⁿ with the dot product', 'ip2', 'y', 'y', 'y', 'y', 'y', 'n', 'n', 'the model every other row is compared with'], ['ℚ (rationals)', 'cauchy', '–', 'y', 'n', '–', '–', '1', 'n', 'has holes: √2 ∉ ℚ'], ['ℚₚ (p-adic numbers)', 'padic', '–', 'y', 'y', '–', '–', '1', 'n', 'ultrametric; ℤₚ is compact'], ['{0, 1}ⁿ with Hamming distance', 'hamming', 'y', 'y', 'y', '–', '–', 'n', 'y', 'a vector space over the field 𝔽₂'], ['ℓᵖ, 1 ≤ p < ∞, p ≠ 2', 'pball', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'parallelogram law fails'], ['ℓ^∞ (bounded sequences)', 'pball', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'not separable'], ['C[0, 1] with the sup norm', 'funcs', 'y', 'y', 'y', 'y', 'n', '∞', 'n', 'Banach; uniform convergence'], ['C[0, 1] with the L¹ norm', 'funcs', 'y', 'y', 'n', 'y', 'n', '∞', 'n', 'its completion is L¹'], ['L²[a, b]', 'onb', 'y', 'y', 'y', 'y', 'y', '∞', 'n', 'Hilbert; ≅ ℓ² via Fourier coefficients'], ['ℂ² (a qubit)', 'qubit', 'y', 'y', 'y', 'y', 'y', '2 (complex)', 'n', 'states form the Bloch sphere'], ['RKHS of a Gaussian kernel', 'rkhs', 'y', 'y', 'y', 'y', 'y', '∞', 'n', 'evaluation is an inner product'], ['Cantor set', 'cantor', '–', 'y', 'y', '–', '–', 'log 2/log 3', 'y', 'uncountable, measure zero'], ['Sphere S²', 'transport', '–', 'y', 'y', '–', '–', '2', 'y', 'curvature K = +1'], ['Hyperbolic plane H²', 'hyper', '–', 'y', 'y', '–', '–', '2', 'n', 'curvature K = −1'], ['Torus T²', 'glue', '–', 'y', 'y', '–', '–', '2', 'y', 'configuration space of a double pendulum'], ['Projective plane ℝP²', 'projective', '–', 'y', 'y', '–', '–', '2', 'y', 'non-orientable; χ = 1'], ['Phase space ℝ² with ω = dp ∧ dq', 'hamilton', 'y', '–', '–', '–', 'n', '2', 'n', 'symplectic: antisymmetric, not an inner product'], ['Minkowski spacetime ℝ¹·¹', 'spacetime', 'y', 'n', '–', 'n', 'n', '2', 'n', 'indefinite “inner product”'], ['Rotation group SO(3)', 'so3', '–', 'y', 'y', '–', '–', '3', 'y', 'a loop of 2π cannot be shrunk'], ['Gaussians N(μ, σ) with Fisher metric', 'gauss', '–', 'y', 'y', '–', '–', '2', 'n', 'a hyperbolic plane'], ['H¹(0, 1) (Sobolev)', 'sobolev', 'y', 'y', 'y', 'y', 'y', '∞', 'n', 'one weak derivative in L²; jumps not allowed'], ['ℂ² ⊗ ℂ² (two qubits)', 'tensor', 'y', 'y', 'y', 'y', 'y', '4 (complex)', 'n', 'most vectors are entangled'], ['Möbius band', 'bundle', '–', 'y', 'y', '–', '–', '2', 'n', 'twisted line bundle; non-orientable'], ['Schwarzschild spacetime', 'schwarz', '–', 'n', '–', '–', '–', '4', 'n', 'curved, Ricci-flat; horizon at r = 2M'], ['𝒫₂(ℝⁿ) with W₂ (Wasserstein)', 'wasser', 'n', 'y', 'y', '–', '–', '∞', 'n', 'geodesic metric space of distributions'], ['Rips complex of a point cloud', 'homology', '–', 'y', 'y', '–', '–', '≤ 2', 'y', 'a finite simplicial complex']];

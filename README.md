@@ -37,7 +37,7 @@ The case library has 130 ready-made cases; 58 of them are guided experiments in 
 
 ## What you can do
 
-- **Explore:** drag points, vectors, polygons and probes; rotate and zoom the 3-D views; type your own functions (real or complex) where a space allows it.
+- **Explore:** drag points, vectors, polygons and probes; rotate the 3-D views; zoom any picture with Ctrl (⌘) + scroll and undo it with *Reset view*; type your own functions (real or complex) where a space allows it. Every plot names its axes, and every 3-D view has a labelled axis marker.
 - **Animate:** play, step or run to the end: Fourier terms added one by one, Gram–Schmidt stage by stage, surfaces folding, geodesics and parallel transport, boosts, flows and attractors.
 - **Check the axioms:** Fig. 3 tests every axiom of the space with the numbers on screen (symmetry, triangle inequality, Cauchy–Schwarz, parallelogram law, completeness, Gauss–Bonnet, …) and marks what holds and what fails. Non-examples are built in: p &lt; 1, indefinite Gram matrices, unequal edit costs, dented unit balls, ℤ₆.
 - **Read the derivations:** each space derives its key results with your current values: Cauchy–Schwarz from a parabola, the normal equations, Parseval proving Σ 1/n² = π²/6, the argument principle, Clairaut’s relation, the hyperbolic area formula, Liouville’s theorem, Rodrigues’ formula and more.
