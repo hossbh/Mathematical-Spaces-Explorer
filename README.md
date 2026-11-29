@@ -14,11 +14,11 @@
   <br><sub>Click the picture or the button to open the live Explorer.</sub>
 </p>
 
-An interactive explorer of mathematical spaces, built for learning. Walk the ladder of structure, from a bare set with a topology to metric, vector, normed, Banach and Hilbert spaces, and on to measure spaces, curved manifolds, spacetime, the Riemann sphere, phase spaces and statistical manifolds. Every space has a picture you can drag, rotate and animate, its axioms checked on your own numbers, and step-by-step derivations that update as you move things.
+An interactive explorer of mathematical spaces, built for learning. Walk the ladder of structure, from a bare set with a topology to metric, vector, normed, Banach and Hilbert spaces, and on to measure spaces, curved manifolds, spacetime, the Riemann sphere, phase spaces and statistical manifolds. Every space has a picture you can drag, rotate and animate, its axioms checked on your own numbers, step-by-step derivations that update as you move things, and its history and applications.
 
 It is the companion to the [Optimization Explorer](https://github.com/hossbh/Optimization-Explorer), the [Agent-Based Modeling Explorer](https://github.com/hossbh/Agent-Based-Modeling-Explorer) and the [Cellular Automata Explorer](https://github.com/hossbh/Cellular-Automata-Explorer), and uses the same layout.
 
-## Ten families, 45 spaces
+## Ten families, 46 spaces
 
 | Family | Spaces | What you see |
 |---|---|---|
@@ -30,10 +30,10 @@ It is the companion to the [Optimization Explorer](https://github.com/hossbh/Opt
 | **Measure** | Riemann versus Lebesgue, Cantor sets, Monte Carlo, Brownian motion | vertical strips against horizontal layers, the devil’s staircase and box-counting dimension, π and the Mandelbrot area from random points, Wiener paths with quadratic variation |
 | **Manifolds** | Gaussian curvature, geodesics, parallel transport, the hyperbolic plane, Minkowski spacetime | eleven surfaces coloured by curvature with Gauss–Bonnet, geodesic fans focusing and spreading, holonomy and Foucault’s pendulum, animated {p, q} tilings in the disk, half-plane and hyperboloid models, boosts and the twin paradox |
 | **Complex · projective** | domain colouring, conformal maps, the Riemann sphere, the projective plane | any f(z) you type, its zeros, poles and argument principle, a 3-D modulus landscape; grids under z², eᶻ, Joukowski; Möbius maps as motions of a sphere; parallel lines meeting at infinity and one conic in three charts |
-| **Phase spaces** | phase portraits, strange attractors, the double pendulum, Mandelbrot and Julia sets | flowing particles, fixed points classified by the Jacobian, Liouville’s theorem; Lorenz, Rössler, Thomas, Aizawa and Halvorsen in 3-D with Lyapunov divergence; a double pendulum traced on its configuration torus; parameter space driving the Julia set |
+| **Phase spaces** | phase portraits, Hamiltonian (symplectic) phase space, strange attractors, the double pendulum, Mandelbrot and Julia sets | flowing particles, fixed points classified by the Jacobian, Liouville’s theorem; Hamilton’s equations on an energy surface with explicit Euler, symplectic Euler, leapfrog and RK4 compared; Lorenz, Rössler, Thomas, Aizawa and Halvorsen in 3-D with Lyapunov divergence; a double pendulum traced on its configuration torus; parameter space driving the Julia set |
 | **Groups · information** | SO(3), the probability simplex, the space of Gaussians | rotations as a ball with glued antipodes and quaternions (720° versus 360°), KL divergence against the Fisher–Rao sphere, normal distributions as a hyperbolic half-plane |
 
-The case library has 103 ready-made cases; 47 of them are guided experiments in the Learn section.
+The case library has 106 ready-made cases; 48 of them are guided experiments in the Learn section.
 
 ## What you can do
 
@@ -42,7 +42,7 @@ The case library has 103 ready-made cases; 47 of them are guided experiments in 
 - **Check the axioms:** Fig. 3 tests every axiom of the space with the numbers on screen (symmetry, triangle inequality, Cauchy–Schwarz, parallelogram law, completeness, Gauss–Bonnet, …) and marks what holds and what fails. Non-examples are built in: p &lt; 1, indefinite Gram matrices, unequal edit costs, dented unit balls, ℤ₆.
 - **Read the derivations:** each space derives its key results with your current values: Cauchy–Schwarz from a parabola, the normal equations, Parseval proving Σ 1/n² = π²/6, the argument principle, Clairaut’s relation, the hyperbolic area formula, Liouville’s theorem, Rodrigues’ formula and more.
 - **See the big picture:** Fig. 4 is a family tree of spaces (set → topological → metric → normed → Banach → Hilbert, and the manifold and measure branches) with the current space and all its ancestors highlighted, plus a table of properties.
-- **Study sheet:** generate a self-contained HTML sheet (definition, axioms with numbers, derivations, measurements, charts, picture, your notes), print it to PDF, or download Markdown.
+- **History and applications:** Fig. 5 tells the story of each space: a dated timeline of who created it and why, the problems it was invented to solve, what it lets you solve today, and where it is used in science and engineering.
 - **Share:** *Copy link* stores the space, its settings and dragged points in the URL. Cases also open directly, e.g. `…/Mathematical-Spaces-Explorer/#case=hyp-73`.
 
 Keyboard: <kbd>Space</kbd> play or pause · <kbd>→</kbd> one step · <kbd>R</kbd> restart · <kbd>E</kbd> run to the end.
@@ -53,7 +53,7 @@ The Explorer is a single HTML file with no build step. Download `index.html` and
 
 ## How it works
 
-- Every space is a scene object: its parameters, its state, how to draw it in 2-D (canvas) and 3-D (three.js), its measurements, and a `theory` function that evaluates the axioms and derivations with the current numbers. One controller drives all 45.
+- Every space is a scene object: its parameters, its state, how to draw it in 2-D (canvas) and 3-D (three.js), its measurements, and a `theory` function that evaluates the axioms and derivations with the current numbers. One controller drives all 46.
 - Formulas you type are parsed into syntax trees and compiled, for real variables to plain JavaScript and for complex variables to complex arithmetic, so domain colouring recomputes every pixel of the picture in a fraction of a second.
 - Curvature is computed from the first and second fundamental forms by finite differences; geodesics are integrated in ℝ³ on implicit surfaces with RK4 and projected back to the surface each step, so they never meet a coordinate singularity.
 - Hyperbolic tilings are generated by reflecting a regular polygon across its edges (inversion in circles orthogonal to the rim) and moved with Möbius isometries.
@@ -73,10 +73,12 @@ The Explorer is a single HTML file with no build step. Download `index.html` and
 - M. F. Barnsley, *Fractals Everywhere*, 2nd ed. Academic Press, 1993.
 - F. Q. Gouvêa, *p-adic Numbers*, 3rd ed. Springer, 2020.
 - S. H. Strogatz, *Nonlinear Dynamics and Chaos*, 2nd ed. Westview, 2015.
+- V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed. Springer, 1989.
+- E. Hairer, C. Lubich and G. Wanner, *Geometric Numerical Integration*, 2nd ed. Springer, 2006.
 - M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information*. Cambridge University Press, 2010.
 - S. Amari, *Information Geometry and Its Applications*. Springer, 2016.
 
-The full list of 31 references is in the Learn section of the Explorer.
+The full list of 32 references is in the Learn section of the Explorer.
 
 ## Credits
 
