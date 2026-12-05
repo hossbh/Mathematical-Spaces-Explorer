@@ -579,23 +579,37 @@ body.shot .readout, body.shot .stage-hint { display: none !important; }
 .refs .rlinks a { font-size: 11px; line-height: 16px; color: var(--blue); text-decoration: none; border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent); border-radius: 9px; padding: 0 6px; white-space: nowrap; }
 .refs .rlinks a:hover, .refs .rlinks a:focus-visible { background: color-mix(in srgb, var(--blue) 12%, transparent); text-decoration: underline; }
 
+/* ---------- solid background; a title-only header; the setup strip sits at the top of Fig. 1 ---------- */
+body { background-image: none; }
+.tb { display: block; border: 1.5px solid var(--ink); background: var(--sheet); }
+.tb-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 9px 18px 10px; border: 0; }
+.tb h1 { font-size: clamp(22px, 2.6vw, 32px); }
+.tb .kicker { margin: 0; }
+.ctl.tb-grid { margin: 0 0 12px; border: 1px solid var(--rule-2); background: var(--sheet); border-radius: 2px; }
+body.shot .ctl { display: none !important; }
+.ctl.tb-grid { grid-template-columns: minmax(230px, 1.1fr) minmax(190px, 1fr) minmax(0, 2.5fr); }
+.ctl.tb-grid > .tb-c { border: 0; border-right: 1px solid var(--rule-2); grid-column: auto; }
+.ctl.tb-grid > .tb-c:nth-child(3) { border-right: 0; }
+.ctl.tb-grid > .tb-c:nth-child(4) { grid-column: 1 / -1; border-right: 0; border-top: 1px solid var(--rule-2); }
+.lead { margin: 0 0 14px; max-width: 86ch; color: var(--ink-2); font-size: 14px; }
+@media (max-width: 1300px) {
+  .ctl.tb-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ctl.tb-grid > .tb-c:nth-child(2) { border-right: 0; }
+  .ctl.tb-grid > .tb-c:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--rule-2); }
+}
+@media (max-width: 560px) {
+  .ctl.tb-grid { grid-template-columns: minmax(0, 1fr); }
+  .ctl.tb-grid > .tb-c { grid-column: 1 / -1; border-right: 0; }
+  .ctl.tb-grid > .tb-c + .tb-c { border-top: 1px solid var(--rule-2); }
+}
+
 </style>
 </head>
 <body>
 <div class="page">
 
   <header class="tb">
-    <div class="tb-name">
-      <p class="kicker">Mathematical spaces · structure · live geometry</p>
-      <h1>Mathematical Spaces Explorer</h1>
-      <p class="tb-sub">Walk the ladder of mathematical spaces, from finite topologies and metric spaces to Banach and Hilbert spaces, measure spaces, Sobolev spaces, tensor products, fibre bundles, curved manifolds and black holes, the Riemann sphere and phase space. Each of the 52 spaces comes with a picture you can drag, rotate and animate, its axioms checked on your own numbers, and a step-by-step derivation.</p>
-    </div>
-    <dl class="tb-grid">
-      <div class="tb-c c1"><dt>Case library</dt><dd class="row"><select class="sel grow" id="caseSel" aria-label="Case library"></select><button class="btn" id="caseReset" title="Restore this space's original settings">Reset</button></dd></div>
-      <div class="tb-c"><dt>Status</dt><dd class="tb-beh" id="tbBeh"></dd></div>
-      <div class="tb-c span2"><dt>Family of spaces</dt><dd><div class="seg grid" id="famSeg" role="group" aria-label="Family of spaces"></div></dd></div>
-      <div class="tb-c span2"><dt>Space in force</dt><dd class="tb-rule" id="tbRule"></dd></div>
-    </dl>
+    <div class="tb-name"><h1>Mathematical Spaces Explorer</h1><p class="kicker">Mathematical spaces · structure · live geometry</p></div>
   </header>
 
   <nav class="jump" aria-label="Sections">
@@ -616,6 +630,12 @@ body.shot .readout, body.shot .stage-hint { display: none !important; }
     <main class="results">
       <section class="plate" id="fig1">
         <div class="plate-h"><span class="fig">Fig. 1</span><h2 id="f1title">The space</h2></div>
+        <dl class="tb-grid ctl" aria-label="Setup">
+          <div class="tb-c c1"><dt>Case library</dt><dd class="row"><select class="sel grow" id="caseSel" aria-label="Case library"></select><button class="btn" id="caseReset" title="Restore this space's original settings">Reset</button></dd></div>
+          <div class="tb-c"><dt>Status</dt><dd class="tb-beh" id="tbBeh"></dd></div>
+          <div class="tb-c span2"><dt>Family of spaces</dt><dd><div class="seg grid" id="famSeg" role="group" aria-label="Family of spaces"></div></dd></div>
+          <div class="tb-c span2"><dt>Space in force</dt><dd class="tb-rule" id="tbRule"></dd></div>
+        </dl>
         <div class="intro" id="caseNote"></div>
         <div class="v3top">
           <div class="tools left">
@@ -675,6 +695,7 @@ body.shot .readout, body.shot .stage-hint { display: none !important; }
 
       <section class="plate" id="fig6">
         <div class="plate-h"><span class="fig">Fig. 6</span><h2>Learn: what makes a space</h2></div>
+        <p class="lead">Walk the ladder of mathematical spaces, from finite topologies and metric spaces to Banach and Hilbert spaces, measure spaces, Sobolev spaces, tensor products, fibre bundles, curved manifolds and black holes, the Riemann sphere and phase space. Each of the 52 spaces comes with a picture you can drag, rotate and animate, its axioms checked on your own numbers, and a step-by-step derivation.</p>
         <div class="learn" id="learn"></div>
         <h3 class="sub">Which space for which job</h3>
         <div class="tscroll"><table class="guide" id="guide"></table></div>
