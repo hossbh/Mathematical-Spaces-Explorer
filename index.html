@@ -945,8 +945,8 @@ function lineChart(o) {
     for (let e = y0; e <= y1; e += step) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(10 ** e)}" y2="${Y(10 ** e)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(10 ** e) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>10<tspan dy="-5" font-size="8">${e}</tspan></text>`;
   } else { const yt = niceTicks(y0, y1, 5), yd = tdig(y0, y1, yt); for (const v of yt) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(v)}" y2="${Y(v)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>${fmtN(v, yd)}</text>`; }
   s += `<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt + ih}" ${cls('axis', pal && pal.ink3)}/><line x1="${pl}" x2="${pl + iw}" y1="${pt + ih}" y2="${pt + ih}" ${cls('axis', pal && pal.ink3)}/>`;
-  if (o.xlab) s += `<text x="${pl + iw}" y="${H - 4}" text-anchor="end" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>${esc(o.xlab)} →</text>`;
-  if (o.ylab) s += `<text x="${pl - 50}" y="${pt - 10}" text-anchor="start" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>↑ ${esc(o.ylab)}</text>`;
+  if (o.xlab) s += `<text x="${pl + iw}" y="${H - 4}" text-anchor="end" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Archivo, Arial"` : ''}>${esc(o.xlab)} →</text>`;
+  if (o.ylab) s += `<text x="${pl - 50}" y="${pt - 10}" text-anchor="start" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Archivo, Arial"` : ''}>↑ ${esc(o.ylab)}</text>`;
   if (o.band) for (const b of o.band) {
     const up = b.data.filter((d) => Number.isFinite(d[2]) && (!o.ylog || d[2] > 0)).map((d) => `${X(d[0]).toFixed(1)},${Y(d[2]).toFixed(1)}`);
     const dn = b.data.filter((d) => Number.isFinite(d[1]) && (!o.ylog || d[1] > 0)).map((d) => `${X(d[0]).toFixed(1)},${Y(d[1]).toFixed(1)}`).reverse();
@@ -1421,7 +1421,7 @@ class View3D {
       const L = [], nw = o.wire, nwv = o.wireV || nw, st = o.wireRes || 48;
       for (let a = 0; a <= nw; a++) { const u = u0 + ((u1 - u0) * a) / nw; for (let b = 0; b < st; b++) { const p = fn(u, v0 + ((v1 - v0) * b) / st), q = fn(u, v0 + ((v1 - v0) * (b + 1)) / st); if (p && q) L.push(...p, ...q); } }
       for (let a = 0; a <= nwv; a++) { const v = v0 + ((v1 - v0) * a) / nwv; for (let b = 0; b < st; b++) { const p = fn(u0 + ((u1 - u0) * b) / st, v), q = fn(u0 + ((u1 - u0) * (b + 1)) / st, v); if (p && q) L.push(...p, ...q); } }
-      this.segs(g, L, o.wireColor ?? (isDark() ? 0xeaf2ff : 0x18211b), o.wireOpacity ?? 0.22);
+      this.segs(g, L, o.wireColor ?? (isDark() ? 0xeef2f7 : 0x18211b), o.wireOpacity ?? 0.22);
     }
     return m;
   }
@@ -1472,7 +1472,7 @@ class View3D {
     const s = (o.size || 1) * 0.0023; sp.scale.set(w * s, h * s, 1); sp.position.set(p[0], p[1], p[2]); sp.renderOrder = 20; g.add(sp); return sp;
   }
   axes(g, L = 1.4, lab = ['x', 'y', 'z'], col) {
-    const c = col ?? (isDark() ? 0x8aa1c6 : 0x66726a);
+    const c = col ?? (isDark() ? 0x9aa5b5 : 0x66726a);
     [[L, 0, 0], [0, L, 0], [0, 0, L]].forEach((e, i) => { this.arrow(g, [0, 0, 0], e, c, 0.008); if (lab[i]) this.label(g, lab[i], [e[0] * 1.09, e[1] * 1.09, e[2] * 1.09], css3(c), { size: 0.85 }); });
   }
   /* a small axis marker in the bottom-right corner; labs = [[short, long], …] or null to hide */
@@ -2149,7 +2149,7 @@ scene({
       V.surface(V.stat, f, { u: [0, 1], v: [0, 1], nu: 90, nv: 90, colorFn: (u, v) => { const c = hsl(u, 0.6, isDark() ? 0.5 : 0.62), stripe = Math.floor(v * 7 - 1e-9) % 2 ? 0.8 : 1; return [(c[0] / 255) * stripe, (c[1] / 255) * stripe, (c[2] / 255) * stripe]; }, shine: 30 });
       const ed = (pts, col) => V.curve(V.stat, pts, col, { r: 0.022 }), sm = (fn) => range(81).map((i) => fn(i / 80));
       if (G.adj) { ed(sm((t) => f(t, 1)), 0x3d7dd8); ed(sm((t) => f(1, t)), 0x3d7dd8); ed(sm((t) => f(t, 0)), 0xe0892b); ed(sm((t) => f(0, t)), 0xe0892b); }
-      else { ed(sm((t) => f(0, t)), 0x3d7dd8); ed(sm((t) => f(1, t)), 0x3d7dd8); const cb = G.tb ? 0xe0892b : isDark() ? 0xb9cbe8 : 0x445047; ed(sm((t) => f(t, 0)), cb); ed(sm((t) => f(t, 1)), cb); }
+      else { ed(sm((t) => f(0, t)), 0x3d7dd8); ed(sm((t) => f(1, t)), 0x3d7dd8); const cb = G.tb ? 0xe0892b : isDark() ? 0xc4ccd8 : 0x445047; ed(sm((t) => f(t, 0)), cb); ed(sm((t) => f(t, 1)), cb); }
     }
     V.clear(V.dyn); const f = glueFn(p.kind, s); let seg = []; const flush = () => { if (seg.length > 1) V.curve(V.dyn, seg, isDark() ? 0xffffff : 0x18211b); seg = []; };
     for (let i = Math.max(0, st.trail.length - 2500); i < st.trail.length; i++) { const q = st.trail[i]; if (!q) { flush(); continue; } seg.push(f(q[0], q[1])); } flush();
@@ -2327,7 +2327,7 @@ scene({
     draw(c, pl, st, p, T) {
       const K = p.kind, pp = p.p, X = st.x, rp = RAMPS[isDark() ? 'dark' : 'light'], dmax = K === 'disc' ? 1.6 : K === 'hyp' ? 3.5 : 3.4;
       pl.raster('d', `${K},${pp},${X},${isDark()}`, (x, y, o) => { const d = mDist(K, pp, X, [x, y]); if (!Number.isFinite(d)) { o[3] = 0; return; } const col = rp(clamp(d / dmax, 0, 1) * 0.9 + 0.05); o[0] = col[0]; o[1] = col[1]; o[2] = col[2]; o[3] = 150; }, 2);
-      if (K !== 'disc') { const lv = range(14).map((i) => (i + 1) * 0.25).filter((v) => Math.abs(v - p.r) > 0.02); const cs = pl.contours('c', `${K},${pp},${X}`, (x, y) => mDist(K, pp, X, [x, y]), lv.concat([p.r]), 220); cs.forEach((L) => pl.segs(c, L.s, L.l === p.r ? T.ink : rgba(isDark() ? '#eaf2ff' : '#18211b', 0.25), L.l === p.r ? 2.8 : 1)); }
+      if (K !== 'disc') { const lv = range(14).map((i) => (i + 1) * 0.25).filter((v) => Math.abs(v - p.r) > 0.02); const cs = pl.contours('c', `${K},${pp},${X}`, (x, y) => mDist(K, pp, X, [x, y]), lv.concat([p.r]), 220); cs.forEach((L) => pl.segs(c, L.s, L.l === p.r ? T.ink : rgba(isDark() ? '#eef2f7' : '#18211b', 0.25), L.l === p.r ? 2.8 : 1)); }
       else { if (p.r <= 1) pl.dot(c, X[0], X[1], 10, null, T.ink, 2.8); else pl.text(c, X[0], X[1], 'r > 1: the ball is the whole plane', { dy: 26, font: '600 12px Archivo, sans-serif' }); }
       if (K === 'river') pl.seg(c, pl.dom.x0, 0, pl.dom.x1, 0, '#2ba3a1', 4);
       if (K === 'rail') pl.dot(c, 0, 0, 6, T.red, T.field, 2), pl.text(c, 0, 0, 'Paris', { dx: 9, dy: 12, font: '600 12px Archivo, sans-serif', col: T.red });
@@ -2395,13 +2395,13 @@ scene({
   views: () => [['both', 'Cube + ball sizes'], ['3d', 'Hypercube']],
   layout: (p, v) => ({ panes: v === '3d' ? ['3d'] : ['3d', 'side'], cls: v === '3d' ? '' : 'c2w', caps: { v3: `the ${p.n}-cube${p.n > 3 ? ' (projected)' : ''}`, side: 'words at each distance from the centre' },
     side: { equal: false, pan: false, zoom: false, labels: ['distance k', 'number of words'], dom: (p) => ({ x0: -0.7, x1: p.n + 0.7, y0: 0, y1: Math.max(...range(p.n + 1).map((k) => binom(p.n, k))) * 1.25 }),
-      draw(c, pl, st, p, T) { const n = p.n; for (let k = 0; k <= n; k++) { const v = binom(n, k), inb = k <= p.r; c.fillStyle = inb ? rgba('#8b5fc7', 0.8) : rgba(isDark() ? '#8aa1c6' : '#66726a', 0.4); c.fillRect(pl.sx(k - 0.35), pl.sy(v), pl.sx(k + 0.35) - pl.sx(k - 0.35), pl.sy(0) - pl.sy(v)); pl.text(c, k, v, `C(${n},${k}) = ${v}`, { align: 'center', dy: -10, font: '12px "STIX Two Text", serif' }); } const V = range(Math.min(p.r, n) + 1).reduce((s, k) => s + binom(n, k), 0); pl.text(c, -0.5, pl.dom.y1 * 0.93, `|B(c, ${p.r})| = ${V} of ${1 << n} words`, { font: '600 13px Archivo, sans-serif', col: '#8b5fc7' }); } } }),
+      draw(c, pl, st, p, T) { const n = p.n; for (let k = 0; k <= n; k++) { const v = binom(n, k), inb = k <= p.r; c.fillStyle = inb ? rgba('#8b5fc7', 0.8) : rgba(isDark() ? '#9aa5b5' : '#66726a', 0.4); c.fillRect(pl.sx(k - 0.35), pl.sy(v), pl.sx(k + 0.35) - pl.sx(k - 0.35), pl.sy(0) - pl.sy(v)); pl.text(c, k, v, `C(${n},${k}) = ${v}`, { align: 'center', dy: -10, font: '12px "STIX Two Text", serif' }); } const V = range(Math.min(p.r, n) + 1).reduce((s, k) => s + binom(n, k), 0); pl.text(c, -0.5, pl.dom.y1 * 0.93, `|B(c, ${p.r})| = ${V} of ${1 << n} words`, { font: '600 13px Archivo, sans-serif', col: '#8b5fc7' }); } } }),
   cam: () => ({ th: -0.75, ph: 0.42, r: 5.6 }),
   d3(V, st, p, T) {
     V.setKey('hc' + isDark());
     V.clear(V.dyn); const g = V.dyn, n = p.n, N = 1 << n, c = p.cw & (N - 1), y = p.tw & (N - 1), ang = st.ang, P = range(N).map((w) => hcPos(w, n, ang)), code = new Set(hcCode(p.code, n));
     const E = []; for (let w = 0; w < N; w++) for (let i = 0; i < n; i++) { const u = w ^ (1 << i); if (u > w) E.push(...P[w], ...P[u]); }
-    V.segs(g, E, isDark() ? 0x8aa1c6 : 0x66726a, 0.45);
+    V.segs(g, E, isDark() ? 0x9aa5b5 : 0x66726a, 0.45);
     const path = [c]; let cur = c; for (let i = n - 1; i >= 0; i--) if (((cur ^ y) >> i) & 1) { cur ^= 1 << i; path.push(cur); }
     if (path.length > 1) V.curve(g, path.map((w) => P[w]), 0xe0892b, { r: 0.022, seg: 6 });
     const rp = RAMPS[isDark() ? 'dark' : 'light'];
@@ -2671,7 +2671,7 @@ scene({
   layout: () => ({ panes: ['map'], map: { axes: 'none', dom: (p, st) => ({ x0: st.S.box.x0, x1: st.S.box.x1, y0: st.S.box.y0, y1: st.S.box.y1 }),
     draw(c, pl, st, p, T) {
       const S = st.S;
-      if (p.att) { c.fillStyle = rgba(isDark() ? '#8aa1c6' : '#66726a', 0.18); for (let i = 0; i < 40000; i++) { const j = i * 4; c.fillRect(pl.sx(S.P[2 * j]), pl.sy(S.P[2 * j + 1]), 1.2, 1.2); } }
+      if (p.att) { c.fillStyle = rgba(isDark() ? '#9aa5b5' : '#66726a', 0.18); for (let i = 0; i < 40000; i++) { const j = i * 4; c.fillRect(pl.sx(S.P[2 * j]), pl.sy(S.P[2 * j + 1]), 1.2, 1.2); } }
       c.fillStyle = isDark() ? '#7edb9c' : '#26743f'; const A = st.A, sz = A.length < 400 ? 4 : A.length < 4000 ? 2 : 1.3; for (let i = 0; i < A.length; i += 2) c.fillRect(pl.sx(A[i]) - sz / 2, pl.sy(A[i + 1]) - sz / 2, sz, sz);
       pl.text(c, pl.dom.x0, pl.dom.y1, `  A${String(st.k).split('').map((d) => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('')}: ${A.length / 2} points shown`, { base: 'top', dy: 8, font: '600 12px Archivo, sans-serif', col: T.ink2 });
     } } }),
@@ -2954,7 +2954,7 @@ scene({
     if (p.show === 'lines') L.forEach((l, i) => loop(vv(l.d), new THREE.Color(CATX[i % 10]).getHex()));
     else if (p.show === 'span') loop(vv(st.v), 0xd24a3c);
     else { const l = L[Math.min(p.li, L.length - 1)], o = l.d[0] === 0 ? [1, 0] : [0, 1]; for (let s = 0; s < P; s++) { const pts = l.pts.map((q) => tor(modp(q[0] + s * o[0], P), modp(q[1] + s * o[1], P))); pts.forEach((q) => V.ball(g, q, 0.05, new THREE.Color(CATX[s % 10]).getHex())); } }
-    for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) V.ball(g, tor(i, j), i === 0 && j === 0 ? 0.07 : 0.035, i === 0 && j === 0 ? 0x18211b : isDark() ? 0xb9cbe8 : 0x66726a);
+    for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) V.ball(g, tor(i, j), i === 0 && j === 0 ? 0.07 : 0.035, i === 0 && j === 0 ? 0x18211b : isDark() ? 0xc4ccd8 : 0x66726a);
   },
   hud: (st, p) => { const P = +p.p, seen = new Set(); for (let k = 0; k < P; k++) seen.add(modp(k * st.v[0], P) * P + modp(k * st.v[1], P)); return `<span>v<b>(${st.v[0]}, ${st.v[1]})</b></span><span>|span(v)|<b>${seen.size}</b></span>`; },
   legend: (st, p) => (p.show === 'lines' ? '<span>each colour is one line through 0 (a 1-dimensional subspace)</span>' : p.show === 'cos' ? '<span>each colour is one coset L + s: the parallel lines; together they are the quotient space 𝔽ₚ²/L ≅ 𝔽ₚ</span>' : '<span><i class="lg-dot" style="background:#d24a3c"></i>multiples 0, v, 2v, …; dashed steps wrap around the edge</span>'),
@@ -3018,7 +3018,7 @@ scene({
     const rmax = Math.max(1, Math.pow(3, 0.5 - 1 / p.p)), rmin = Math.min(1, Math.pow(3, 0.5 - 1 / p.p));
     V.surface(g, pt(p.p), { u: [0, Math.PI], v: [0, TAU], nu: 90, nv: 180, colorFn: (a, b, P) => { const r = Math.hypot(P[0], P[1], P[2]), t = rmax - rmin > 1e-6 ? (r - rmin) / (rmax - rmin) : 0.5; return c3(rp(0.2 + 0.7 * t)); }, shine: 60 });
     if (p.dual && p.p > 1) { const q = Math.min(60, conj(p.p)), L = []; const f = pt(q); for (let i = 0; i <= 12; i++) for (let j = 0; j < 72; j++) { const a = (i / 12) * Math.PI; L.push(...f(a, (j / 72) * TAU), ...f(a, ((j + 1) / 72) * TAU)); } for (let j = 0; j < 24; j++) for (let i = 0; i < 36; i++) { const b = (j / 24) * TAU; L.push(...f((i / 36) * Math.PI, b), ...f(((i + 1) / 36) * Math.PI, b)); } V.segs(g, L, 0x8b5fc7, 0.45); }
-    if (p.ref) { [1, 2, 60].forEach((q) => { const f = pt(q), L = []; for (let i = 1; i < 12; i++) for (let j = 0; j < 48; j++) { const a = (i / 12) * Math.PI; L.push(...f(a, (j / 48) * TAU), ...f(a, ((j + 1) / 48) * TAU)); } V.segs(g, L, isDark() ? 0xb9cbe8 : 0x445047, 0.18); }); }
+    if (p.ref) { [1, 2, 60].forEach((q) => { const f = pt(q), L = []; for (let i = 1; i < 12; i++) for (let j = 0; j < 48; j++) { const a = (i / 12) * Math.PI; L.push(...f(a, (j / 48) * TAU), ...f(a, ((j + 1) / 48) * TAU)); } V.segs(g, L, isDark() ? 0xc4ccd8 : 0x445047, 0.18); }); }
   },
   hud: (st, p) => `<span>p<b>${fmtN(p.p, 3)}</b></span><span>volume<b>${fmtN(ballVol3(p.p), 4)}</b></span>`,
   legend: (st, p) => `<span>colour: distance from the centre (corners far, faces near)</span>${p.dual ? '<span><i class="lg-sw" style="border-color:#8b5fc7"></i>dual ball (exponent q)</span>' : ''}<span><i class="lg-sw" style="border-style:dashed;border-color:var(--ink-3)"></i>p = 1, 2, ∞ in the plane</span>`,
@@ -3530,7 +3530,7 @@ scene({
     if (V.setKey('gs3' + p.set + p.seed + p.sph + p.box + isDark())) {
       V.axes(V.stat, 1.75, ['x₁', 'x₂', 'x₃']);
       if (p.sph) V.surface(V.stat, (a, b) => [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)], { u: [0, Math.PI], v: [0, TAU], nu: 24, nv: 48, color: isDark() ? 0x8fc4ff : 0x7da4d6, opacity: 0.08, wire: 8, wireV: 12, wireOpacity: 0.12 });
-      if (p.box) { const [a, b, c] = st.V, P = (i, j, k) => [i * a[0] + j * b[0] + k * c[0], i * a[1] + j * b[1] + k * c[1], i * a[2] + j * b[2] + k * c[2]], E = []; for (const [i, j, k, di, dj, dk] of [[0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 1, 0], [1, 0, 0, 0, 0, 1], [0, 1, 0, 1, 0, 0], [0, 1, 0, 0, 0, 1], [0, 0, 1, 1, 0, 0], [0, 0, 1, 0, 1, 0], [1, 1, 0, 0, 0, 1], [1, 0, 1, 0, 1, 0], [0, 1, 1, 1, 0, 0]]) E.push(...P(i, j, k), ...P(i + di, j + dj, k + dk)); V.segs(V.stat, E, isDark() ? 0xb9cbe8 : 0x445047, 0.4); }
+      if (p.box) { const [a, b, c] = st.V, P = (i, j, k) => [i * a[0] + j * b[0] + k * c[0], i * a[1] + j * b[1] + k * c[1], i * a[2] + j * b[2] + k * c[2]], E = []; for (const [i, j, k, di, dj, dk] of [[0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 1, 0], [1, 0, 0, 0, 0, 1], [0, 1, 0, 1, 0, 0], [0, 1, 0, 0, 0, 1], [0, 0, 1, 1, 0, 0], [0, 0, 1, 0, 1, 0], [1, 1, 0, 0, 0, 1], [1, 0, 1, 0, 1, 0], [0, 1, 1, 1, 0, 0]]) E.push(...P(i, j, k), ...P(i + di, j + dj, k + dk)); V.segs(V.stat, E, isDark() ? 0xc4ccd8 : 0x445047, 0.4); }
     }
     V.clear(V.dyn);
     const t = st.t, G = st.G, g = V.dyn, vc = [0x9aa3ad, 0x9aa3ad, 0x9aa3ad], uc = [0x3d7dd8, 0xe0892b, 0x3a9d5d];
@@ -3628,7 +3628,7 @@ scene({
     const co = (v) => [dot(v, e1), e2 ? dot(v, e2) : 0, e3 ? dot(v, e3) : 0];
     const Y = co(F.y), H = co(F.yh), O = co(one), Xc = co(xv), R = [Y[0] - H[0], Y[1] - H[1], Y[2] - H[2]];
     const S = 2 / Math.max(norm(Y), norm(O), norm(Xc), 1e-9), sc = (v) => (F.d === 1 ? [v[0] * S, v[1] * S, v[2] * S] : [v[0] * S, 0, v[1] * S]);
-    V.axes(g, 2.2, ['', '', ''], isDark() ? 0x3a5f92 : 0xc9d4c3);
+    V.axes(g, 2.2, ['', '', ''], isDark() ? 0x4d5a6e : 0xc9d4c3);
     if (F.d === 1) V.surface(g, (a, b) => [a, b, 0], { u: [-2.3, 2.3], v: [-2.3, 2.3], nu: 2, nv: 2, color: 0x8b5fc7, opacity: 0.16 });
     else V.curve(g, [[-2.4, 0, 0], [2.4, 0, 0]], 0x8b5fc7, { r: 0.012 });
     V.arrow(g, [0, 0, 0], sc(O), 0x8a929c, 0.02); V.label(g, '1', vscale(sc(O), 1.1), T.ink3);
@@ -3637,7 +3637,7 @@ scene({
     V.arrow(g, [0, 0, 0], sc(H), 0x3a9d5d, 0.03); V.label(g, 'ŷ', vadd(sc(H), [0.12, 0.12, -0.12]), '#3a9d5d');
     if (norm(R) * S > 0.02) {
       V.arrow(g, sc(H), sc(Y), 0xd24a3c, 0.024); V.label(g, 'r', vadd(sc(H), vscale(sc(R), 0.5)).map((v, i) => v + (i === 0 ? 0.12 : 0)), '#d24a3c');
-      const a = vscale(unit(sc(R)), 0.18), b = vscale(unit(sc(H)), -0.18), h = sc(H); V.curve(g, [vadd(h, a), vadd(vadd(h, a), b), vadd(h, b)], isDark() ? 0xeaf2ff : 0x18211b);
+      const a = vscale(unit(sc(R)), 0.18), b = vscale(unit(sc(H)), -0.18), h = sc(H); V.curve(g, [vadd(h, a), vadd(vadd(h, a), b), vadd(h, b)], isDark() ? 0xeef2f7 : 0x18211b);
     }
   },
   hud(st, p) { const F = lsFit(st.pts, +p.deg); return `<span>‖y‖²<b>${fmtN(dot(F.y, F.y), 4)}</b></span><span>‖ŷ‖²<b>${fmtN(dot(F.yh, F.yh), 4)}</b></span><span>‖r‖²<b>${fmtN(dot(F.r, F.r), 4)}</b></span>`; },
@@ -3736,7 +3736,7 @@ scene({
     side: { equal: false, pan: false, zoom: false, labels: ['k', p.logc ? 'log₁₀ |cₖ|' : 'cₖ'], dom: (p, st) => { if (!p.logc) { const m = Math.max(...st.D.c.map(Math.abs)) * 1.1 || 1; return { x0: -1, x1: ONB_K, y0: -m, y1: m }; } return { x0: -1, x1: ONB_K, y0: -6, y1: Math.max(0.5, Math.ceil(Math.log10(Math.max(...st.D.c.map(Math.abs))) + 0.3)) }; },
       draw(c, pl, st, p, T) {
         const D = st.D, bw = Math.max(1, pl.kx * 0.7);
-        for (let k = 0; k < ONB_K; k++) { const v = D.c[k], on = k < st.N; c.fillStyle = on ? (v >= 0 ? T.blue : T.red) : rgba(isDark() ? '#8aa1c6' : '#66726a', 0.35); if (p.logc) { const y = Math.log10(Math.max(1e-6, Math.abs(v))); c.fillRect(pl.sx(k) - bw / 2, pl.sy(y), bw, pl.sy(-6) - pl.sy(y)); } else c.fillRect(pl.sx(k) - bw / 2, Math.min(pl.sy(0), pl.sy(v)), bw, Math.abs(pl.sy(v) - pl.sy(0))); }
+        for (let k = 0; k < ONB_K; k++) { const v = D.c[k], on = k < st.N; c.fillStyle = on ? (v >= 0 ? T.blue : T.red) : rgba(isDark() ? '#9aa5b5' : '#66726a', 0.35); if (p.logc) { const y = Math.log10(Math.max(1e-6, Math.abs(v))); c.fillRect(pl.sx(k) - bw / 2, pl.sy(y), bw, pl.sy(-6) - pl.sy(y)); } else c.fillRect(pl.sx(k) - bw / 2, Math.min(pl.sy(0), pl.sy(v)), bw, Math.abs(pl.sy(v) - pl.sy(0))); }
         pl.seg(c, st.N - 0.5, pl.dom.y0, st.N - 0.5, pl.dom.y1, T.hl, 2, [5, 4]);
         pl.text(c, st.N - 0.5, pl.dom.y1, ' N', { col: T.hl, base: 'top', dy: 4, font: 'italic 14px "STIX Two Text", serif' });
       } } }),
@@ -3813,7 +3813,7 @@ scene({
   d3(V, st, p, T) {
     const m = QAX[p.ham], mm = QAX[p.meas];
     if (V.setKey('qb' + p.ham + p.meas + isDark())) {
-      const g = V.stat, wc = isDark() ? 0xb9cbe8 : 0x445047;
+      const g = V.stat, wc = isDark() ? 0xc4ccd8 : 0x445047;
       V.surface(g, (a, b) => [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)], { u: [0, Math.PI], v: [0, TAU], nu: 40, nv: 64, color: isDark() ? 0x5b8fd0 : 0x9cc0ea, opacity: 0.14, shine: 60 });
       const circ = (f) => range(121).map((i) => f((i / 120) * TAU));
       V.curve(g, circ((a) => [Math.cos(a), Math.sin(a), 0]), wc, { opacity: 0.5 }); V.curve(g, circ((a) => [Math.cos(a), 0, Math.sin(a)]), wc, { opacity: 0.3 }); V.curve(g, circ((a) => [0, Math.cos(a), Math.sin(a)]), wc, { opacity: 0.3 });
@@ -3892,7 +3892,7 @@ scene({
     map: { equal: false, labels: ['x', ''], dom: (p, st) => { const L = st.B.L, A = st.A; return { x0: L[0] - (L[1] - L[0]) * 0.04, x1: L[1] + (L[1] - L[0]) * 0.04, y0: -A * 1.1, y1: A * A * 1.1 }; },
       draw(c, pl, st, p, T) {
         const B = st.B, P = wvPsi(B, st.a, st.t), xs = B.xs, d = pl.dom;
-        if (p.sys === 'box') { c.fillStyle = rgba(isDark() ? '#8aa1c6' : '#66726a', 0.18); c.fillRect(pl.sx(d.x0), pl.sy(d.y1), pl.sx(0) - pl.sx(d.x0), pl.sy(d.y0) - pl.sy(d.y1)); c.fillRect(pl.sx(1), pl.sy(d.y1), pl.sx(d.x1) - pl.sx(1), pl.sy(d.y0) - pl.sy(d.y1)); }
+        if (p.sys === 'box') { c.fillStyle = rgba(isDark() ? '#9aa5b5' : '#66726a', 0.18); c.fillRect(pl.sx(d.x0), pl.sy(d.y1), pl.sx(0) - pl.sx(d.x0), pl.sy(d.y0) - pl.sy(d.y1)); c.fillRect(pl.sx(1), pl.sy(d.y1), pl.sx(d.x1) - pl.sx(1), pl.sy(d.y0) - pl.sy(d.y1)); }
         else pl.line(c, range(121).map((i) => { const x = -6 + i / 10; return [x, (x * x) / 2 / 18 * st.A * st.A]; }), T.ink3, 1.2, [4, 4]);
         pl.seg(c, d.x0, 0, d.x1, 0, T.ink3, 1);
         c.beginPath(); c.moveTo(pl.sx(xs[0]), pl.sy(0)); for (let i = 0; i < WV_M; i++) c.lineTo(pl.sx(xs[i]), pl.sy(P.re[i] ** 2 + P.im[i] ** 2)); c.lineTo(pl.sx(xs[WV_M - 1]), pl.sy(0)); c.closePath(); c.fillStyle = rgba('#3d7dd8', 0.22); c.fill();
@@ -3902,12 +3902,12 @@ scene({
       } } }),
   cam: () => ({ th: -1.15, ph: 0.3, r: 5.4 }),
   d3(V, st, p, T) {
-    if (V.setKey('wv' + p.sys + isDark())) { const wc = isDark() ? 0x6f8db5 : 0x9eae98; V.curve(V.stat, [[-2.2, 0, 0], [2.2, 0, 0]], wc); V.label(V.stat, 'x', [2.35, 0, 0], T.ink3); V.curve(V.stat, [[-2, -1, 0], [-2, 1, 0]], wc, { opacity: 0.5 }); V.curve(V.stat, [[-2, 0, -1], [-2, 0, 1]], wc, { opacity: 0.5 }); V.label(V.stat, 'Re ψ', [-2, 1.15, 0], T.ink3, { size: 0.8 }); V.label(V.stat, 'Im ψ', [-2, 0, 1.15], T.ink3, { size: 0.8 }); }
+    if (V.setKey('wv' + p.sys + isDark())) { const wc = isDark() ? 0x8c98aa : 0x9eae98; V.curve(V.stat, [[-2.2, 0, 0], [2.2, 0, 0]], wc); V.label(V.stat, 'x', [2.35, 0, 0], T.ink3); V.curve(V.stat, [[-2, -1, 0], [-2, 1, 0]], wc, { opacity: 0.5 }); V.curve(V.stat, [[-2, 0, -1], [-2, 0, 1]], wc, { opacity: 0.5 }); V.label(V.stat, 'Re ψ', [-2, 1.15, 0], T.ink3, { size: 0.8 }); V.label(V.stat, 'Im ψ', [-2, 0, 1.15], T.ink3, { size: 0.8 }); }
     V.clear(V.dyn); const g = V.dyn, B = st.B, P = wvPsi(B, st.a, st.t), s = 0.95 / st.A, L = B.L, X = (x) => -2 + (4 * (x - L[0])) / (L[1] - L[0]);
     const seg = [], cols = [], tip = [];
     for (let i = 0; i < WV_M; i += 2) { const x = X(B.xs[i]), re = P.re[i] * s, im = P.im[i] * s; tip.push([x, re, im]); if (i % 4 === 0) { seg.push(x, 0, 0, x, re, im); const col = c3(hsl(Math.atan2(P.im[i], P.re[i]) / TAU, 0.75, isDark() ? 0.62 : 0.5)); cols.push(col, col); } }
     if (seg.length) { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3)); const cc = new Float32Array(cols.length * 3); cols.forEach((c, i) => cc.set(c, i * 3)); geo.setAttribute('color', new THREE.BufferAttribute(cc, 3)); g.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }))); }
-    V.curve(g, tip, isDark() ? 0xeaf2ff : 0x18211b, { r: 0.012, seg: 1 });
+    V.curve(g, tip, isDark() ? 0xeef2f7 : 0x18211b, { r: 0.012, seg: 1 });
     V.curve(g, tip.map((q) => [q[0], q[1], -1.05]), 0x3d7dd8, { opacity: 0.35 }); V.curve(g, tip.map((q) => [q[0], 1.05, q[2]]), 0xe0892b, { opacity: 0.35 });
   },
   hud(st) { const S = wvStats(st.B, wvPsi(st.B, st.a, st.t)); return `<span>t<b>${fmtN(st.t, 3)}</b></span><span>‖ψ‖²<b>${fmtN(S.n2, 6)}</b></span><span>⟨x⟩<b>${fmtN(S.mx, 4)}</b></span>`; },
@@ -4071,7 +4071,7 @@ scene({
     } } }),
   cam: () => ({ th: -1.45, ph: 0.25, r: 12.5 }),
   d3(V, st, p, T) {
-    const off = [[-1.4, 0, 0], [1.4, 0, 0]], wc = isDark() ? 0xb9cbe8 : 0x445047;
+    const off = [[-1.4, 0, 0], [1.4, 0, 0]], wc = isDark() ? 0xc4ccd8 : 0x445047;
     if (V.setKey('tp' + isDark())) {
       for (const [k, o] of off.entries()) {
         const g = V.stat; V.surface(g, (a, b) => vadd(o, [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)]), { u: [0, Math.PI], v: [0, TAU], nu: 36, nv: 56, color: isDark() ? 0x5b8fd0 : 0x9cc0ea, opacity: 0.12, shine: 60 });
@@ -4240,7 +4240,7 @@ scene({
   layout: () => ({ panes: ['map'], map: { pan: false, zoom: false, dom: (p, st) => { const b = st.R.box; return { x0: b[0], x1: b[1], y0: b[2], y1: b[3] }; },
     draw(c, pl, st, p, T) {
       const R = st.R; pl.raster('r', p.reg + p.expr + isDark(), (x, y, o) => { if (R.inS(x, y)) { o[0] = isDark() ? 40 : 205; o[1] = isDark() ? 80 : 225; o[2] = isDark() ? 120 : 245; o[3] = 255; } else o[3] = 0; }, 3);
-      const P = st.pts, n = P.length / 3, sz = n > 30000 ? 1 : n > 5000 ? 1.6 : 2.6, gi = isDark() ? '#7edb9c' : '#26743f', go = isDark() ? 'rgba(234,242,255,.35)' : 'rgba(24,33,27,.35)';
+      const P = st.pts, n = P.length / 3, sz = n > 30000 ? 1 : n > 5000 ? 1.6 : 2.6, gi = isDark() ? '#7edb9c' : '#26743f', go = isDark() ? 'rgba(238,242,247,.35)' : 'rgba(24,33,27,.35)';
       for (let i = 0; i < n; i++) { c.fillStyle = P[3 * i + 2] ? gi : go; c.fillRect(pl.sx(P[3 * i]) - sz / 2, pl.sy(P[3 * i + 1]) - sz / 2, sz, sz); }
     } } }),
   hud: (st) => { const B = (st.R.box[1] - st.R.box[0]) * (st.R.box[3] - st.R.box[2]); return `<span>n<b>${fmtInt(st.n)}</b></span><span>estimate<b>${st.n ? fmtN((st.hit / st.n) * B, 5) : '–'}</b></span>`; },
@@ -4685,12 +4685,12 @@ scene({
       read: (st, p, x, y) => { const z = p.model === 'disk' ? [x, y] : icayley([x, y]); const r = Math.hypot(z[0], z[1]); return r < 1 ? `hyperbolic distance from the centre: <b>${fmtN(2 * Math.atanh(r), 4)}</b>` : ''; },
       draw(c, pl, st, p, T) {
         const disk = p.model === 'disk', toS = disk ? (z) => [pl.sx(z[0]), pl.sy(z[1])] : (z) => { const w = cayley(z); return [pl.sx(w[0]), pl.sy(Math.min(60, w[1]))]; };
-        if (disk) { pl.circle(c, 0, 0, 1, null, 0, rgba(isDark() ? '#141414' : '#ffffff', 1)); }
+        if (disk) { pl.circle(c, 0, 0, 1, null, 0, rgba(isDark() ? '#1a212c' : '#ffffff', 1)); }
         const [t, th] = st.g;
         st.til.forEach((Tl) => {
           const v = Tl.v.map((z) => mob(z, t, th)); if (!disk && v.some((z) => Math.hypot(z[0] - 1, z[1]) < 0.02)) return;
           c.beginPath(); for (let i = 0; i < v.length; i++) geoArc(c, pl, v[i], v[(i + 1) % v.length], toS, i === 0); c.closePath();
-          c.fillStyle = Tl.d % 2 ? rgba(isDark() ? '#8fc4ff' : '#3d7dd8', 0.22) : rgba(isDark() ? '#ffcf5c' : '#e0892b', 0.16); c.fill(); c.strokeStyle = rgba(isDark() ? '#eaf2ff' : '#18211b', 0.55); c.lineWidth = 0.8; c.stroke();
+          c.fillStyle = Tl.d % 2 ? rgba(isDark() ? '#8fc4ff' : '#3d7dd8', 0.22) : rgba(isDark() ? '#ffcf5c' : '#e0892b', 0.16); c.fill(); c.strokeStyle = rgba(isDark() ? '#eef2f7' : '#18211b', 0.55); c.lineWidth = 0.8; c.stroke();
         });
         if (disk) pl.circle(c, 0, 0, 1, T.ink, 2); else pl.seg(c, -10, 0, 10, 0, T.ink, 2);
         if (p.tri) { c.beginPath(); for (let i = 0; i < 3; i++) geoArc(c, pl, st.T[i], st.T[(i + 1) % 3], toS, i === 0); c.closePath(); c.fillStyle = rgba('#8b5fc7', 0.25); c.fill(); c.strokeStyle = C4; c.lineWidth = 2.6; c.stroke(); }
@@ -4699,10 +4699,10 @@ scene({
   cam: () => ({ th: -0.9, ph: 0.95, r: 6.6, tz: 0.4 }),
   d3(V, st, p, T) {
     const S = 0.42, lift = (z) => { const r2 = z[0] * z[0] + z[1] * z[1], d = 1 - r2; return [(2 * z[0] * S) / d, (2 * z[1] * S) / d, ((1 + r2) * S) / d - S]; };
-    if (V.setKey('hy' + isDark())) V.surface(V.stat, (u, v) => { const r = Math.tanh(u / 2); return lift([r * Math.cos(v), r * Math.sin(v)]); }, { u: [0, 2.4], v: [0, TAU], nu: 40, nv: 80, color: isDark() ? 0x1d3a62 : 0xdbe6f3, opacity: 0.35, shine: 10 });
+    if (V.setKey('hy' + isDark())) V.surface(V.stat, (u, v) => { const r = Math.tanh(u / 2); return lift([r * Math.cos(v), r * Math.sin(v)]); }, { u: [0, 2.4], v: [0, TAU], nu: 40, nv: 80, color: isDark() ? 0x2c3646 : 0xdbe6f3, opacity: 0.35, shine: 10 });
     V.clear(V.dyn); const [t, th] = st.g, L = [];
     st.til.forEach((Tl) => { const v = Tl.v.map((z) => mob(z, t, th)); for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length]; if (Math.hypot(a[0], a[1]) > 0.8 || Math.hypot(b[0], b[1]) > 0.8) continue; const ab = Cx.div(Cx.sub(b, a), Cx.sub([1, 0], Cx.mul(Cx.conj(a), b))); let prev = null; for (let k = 0; k <= 8; k++) { const u = Cx.sc(ab, k / 8), z = Cx.div(Cx.add(u, a), Cx.add([1, 0], Cx.mul(Cx.conj(a), u))), P = lift(z); if (prev) L.push(...prev, ...P); prev = P; } } });
-    V.segs(V.dyn, L, isDark() ? 0xeaf2ff : 0x18211b, 0.9);
+    V.segs(V.dyn, L, isDark() ? 0xeef2f7 : 0x18211b, 0.9);
     if (p.tri) { const pts = []; for (let i = 0; i < 3; i++) { const a = st.T[i], b = st.T[(i + 1) % 3], ab = Cx.div(Cx.sub(b, a), Cx.sub([1, 0], Cx.mul(Cx.conj(a), b))); for (let k = 0; k <= 30; k++) { const u = Cx.sc(ab, k / 30); pts.push(lift(Cx.div(Cx.add(u, a), Cx.add([1, 0], Cx.mul(Cx.conj(a), u))))); } } V.curve(V.dyn, pts, 0x8b5fc7, { r: 0.018 }); }
   },
   hud: (st, p) => { if (!p.tri) return ''; const A = triAngles(st.T), s = A[0] + A[1] + A[2]; return `<span>angle sum<b>${fmtN((s * 180) / Math.PI, 4)}°</b></span><span>area<b>${fmtN(Math.PI - s, 4)}</b></span>`; },
@@ -4844,7 +4844,7 @@ scene({
     map: fbMap(p) }),
   cam: (p) => (p.base === 'tor' ? { th: -1.2, ph: 0.4, r: 8.8 } : p.base === 'sph' ? { th: -0.9, ph: 0.45, r: 5 } : { th: -0.9, ph: 0.6, r: 7.8 }),
   d3(V, st, p, T) {
-    const wc = isDark() ? 0xb9cbe8 : 0x445047;
+    const wc = isDark() ? 0xc4ccd8 : 0x445047;
     if (p.base === 'cyl' || p.base === 'mob') {
       if (V.setKey('fb' + p.base + isDark())) { const g = V.stat;
         V.surface(g, (th, s) => vaddScaled(fbBase(th), fbFib(p, th), s * FB_W), { u: [0, TAU], v: [-1.25, 1.25], nu: 140, nv: 10, color: isDark() ? 0x5b8fd0 : 0x9cc0ea, opacity: 0.34, wire: 24, wireV: 4, wireOpacity: 0.18, shine: 40 });
@@ -5115,7 +5115,7 @@ scene({
   d3(V, st, p, T) {
     if (!V.setKey('dc' + p.fn + p.expr + isDark())) return; const f = cfun(p);
     V.surface(V.stat, (x, y) => { const w = f([x, y]), h = Math.log(1 + Cx.abs(w)); return [x, y, Number.isFinite(h) ? Math.min(2.2, h * 0.7) : 2.2]; }, { u: [-2.2, 2.2], v: [-1.8, 1.8], nu: 160, nv: 130, colorFn: (x, y) => { const o = [0, 0, 0]; dcColor(f([x, y]), 'full', o); return c3(o); }, shine: 20 });
-    V.segs(V.stat, [-2.2, -1.8, 0, 2.2, -1.8, 0, 2.2, -1.8, 0, 2.2, 1.8, 0, 2.2, 1.8, 0, -2.2, 1.8, 0, -2.2, 1.8, 0, -2.2, -1.8, 0], isDark() ? 0x6f8db5 : 0x66726a, 0.6);
+    V.segs(V.stat, [-2.2, -1.8, 0, 2.2, -1.8, 0, 2.2, -1.8, 0, 2.2, 1.8, 0, 2.2, 1.8, 0, -2.2, 1.8, 0, -2.2, 1.8, 0, -2.2, -1.8, 0], isDark() ? 0x8c98aa : 0x66726a, 0.6);
   },
   hud(st, p) { if (!p.circ) return ''; return `<span>winding<b>${fmtN(winding(cfun(p), st.c, st.r), 4)}</b></span>`; },
   legend: () => '<span><i class="legend ramp" style="background:linear-gradient(90deg,#f33,#ff3,#3f3,#3ff,#33f,#f3f,#f33);width:90px;height:10px;display:inline-block"></i>arg f: red = positive real, cyan = negative real</span><span>○ zeros · × poles</span><span>rings: |f| doubles from one ring to the next</span>',
@@ -5213,7 +5213,7 @@ scene({
   cam: () => ({ th: -1.2, ph: 0.38, r: 9, tz: 0.9 }),
   d3(V, st, p, T) {
     const M = rsMotion(p.mot, st.s), C = [0, 0, 1], mv = (S) => vadd(vadd(mvec(M.R, vsub(S, C)), C), M.T);
-    if (V.setKey('rs' + isDark())) { V.surface(V.stat, (x, y) => [x, y, 0], { u: [-3.4, 3.4], v: [-3.4, 3.4], nu: 2, nv: 2, color: isDark() ? 0x0d2546 : 0xffffff, opacity: 0.6 }); }
+    if (V.setKey('rs' + isDark())) { V.surface(V.stat, (x, y) => [x, y, 0], { u: [-3.4, 3.4], v: [-3.4, 3.4], nu: 2, nv: 2, color: isDark() ? 0x212935 : 0xffffff, opacity: 0.6 }); }
     V.clear(V.dyn); const g = V.dyn;
     V.ball(g, vadd(C, M.T), 1, isDark() ? 0x5b8fd0 : 0x9cc0ea, { opacity: 0.2, seg: 40 });
     st.L.forEach((l) => { const onS = l.pts.map((q) => mv(rsUp(q[0], q[1]))), col = l.c ? 0xe0892b : 0x3d7dd8; V.curve(g, onS, col, { opacity: 0.95 }); let seg = []; for (const q of l.pts) { const w = rsMap(M, rsUp(q[0], q[1])); if (!Number.isFinite(w[0]) || Math.hypot(w[0], w[1]) > 3.4) { if (seg.length > 1) V.curve(g, seg, col); seg = []; continue; } seg.push([w[0], w[1], 0.003]); } if (seg.length > 1) V.curve(g, seg, col); });
@@ -5359,9 +5359,9 @@ scene({
     read: (st, p, x, y) => { const f = psysF(p)(x, y), S = PSYS[p.sys]; return `F = (${fmtN(f[0], 3)}, ${fmtN(f[1], 3)})${S.H ? ` · energy H = <b>${fmtN(S.H(x, y, p.a), 4)}</b>` : ''}`; },
     draw(c, pl, st, p, T) {
       const F = psysF(p), d = pl.dom;
-      c.strokeStyle = rgba(isDark() ? '#8aa1c6' : '#66726a', 0.35); c.lineWidth = 1; const n = 22; c.beginPath(); for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) { const x = d.x0 + ((d.x1 - d.x0) * i) / n, y = d.y0 + ((d.y1 - d.y0) * j) / n, f = F(x, y), L = Math.hypot(f[0] * pl.kx, f[1] * pl.ky) || 1, s = 9 / L, X = pl.sx(x), Y = pl.sy(y); c.moveTo(X, Y); c.lineTo(X + f[0] * pl.kx * s, Y - f[1] * pl.ky * s); } c.stroke();
+      c.strokeStyle = rgba(isDark() ? '#9aa5b5' : '#66726a', 0.35); c.lineWidth = 1; const n = 22; c.beginPath(); for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) { const x = d.x0 + ((d.x1 - d.x0) * i) / n, y = d.y0 + ((d.y1 - d.y0) * j) / n, f = F(x, y), L = Math.hypot(f[0] * pl.kx, f[1] * pl.ky) || 1, s = 9 / L, X = pl.sx(x), Y = pl.sy(y); c.moveTo(X, Y); c.lineTo(X + f[0] * pl.kx * s, Y - f[1] * pl.ky * s); } c.stroke();
       if (p.ncl) { const c1 = pl.contours('nx', p.sys + p.a + p.b + p.dx + p.dy + JSON.stringify([p.m11, p.m12, p.m21, p.m22]), (x, y) => F(x, y)[0], [0], 140), c2 = pl.contours('ny', p.sys + p.a + p.b + p.dx + p.dy + JSON.stringify([p.m11, p.m12, p.m21, p.m22]), (x, y) => F(x, y)[1], [0], 140); pl.segs(c, c1[0].s, C0, 1.6, [6, 4]); pl.segs(c, c2[0].s, C1, 1.6, [6, 4]); }
-      const pc = isDark() ? '234,242,255' : '24,33,27'; for (const q of st.parts) { const H = q.h; if (H.length < 2) continue; for (let k = 1; k < H.length; k++) { c.strokeStyle = `rgba(${pc},${(0.08 * k) / H.length * 6})`; c.lineWidth = 1.4; c.beginPath(); c.moveTo(pl.sx(H[k - 1][0]), pl.sy(H[k - 1][1])); c.lineTo(pl.sx(H[k][0]), pl.sy(H[k][1])); c.stroke(); } }
+      const pc = isDark() ? '238,242,247' : '24,33,27'; for (const q of st.parts) { const H = q.h; if (H.length < 2) continue; for (let k = 1; k < H.length; k++) { c.strokeStyle = `rgba(${pc},${(0.08 * k) / H.length * 6})`; c.lineWidth = 1.4; c.beginPath(); c.moveTo(pl.sx(H[k - 1][0]), pl.sy(H[k - 1][1])); c.lineTo(pl.sx(H[k][0]), pl.sy(H[k][1])); c.stroke(); } }
       st.tr.forEach((t) => { pl.line(c, t.bw, t.c, 1.6, [4, 3]); pl.line(c, t.fw, t.c, 2.4); pl.dot(c, t.fw[0][0], t.fw[0][1], 4.5, t.c, T.field, 1.4); });
       if (p.blob) pl.poly(c, st.blob, rgba('#8b5fc7', 0.3), C4, 1.6);
       st.fp.forEach((q) => { const col = q.kind.startsWith('stable') ? T.ok : q.kind === 'saddle' ? T.hl : q.kind === 'centre' ? T.blue : T.red; pl.dot(c, q.x, q.y, 7, col, T.field, 2); pl.text(c, q.x, q.y, q.kind, { dx: 10, dy: -10, font: '600 11px Archivo, sans-serif', col }); });
@@ -5467,9 +5467,9 @@ scene({
         if (p.twin) { const w = st.w, Q1 = [Math.sin(w[0]), -Math.cos(w[0])], Q2 = [Q1[0] + Math.sin(w[1]), Q1[1] - Math.cos(w[1])]; pl.line(c, [[0, 0], Q1, Q2], rgba('#e0892b', 0.7), 3); pl.dot(c, Q2[0], Q2[1], 7, rgba('#e0892b', 0.8)); }
         pl.line(c, [[0, 0], P1, P2], T.ink, 4); pl.dot(c, 0, 0, 5, T.ink); pl.dot(c, P1[0], P1[1], 9, C0, T.field, 2); pl.dot(c, P2[0], P2[1], 9, C0, T.field, 2);
         const R = pl.plotRect(), S = Math.min(R.w, R.h) * 0.3, X0 = R.x + R.w - S - 10, Y0 = R.y + R.h - S - 10, mp = (q) => [X0 + ((wrapPi(q[0]) + Math.PI) / TAU) * S, Y0 + S - ((wrapPi(q[1]) + Math.PI) / TAU) * S];
-        c.fillStyle = rgba(isDark() ? '#050505' : '#ffffff', 0.9); c.fillRect(X0, Y0, S, S); c.strokeStyle = C0; c.lineWidth = 2; c.beginPath(); c.moveTo(X0, Y0); c.lineTo(X0, Y0 + S); c.moveTo(X0 + S, Y0); c.lineTo(X0 + S, Y0 + S); c.stroke(); c.strokeStyle = C1; c.beginPath(); c.moveTo(X0, Y0); c.lineTo(X0 + S, Y0); c.moveTo(X0, Y0 + S); c.lineTo(X0 + S, Y0 + S); c.stroke();
+        c.fillStyle = rgba(isDark() ? '#1a212c' : '#ffffff', 0.9); c.fillRect(X0, Y0, S, S); c.strokeStyle = C0; c.lineWidth = 2; c.beginPath(); c.moveTo(X0, Y0); c.lineTo(X0, Y0 + S); c.moveTo(X0 + S, Y0); c.lineTo(X0 + S, Y0 + S); c.stroke(); c.strokeStyle = C1; c.beginPath(); c.moveTo(X0, Y0); c.lineTo(X0 + S, Y0); c.moveTo(X0, Y0 + S); c.lineTo(X0 + S, Y0 + S); c.stroke();
         const drawT = (arr, col) => { c.strokeStyle = col; c.lineWidth = 1.1; c.beginPath(); let prev = null; for (const q of arr) { const m = mp(q); if (prev && Math.hypot(m[0] - prev[0], m[1] - prev[1]) > S / 2) c.moveTo(m[0], m[1]); else if (prev) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); prev = m; } c.stroke(); };
-        if (p.twin) drawT(st.trw, rgba('#e0892b', 0.6)); drawT(st.tr, isDark() ? '#eaf2ff' : '#18211b');
+        if (p.twin) drawT(st.trw, rgba('#e0892b', 0.6)); drawT(st.tr, isDark() ? '#eef2f7' : '#18211b');
         c.fillStyle = T.ink3; c.font = '11px Archivo, sans-serif'; c.fillText('θ₁ →', X0 + 4, Y0 - 4); c.save(); c.translate(X0 - 4, Y0 + S - 4); c.rotate(-Math.PI / 2); c.fillText('θ₂ →', 0, 0); c.restore();
       } } }),
   cam: () => ({ th: -0.8, ph: 0.6, r: 5.4 }),
@@ -5595,7 +5595,7 @@ scene({
       draw(c, pl, st, p, T) {
         const rp = RAMPS[isDark() ? 'dark' : 'light'], d = S.dom; let lo = Infinity, hi = -Infinity; for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) { const v = hamH(S, [d[0] + ((d[1] - d[0]) * i) / 20, d[2] + ((d[3] - d[2]) * j) / 20]); lo = Math.min(lo, v); hi = Math.max(hi, v); }
         pl.raster('h', p.sys + isDark(), (x, y, o) => { const col = rp(0.12 + 0.75 * clamp((hamH(S, [x, y]) - lo) / (hi - lo), 0, 1)); o[0] = col[0]; o[1] = col[1]; o[2] = col[2]; o[3] = 120; }, 3);
-        if (p.lev) { const cs = pl.contours('h', p.sys, (x, y) => hamH(S, [x, y]), range(16).map((i) => lo + ((hi - lo) * (i + 0.5)) / 16), 160); cs.forEach((L) => pl.segs(c, L.s, rgba(isDark() ? '#eaf2ff' : '#18211b', 0.3), 1)); const c0 = pl.contours('h0', p.sys + st.E0, (x, y) => hamH(S, [x, y]), [st.E0], 200); pl.segs(c, c0[0].s, T.hl, 1.8, [6, 4]); }
+        if (p.lev) { const cs = pl.contours('h', p.sys, (x, y) => hamH(S, [x, y]), range(16).map((i) => lo + ((hi - lo) * (i + 0.5)) / 16), 160); cs.forEach((L) => pl.segs(c, L.s, rgba(isDark() ? '#eef2f7' : '#18211b', 0.3), 1)); const c0 = pl.contours('h0', p.sys + st.E0, (x, y) => hamH(S, [x, y]), [st.E0], 200); pl.segs(c, c0[0].s, T.hl, 1.8, [6, 4]); }
         if (p.blob) { const B = st.blob, n = B.length, span = Math.max(d[1] - d[0], d[3] - d[2]) * 0.08; let ok = true; for (let i = 0; i < n && ok; i++) { const a = B[i], q = B[(i + 1) % n]; if (Math.hypot(a[0] - q[0], a[1] - q[1]) > span) ok = false; } if (ok) pl.poly(c, B, rgba('#8b5fc7', 0.32), C4, 1.6); else { let seg = []; for (let i = 0; i <= n; i++) { const a = B[i % n], q = seg[seg.length - 1]; if (q && Math.hypot(a[0] - q[0], a[1] - q[1]) > span) { pl.line(c, seg, C4, 1.8); seg = []; } seg.push(a); } pl.line(c, seg, C4, 1.8); } }
         pl.line(c, st.orb, C3, 1.6); pl.dot(c, st.z[0], st.z[1], 5.5, C3, T.field, 1.4);
       } } }; },
@@ -5716,7 +5716,7 @@ scene({
       draw(c, pl, st, p, T) {
         const D = DIVS[p.div][1], rp = RAMPS[isDark() ? 'dark' : 'light'], mx = { kl: 2.5, rkl: 2.5, fr: 3.1, hel: 1, tv: 1, euc: 1.2 }[p.div];
         pl.raster('s', p.div + st.p.join() + isDark(), (x, y, o) => { const r = toP(x, y); if (!inS(r)) { o[3] = 0; return; } const col = rp(0.12 + 0.8 * clamp(D(st.p, r) / mx, 0, 1)); o[0] = col[0]; o[1] = col[1]; o[2] = col[2]; o[3] = 235; }, 2);
-        const cs = pl.contours('s', p.div + st.p.join(), (x, y) => { const r = toP(x, y); return inS(r) ? D(st.p, r) : NaN; }, range(10).map((i) => ((i + 1) * mx) / 11), 160); cs.forEach((L) => pl.segs(c, L.s, rgba(isDark() ? '#eaf2ff' : '#18211b', 0.35), 1));
+        const cs = pl.contours('s', p.div + st.p.join(), (x, y) => { const r = toP(x, y); return inS(r) ? D(st.p, r) : NaN; }, range(10).map((i) => ((i + 1) * mx) / 11), 160); cs.forEach((L) => pl.segs(c, L.s, rgba(isDark() ? '#eef2f7' : '#18211b', 0.35), 1));
         pl.poly(c, VT, null, T.ink, 1.6); ['outcome 1', 'outcome 2', 'outcome 3'].forEach((l, i) => pl.text(c, VT[i][0], VT[i][1], l, { align: 'center', dy: i === 2 ? -12 : 14, font: '600 12px Archivo, sans-serif', col: T.ink2 }));
         const paths = simplexPaths(st.p, st.q);
         if (p.geo === 'all' || p.geo === 'm') pl.line(c, paths.m.map(toXY), C2, 2, [6, 4]);
@@ -5770,7 +5770,7 @@ scene({
       draw(c, pl, st, p, T) {
         const rp = RAMPS[isDark() ? 'dark' : 'light'];
         pl.raster('g', st.a.join() + isDark(), (x, y, o) => { if (y <= 0) { o[3] = 0; return; } const col = rp(0.12 + 0.8 * clamp(gDist(st.a, [x, y]) / 6, 0, 1)); o[0] = col[0]; o[1] = col[1]; o[2] = col[2]; o[3] = 200; }, 2);
-        if (p.ball) { const cs = pl.contours('g', st.a.join(), (x, y) => (y > 0 ? gDist(st.a, [x, y]) : NaN), [0.5, 1, 1.5, 2, 3, 4, 5], 160); cs.forEach((L) => pl.segs(c, L.s, rgba(isDark() ? '#eaf2ff' : '#18211b', 0.4), 1)); }
+        if (p.ball) { const cs = pl.contours('g', st.a.join(), (x, y) => (y > 0 ? gDist(st.a, [x, y]) : NaN), [0.5, 1, 1.5, 2, 3, 4, 5], 160); cs.forEach((L) => pl.segs(c, L.s, rgba(isDark() ? '#eef2f7' : '#18211b', 0.4), 1)); }
         pl.seg(c, -4, 0, 4, 0, T.ink, 2);
         pl.line(c, range(81).map((i) => gGeo(st.a, st.b, i / 80)), T.ink, 2.6); pl.line(c, [st.a, st.b], C2, 1.6, [5, 4]);
         const cur = gGeo(st.a, st.b, st.t); pl.dot(c, cur[0], cur[1], 6, C4, T.field, 1.6);
