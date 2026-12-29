@@ -33,7 +33,7 @@ It is the companion to the [Optimization Explorer](https://github.com/hossbh/Opt
 | **Phase spaces** | phase portraits, Hamiltonian (symplectic) phase space, strange attractors, the double pendulum, Mandelbrot and Julia sets | flowing particles, fixed points classified by the Jacobian, Liouville’s theorem; Hamilton’s equations on an energy surface with explicit Euler, symplectic Euler, leapfrog and RK4 compared; Lorenz, Rössler, Thomas, Aizawa and Halvorsen in 3-D with Lyapunov divergence; a double pendulum traced on its configuration torus; parameter space driving the Julia set |
 | **Groups · information** | SO(3), the probability simplex, the space of Gaussians | rotations as a ball with glued antipodes and quaternions (720° versus 360°), KL divergence against the Fisher–Rao sphere, normal distributions as a hyperbolic half-plane |
 
-The case library has 130 ready-made cases; 58 of them are guided experiments in the Learn section.
+The case library has 130 ready-made cases; 58 of them are guided experiments in the Learn section. Each case is explained in three short parts (what it is, why it happens, what to keep in mind), and each space gives its mathematics and its assumptions.
 
 ## What you can do
 
